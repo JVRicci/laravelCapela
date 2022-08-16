@@ -1,0 +1,100 @@
+body, html {height:100%;
+ }
+
+
+div h6, button{
+    color:white;
+    text-shadow:0 0 7px white;
+}
+
+#dados-dizimista p{
+    font-size: 12px;
+}
+
+hr{
+    box-shadow:0 0 7px white;
+    border-top: 1px solid #ccc
+}
+
+input [type="text"]{
+    box-shadow: 0 0 5px inset;
+    border-radius: 5px;
+}
+
+#principal{
+    background: var(--cor-primaria--);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 5px;
+    padding-bottom:20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px white inset;
+    width: 65%;
+}
+
+.modal-header{
+    background: #343444;
+    color: white;
+}
+
+.modal-body{
+    display:grid;
+}
+
+.modal-dizimo{
+    border-radius: 10px;
+}
+
+#div-principal{
+    margin-left: 5vh;
+}
+
+#idDiz{
+    display:none;
+}
+#dados-dizimista{
+    background: var(--cor-terciaria--);
+    border-radius: 10px;
+    box-shadow: 0 0px 7px inset rgb(190, 190, 190);
+    color:white;
+
+    margin-top: 3vh;
+    margin-left: 5rem;
+    overflow: scroll;
+    position:relative;
+
+}
+
+#tabela-dizimo{
+    display:block;
+    width: 20rem;
+    height: 73vh;
+    margin-left: 10vh;
+    margin-top: 3vh;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 0 7px inset;
+    animation: surgir 0.5s;
+    overflow: scroll;
+}
+
+#dados-dizimo{
+    position:relative;
+}
+
+#dizimo-btn{
+    
+    margin-left: 5rem;
+}
+
+@keyframes surgir{
+    from{
+        opacity:0;
+    }
+    tu{
+        opacity:1;
+    }
+}
+
+
+
