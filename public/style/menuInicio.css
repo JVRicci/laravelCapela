@@ -1,10 +1,60 @@
 
-
+/*
 body {
 	background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
 	background-size: 400% 400%;
 	animation: gradient 15s ease infinite;
 	height: 100vh;
+}
+*/
+
+
+
+.option{
+    background-color: var(--cor-primaria--);
+    max-width: 20rem;
+    width: 20rem;
+    padding: 15px;
+    display:flex;
+    max-height: 13rem;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 5px inset;
+    border-radius: 35px;
+}
+.option h3{
+    margin-left: auto;
+    margin-right: auto;
+    padding: 15px;
+}
+
+
+.div-img{
+    background-color: #fff;
+    margin: auto;
+    padding: 1rem;
+    border-radius:35px;
+    box-shadow: 0 0 5px ;
+}
+.div-img img{
+
+    display:flex;
+    margin-left: auto;
+    margin-right: auto;
+    width: 6rem;
+    height: 6rem;
+
+}
+
+
+.container {
+    padding-top: 0.3rem;
+    
+}
+.row {
+    padding-top: 3.5rem;
+    display:flex;
+    justify-content: center;
 }
 
 
@@ -31,6 +81,14 @@ body {
     height:250px;
 
 
+}
+
+@media only screen and (max-width: 900px) {
+    .row{
+        display: inline;  
+        padding: 25px;      
+    }
+    
 }
 
 /*Animações*/

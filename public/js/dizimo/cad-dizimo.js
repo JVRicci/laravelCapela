@@ -8,4 +8,9 @@ $(document).ready(function(){
 $("#salvar").on('click', ()=>{
     if($('valorTxt').text()!="" && $('data').text()!="dd/mm/aaaa")
     alert("Dizimo registrado com sucesso!")
-})
+});
+
+$('#search-btn').click(()=>{
+    alert('Ok')
+    //$('#pesquisa-div').css("display","block")
+});

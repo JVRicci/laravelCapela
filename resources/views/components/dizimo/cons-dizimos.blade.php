@@ -6,132 +6,167 @@
 <link rel='stylesheet' href='../style/main.css'>
 <div id="principal" class="container">
 
+
     <div class="row">
+            
         
-    @foreach ($dizimista as $dizimista)
-    <div class="col-6">
+        @foreach ($dizimista as $dizimista)
+        <div class="col-6">
 
-        <table id="dados-dizimista" >
-            <tr>
-                <td>
-                    <h6> {{$dizimista->id}} - {{$dizimista->nomed}} </h6>
-                    <hr>
-                </td>
-            </tr>
-            <tr>
-                <td> CPF: </td>
-                <td> {{$dizimista->cpf}}</td>
-            </tr>
-            <tr>
-                <td>Nascimento:</td>
-                <td> {{$dizimista->nascimento}}</td>
-            </tr>
-            <tr>
-                <td>Estado Civil: </td>
-                <td>{{$dizimista->estadoCivil}}</td>
-            </tr>
-            <tr>
-                <td>Tipo de Casamento:</td>
-                <td> {{$dizimista->tipoCasamento}}</td>
-                
-            </tr>
-            <tr>
-                <td>Conjuge:</td>
-                <td> {{$dizimista->conjuge}} </td>
-            
-            </tr>
-            <tr>
-                <td>Data de Nascimento: </td>
-                <td>{{$dizimista->conjugeNascimento}}</td>
-            </tr>
-            <tr>
-                <td> Ativo:</td>
-                <td>{{$dizimista->ativo}}</td>
-            </tr>
-
-            
-            <div id="conDiv">
+            <table id="dados-dizimista" >
                 <tr>
                     <td>
-                        <hr>
-                        <h6>Contato</h6>
+                    <h6> {{$dizimista->id}} - {{$dizimista->nomed}} </h6>
+                        
                     </td>
                 </tr>
                 <tr>
-                    <td> Telefone:</td>
-                    <td> {{$dizimista->telefone}}</td>
+                    <td> CPF: </td>
+                    <td> {{$dizimista->cpf}}</td>
                 </tr>
                 <tr>
-                    <td> Celular: </td>
-                    <td> {{$dizimista->celular}}</td>
+                    <td>Nascimento:</td>
+                    <td> {{$dizimista->nascimento}}</td>
                 </tr>
                 <tr>
-                    <td> Celular:</td>
-                    <td> {{$dizimista->email}}</td>
-                </tr>
-
-            <div id="endDiv">
-                <tr>
-                    <td><hr>
-                    <h6>Endereço</h6></td>
+                    <td>Estado Civil: </td>
+                    <td>{{$dizimista->estadoCivil}}</td>
                 </tr>
                 <tr>
-                    <td>Endereço:</td>
-                    <td> {{$dizimista->endereco}}</td>
+                    <td>Tipo de Casamento:</td>
+                    <td> {{$dizimista->tipoCasamento}}</td>
+                    
                 </tr>
                 <tr>
-                    <td> Número: </td>
-                    <td> {{$dizimista->numero}}</td>
+                    <td>Conjuge:</td>
+                    <td> {{$dizimista->conjuge}} </td>
+                
                 </tr>
                 <tr>
-                    <td> Bairro: </td>
-                    <td> {{$dizimista->bairro}}</td>
+                    <td>Data de Nascimento: </td>
+                    <td>{{$dizimista->conjugeNascimento}}</td>
                 </tr>
                 <tr>
-                    <td> Cidade:</td>
-                    <td> {{$dizimista->cidade}}</td>
+                    <td> Ativo:</td>
+                    <td>{{$dizimista->ativo}}</td>
                 </tr>
-            </div>
 
                 
-
-        </table>
-            
-            
-    </div>
-
-
-    @endforeach
-
-    <div id="dados-dizimo" class="col-6 ">
-
-        <table class="table table-dark" id="tabela-dizimo">
-            <thead class="thead">
-                <th>ID</th>
-                <th>Data</th>
-                <th>Quantia</th>
-                <th></th>
-            </thead>
-            <tbody>
-                @foreach ($dizimos as $dizimos)
-                <form action="/delete-dizimo" method="post">
-                    @csrf
-                    <tr>
+                <div id="conDiv">
+                    <tr class="cabec">
                         <td >
-                            <input type="hidden" name='id_dizimo' value="{{$dizimos->id}}">
-                            {{$dizimos->id}}
-                        </td>
-                        <td>{{$dizimos->dataRecebimento}}</td>
-                        <td>{{$dizimos->qtdRecebida}}</td>
-                        <td>
-                            <button id="btn-excluir" class="btn btn-danger"> Excluir</button>
+                            <hr>
+                            <h6>Contato</h6>
                         </td>
                     </tr>
-                </form>
-                @endforeach
-            </tbody>
-        </table>
+                    <tr>
+                        <td> Telefone:</td>
+                        <td> {{$dizimista->telefone}}</td>
+                    </tr>
+                    <tr>
+                        <td> Celular: </td>
+                        <td> {{$dizimista->celular}}</td>
+                    </tr>
+                    <tr>
+                        <td> Celular:</td>
+                        <td> {{$dizimista->email}}</td>
+                    </tr>
 
+                <div id="endDiv">
+                    <tr>
+                        <td><hr>
+                        <h6>Endereço</h6></td>
+                    </tr>
+                    <tr>
+                        <td>Endereço:</td>
+                        <td> {{$dizimista->endereco}}</td>
+                    </tr>
+                    <tr>
+                        <td> Número: </td>
+                        <td> {{$dizimista->numero}}</td>
+                    </tr>
+                    <tr>
+                        <td> Bairro: </td>
+                        <td> {{$dizimista->bairro}}</td>
+                    </tr>
+                    <tr>
+                        <td> Cidade:</td>
+                        <td> {{$dizimista->cidade}}</td>
+                    </tr>
+                </div>
+
+                    
+
+            </table>
+                
+                
+        </div>
+
+
+        @endforeach
+
+        <div id="dados-dizimo" class="col-3">
+
+            <button id="search-btn" class="btn btn-dark">Pesquisar</button>
+
+            <div id="pesquisa-div">
+                <form action="/buscaDizimo" method="post">
+                    <div class="d-flex flex-row">
+
+                        <div class="col-5">
+                            <input type="date" class="form-control">
+                        </div>
+                        
+                        <div class="col-4">
+                            <select name="data-opt" id="data-opt" class="form-control">
+                                <option value="antes-opt">Antes</option>
+                                <option value="depois-opt">Depois</option>
+                            </select>
+                        </div>
+
+                        <div class="col-2">
+                            <button type="submit" class="btn btn-dark"> Pesquisar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <table class="table table-dark" id="tabela-dizimo">
+                <thead class="thead">
+                    <th></th>
+                    <th></th>
+                    <th>ID</th>
+                    <th>Data</th>
+                    <th>Quantia</th>
+                    <th></th>
+                </thead>
+                <tbody>
+                    @foreach ($dizimos as $dizimos)
+                    <form action="/delete-dizimo" method="post">
+                        @csrf
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td >
+                                <input type="hidden" name='id_dizimo' value="{{$dizimos->id}}">
+                                {{$dizimos->id}}
+                            </td>
+                            <td>{{$dizimos->dataRecebimento}}</td>
+                            <td>{{$dizimos->qtdRecebida}}</td>
+                            <td>
+                                <button id="btn-excluir" class="btn btn-danger"> Excluir</button>
+                            </td>
+                            
+                            <td></td>
+                        </tr>
+                    </form>
+                    @endforeach
+                </tbody>
+            </table>
+
+    </div>
+
+    <div id="opt-btn-div">
         <button class="btn btn-dark" id="dizimo-btn" data-toggle="modal" data-target="#modal-dizimo" >
             Registrar Dizimo
         </button>
@@ -140,7 +175,6 @@
                 Atualizar Dizimista
             </button>
         </a>
-
     </div>
 </div>
 </div>

@@ -2,12 +2,14 @@
 @section('title','Consultar Catequese')
 @section('content')
 
+<link rel="stylesheet" href="style/catequese/cons-catequese.css">
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.13/jquery.mask.min.js"></script> 
+<script  src="js/catequese/cons-catequese.js"></script>
+<script  src="js/cadastro-masks.js"></script>
 
-
-<link rel="stylesheet" href="style/catequese/cons-catequese.css">
 
 <!-- barra de pesquisa da pagina-->
 <div class="container">
@@ -15,45 +17,71 @@
         
         <div class="row">
                 
-                    <div class="col-4">
-                        <form action="{{Route('cons-turma-reg')}}" method="POSt">
-                            @csrf
-                            <select name="anoCatequeseCombo" class="form-control">
-                                <option value="">Selecionar ano</option>
-                                <option value="Ano 1">Ano 1</option>
-                                <option value="Ano 2">Ano 2</option>
-                                <option value="Ano 3">Ano 3</option>
-                                <option value="Ano 4">Ano 4</option>
-                                <option value="Ano 5">Ano 5</option>
-                            </select>
-                        
+                <div class="col-4">
+                    <form action="{{Route('cons-turma-reg')}}" method="POST">
+                        @csrf
+                        <select name="anoCatequeseCombo" class="form-control">
+                            <option value="">Todos os anos</option>
+                            <option value="Ano 1">Ano 1</option>
+                            <option value="Ano 2">Ano 2</option>
+                            <option value="Ano 3">Ano 3</option>
+                            <option value="Ano 4">Ano 4</option>
+                            <option value="Ano 5">Ano 5</option>
+                        </select>
+                    
                     </div>
-                        <div class="col-4">
-                        
+                        <div class="col-3">
                             <button class="btn btn-dark">Pesquisar</button>
                     </form>  
 
-                        </div>                
-                    
-                <div class="col-4">
-                    <button class="btn btn-dark" data-toggle="modal"  data-target="#modal-cad-catequista" >Cadastrar Catequista</button>
+                </div>   
+                
+                <div class="col-3">
+                    <button class="btn btn-dark" id="cadatros-btn">Cadastrar</button>
+                </div>  
+
+                <div class="col-2">
+                    <button class="btn btn-dark" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Catequizandos</button>
                 </div>  
                     
-            
         </div>
+    </div>
 
+    <div id="registros-div" class="row">
+        
+        <div class="row">
+            <div class="col-4">
+                <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
+                    Catequizando
+                </button>    
+            </div>  
+
+            <div class="col-4">
+                <button class="btn btn-dark" data-toggle="modal"  data-target="#modal-cad-catequista" >
+                    Catequista
+                </button>
+            </div>    
+
+            <div class="col-2">
+                <button class="btn btn-dark" data-toggle="modal" data-target="#modal-cad-turmas">
+                    Sala
+                </button>
+            </div>
+
+            <button id="close-btn" class="btn btn-alert">
+                <h6>X</h6></button>
+        </div>
     </div>
 </div>
 <!-- fim da barra de pesquisa -->
 
 <!-- Tabelas de turmas e catequisandos -->
 
-
 <div class="container" id="tables-div">
 
     <div class="row">
 
-        <div class="col-6 ">
+        <div class="col-12 ">
             <div class="form-group" id="turmas-div">
                 <table class="table table-dark table-striped-columns">
                     <thead class='thead'>
@@ -81,38 +109,6 @@
                     </tbody>
                 </table>
             </div>
-            <button class="btn btn-dark" data-toggle="modal" data-target="#modal-cad-turmas">Registrar sala</button>
-        </div>
-
-
-
-        <div class="col-6" >
-            <div class="form-group" id="turmas-div">
-                <table class="table table-dark table-striped-columns">
-                    <thead class='thead'>
-                        <tr>
-                            <td>ID</td>
-                            <td>Nome</td>
-                            <td>Responsavel</td>
-                        </tr>
-                    </thead>
-                    <tbody class="tbody">
-                        @foreach($catequizandos as $c)
-                        <tr>
-                            <td>{{$c->id}}</td>
-                            <td>
-                                <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
-                                </a></td>
-                            <td>{{$c->responsavel}}</td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-            <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
-                Registrar Catequizando
-            </button>
-        </div>
 
     </div>
 
@@ -446,8 +442,52 @@
 <!-- Fim do modal de turmas-->
 
 
-  
-<script  src="js/cadastro-masks.js"></script>
+<!-- Inicio do modal de Catequizandos-->
+<div class="modal fade" id="modal-catequizandos" tabindex="-1" role="dialog" aria-labelledby="modal-catequizandos" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content" >
+        <div class="modal-header">
+          <h5 class="modal-title" id="catequistas-title-modal">Lista de Catequizandos</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+        <div class="col-6" >
+                <div class="form-group" id="turmas-div">
+                    <table class="table table-dark table-striped-columns">
+                        <thead class='thead'>
+                            <tr>
+                                <td>ID</td>
+                                <td>Nome</td>
+                                <td>Responsavel</td>
+                            </tr>
+                        </thead>
+                        <tbody class="tbody">
+                            @foreach($catequizandos as $c)
+                            <tr>
+                                <td>{{$c->id}}</td>
+                                <td>
+                                    <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
+                                    </a></td>
+                                <td>{{$c->responsavel}}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
+          <input type="submit" class="btn btn-secondary" value="Cadastrar" >
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Fim do modal de Catequizandos-->
 
+
+  
 
 @endsection

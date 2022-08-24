@@ -7,7 +7,7 @@ use App\Http\Controllers\contasController;
 
 
 Route::get('/', function () {  return redirect('/login');});
-//Route::POST('/login', function () { return view('main');});
+
 
 
 Route::get('/cad-dizimista','dizimoController@index');
@@ -55,6 +55,6 @@ Route::middleware([
     'verified'
 ])->group(function () {
     Route::get('/dashboard', function () {
-        return view('main');
+        return view('inicio');
     })->name('dashboard');
 });

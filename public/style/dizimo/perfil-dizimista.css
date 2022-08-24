@@ -2,6 +2,7 @@ body, html {height:100%;
  }
 
 
+
 div h6, button{
     color:white;
     text-shadow:0 0 7px white;
@@ -26,10 +27,31 @@ input [type="text"]{
     margin-left: auto;
     margin-right: auto;
     margin-top: 5px;
-    padding-bottom:20px;
+    padding-bottom:50px;
+    padding-top:20px;
     border-radius: 15px;
     box-shadow: 0 0 10px white inset;
-    width: 65%;
+    width: 70%;
+}
+
+#pesquisa-div{
+    background-color: var(--cor-terciaria--);
+    border-radius:10px;
+    padding: 10px;
+    box-shadow: 0 0 5px inset;
+    margin-top: 1rem;
+    width:27rem;
+    /*display:none;*/
+}
+
+#opt-btn-div{
+    margin-top: 1rem !important;
+    margin-left: 35rem !important;
+}
+
+#search-btn{
+    margin-top: 20px;
+    display:none;
 }
 
 .modal-header{
@@ -45,10 +67,6 @@ input [type="text"]{
     border-radius: 10px;
 }
 
-#div-principal{
-    margin-left: 5vh;
-}
-
 #idDiz{
     display:none;
 }
@@ -57,34 +75,49 @@ input [type="text"]{
     border-radius: 10px;
     box-shadow: 0 0px 7px inset rgb(190, 190, 190);
     color:white;
-
+    padding: 1rem;
     margin-top: 3vh;
-    margin-left: 5rem;
+    margin-left: 2rem;
     overflow: scroll;
     position:relative;
-
+    display:flex;
+    align-items: center;
+    width: 23rem;
+    max-width: 23rem;
 }
 
 #tabela-dizimo{
     display:block;
-    width: 20rem;
-    height: 73vh;
-    margin-left: 10vh;
+    height: 85%;
     margin-top: 3vh;
     border-radius: 10px;
     border: none;
     box-shadow: 0 0 7px inset;
     animation: surgir 0.5s;
     overflow: scroll;
-}
-
-#dados-dizimo{
-    position:relative;
-}
-
-#dizimo-btn{
+    width: 27rem;
     
-    margin-left: 5rem;
+}
+
+
+
+@media only screen and (max-width: 900px){
+    #principal{
+        
+        overflow: scroll;
+        display:grid;
+        
+    }
+    #dados-dizimista{
+        margin-left: 1rem;
+    }
+    #dados-dizimo{
+        padding-top: 2rem;
+        margin-left: 2rem;
+    }
+    #dizimo-btn{
+        margin-bottom: 20px;
+    }
 }
 
 @keyframes surgir{

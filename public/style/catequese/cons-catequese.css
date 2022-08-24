@@ -1,6 +1,10 @@
 hr{
     background-color: white;
 }
+h6{
+    color: white;
+}
+
 
 #pesquisa-div{
     padding: 15px;
@@ -9,8 +13,26 @@ hr{
     background-color: var(--cor-primaria--);
     border-radius: 10px;
     box-shadow: 0 0 5px inset ;
-
+    max-height: 10%;
     width: 100%;
+}
+
+#registros-div{
+    display: none ;
+    background-color:var(--cor-primaria--);
+    box-shadow: 0 0 5px inset white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    width: 25rem;
+    margin-left:auto;
+    position: absolute !important;
+    top:10%;
+    right:15%;
+}
+
+#registros-div button{
+    margin-left: 10px;
 }
 
 #tables-div{
