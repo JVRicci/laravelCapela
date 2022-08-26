@@ -12,7 +12,7 @@
 
 
 <!-- barra de pesquisa da pagina-->
-<div class="container">
+<div class="container" id="catequese-search-div">
     <div class="form-group" id="pesquisa-div" >
         
         <div class="row">
@@ -30,18 +30,18 @@
                         </select>
                     
                     </div>
-                        <div class="col-3">
+                        <div class="col-2">
                             <button class="btn btn-dark">Pesquisar</button>
                     </form>  
 
                 </div>   
                 
-                <div class="col-3">
-                    <button class="btn btn-dark" id="cadatros-btn">Cadastrar</button>
+                <div class="col-4">
+                    <button class="btn btn-dark" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Catequizandos</button>
                 </div>  
 
                 <div class="col-2">
-                    <button class="btn btn-dark" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Catequizandos</button>
+                    <button class="btn btn-dark" id="cadatros-btn">Cadastrar</button>
                 </div>  
                     
         </div>
@@ -50,7 +50,7 @@
     <div id="registros-div" class="row">
         
         <div class="row">
-            <div class="col-4">
+            <div class="col-5">
                 <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
                     Catequizando
                 </button>    
@@ -68,11 +68,11 @@
                 </button>
             </div>
 
-            <button id="close-btn" class="btn btn-alert">
-                <h6>X</h6></button>
+            
         </div>
     </div>
 </div>
+
 <!-- fim da barra de pesquisa -->
 
 <!-- Tabelas de turmas e catequisandos -->
@@ -453,8 +453,27 @@
           </button>
         </div>
         <div class="modal-body">
-        <div class="col-6" >
-                <div class="form-group" id="turmas-div">
+            
+            <div class="container" id="turmas-div"> 
+                <div id="pesquisa-div">
+                    <form action="{{Route('cons-catequizando-reg')}}" method="POST" >
+                        @csrf
+                        <div class="row">
+                            <div class="col-8">
+                                <input type="text" name="catequizandoTxt" class="form-control" placeholder="Pesquisar">
+                            </div>
+
+                            <div class="col-2">
+                                <input type="submit" class="btn btn-secondary" name="pesq-catequisando" value="Pesquisar">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+
+                <br>
+
+                <div class="row">
                     <table class="table table-dark table-striped-columns">
                         <thead class='thead'>
                             <tr>

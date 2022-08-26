@@ -20,6 +20,8 @@ Route::get('/cons-catequizando/id={id}','catequeseController@cons_catequizando')
 Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
 
 Route::POST('/cons-catequese','catequeseController@search_catequizandos')->name('cons-turma-reg');
+
+Route::POST('/cons-catequizando','catequeseController@search_cons_catequizando')->name('cons-catequizando-reg');
  
 Route::GET('/registrar', function(){
     return view('auth/register');

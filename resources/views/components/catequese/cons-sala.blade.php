@@ -5,73 +5,113 @@
 <link rel='stylesheet' href='../style/main.css'>
 <link rel='stylesheet' href='../style/catequese/cons-turma.css'>
 
-<div class="container">
+<div class="container" id="div-principal">
 <!-- Inicio do layout-->
 
-    <div class="row">
-        <div class="col-4" id="dados-turma-div">
-            <table>
+    <div class="row" id="row-dados-div">
+        
+        <!-- Inicio da tabela de infos da sala-->
+        <div class="col-3" id="dados-turma-div">
+            <table id="table-turma-div">
                 @foreach($turma as $t)
-                <tr>
-                    <td>Turma: </td>
-                    <td>{{$t->formacao}}</td>
-                </tr>
-                <tr>
-                    <td>Dia de Encontro: </td>
-                    <td>{{$t->diaEncontro}}</td>
-                </tr>
                 <tr>
                     <td>Catequista: </td>
                     <td>{{$t->nome}}</td>
                 </tr>
+
+                <tr>
+                    <td>Dia de Encontro: </td>
+                    <td>{{$t->diaEncontro}}</td>
+                </tr>
+
+                <tr>
+                    <td>Turma: </td>
+                    <td>{{$t->formacao}}</td>
+                </tr>
+            
                 <tr>
                     <td>Turma ativa: </td>
                     <td>{{$t->ativo}}</td>
                 </tr>
                 @endforeach
             </table>
-            <button class="btn btn-dark" data-toggle="modal" data-target="#cons-encontro-modal">
-                Consultar Encontros
-            </button>
+            
         </div>
+        <!-- Fim da tabela de infos da sala-->
 
-        <div class="col-6" >
-            <div class="form-group" id="turmas-div">
-                <table class="table table-dark table-striped-columns">
-                    <thead class='thead'>
-                        <tr>
-                            <td>ID</td>
-                            <td>Nome</td>
-                            <td>Faltas por Encontro</td>
-                            <td>Faltas por Missa</td>
-                            <td>Situação</td>
-                        </tr>
-                    </thead>
-                    <tbody class="tbody">
-                        @foreach($catequizandos as $c)
-                        <tr>
-                            <td>{{$c->id}}</td>
-                            <td>
-                                <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
-                                </a></td>
-                            <td>{{$c->faltaEncontro}}</td>
-                            <td>{{$c->faltaMissa}}</td>
-                            <td>{{$c->ativo}}</td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+        <!--Inicio da div de botões-->
+        <div class="col-4" id="btn-func-div">
+            <div class="row">
             </div>
-            <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
-                Adcionar Catequizando
-            </button>
-            <button class="btn btn-dark" data-toggle="modal" data-target="#cad-encontro-modal">Registrar encontro</button>
-        
+
+            <div class="row">
+                <div class="col-6">
+                    <button class="btn btn-dark" data-toggle="modal" data-target="#cons-encontro-modal">
+                        Consultar Encontros
+                    </button>
+                </div>
+                
+                <div class="col-6">
+                    <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
+                        Adcionar Catequizando
+                    </button>
+                </div>
+            </div>
         </div>
+        <!--Fim da div de botões-->
+
+        <!--Inicio da div de pesquisa do catequizando-->
+        <div class="col-4" id="search-div">
+
+            <div class="row" id="pesquisa-div">
+                <div class="col-8" >
+                    <form action="" method="POST">
+                        @csrf
+                        <input type="text" name="" class="form-control" id="" placeholder="Catequizando">
+                    </form>  
+                </div>
+                <div class="col-2">
+                <button class="btn btn-dark">Pesquisar</button>
+                </div>
+            </div>     
+        </div>
+        <!--Fim da div de pesquisa do catequizando-->
+
     </div>
 
-<!-- Fim da tela-->
+    <div class="row">
+        <!--Inicio da tabela de catequizandos-->
+        <div class="container" id="turmas-div">
+            <table class="table table-dark table-striped-columns">
+                <thead class='thead'>
+                    <tr>
+                        <td>ID</td>
+                        <td>Nome</td>
+                        <td>Faltas por Encontro</td>
+                        <td>Faltas por Missa</td>
+                        <td>Situação</td>
+                    </tr>
+                </thead>
+                <tbody class="tbody">
+                    @foreach($catequizandos as $c)
+                    <tr>
+                        <td>{{$c->id}}</td>
+                        <td>
+                            <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
+                            </a></td>
+                        <td>{{$c->faltaEncontro}}</td>
+                        <td>{{$c->faltaMissa}}</td>
+                        <td>{{$c->ativo}}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        <!--Fim da tabela de catequizandos-->
+    </div>
 </div>
+
+<!-- Fim da tela-->
 
 
 
@@ -188,6 +228,9 @@
         <form action="{{route('registrar-encontro')}}" method="POST">
         @csrf
         <div class="modal-body">
+
+        <button class="btn btn-dark" data-toggle="modal" data-target="#cad-encontro-modal">Registrar encontro</button>
+        
                 
             <div id="verificar-encontros">
                 <table class="table table-dark">

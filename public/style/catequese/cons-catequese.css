@@ -4,7 +4,9 @@ hr{
 h6{
     color: white;
 }
-
+Table{
+    z-index: 500;
+}
 
 #pesquisa-div{
     padding: 15px;
@@ -14,21 +16,33 @@ h6{
     border-radius: 10px;
     box-shadow: 0 0 5px inset ;
     max-height: 10%;
+    width: 70%;
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+#turmas-div #pesquisa-div{
+    background-color: var(--cor-terciaria--);
+    
     width: 100%;
 }
 
 #registros-div{
     display: none ;
     background-color:var(--cor-primaria--);
-    box-shadow: 0 0 5px inset white;
-    padding: 15px;
+    /*box-shadow: 0 0 5px inset white;*/
+    padding: 10px;
     margin-bottom: 10px;
     border-radius: 15px;
-    width: 25rem;
+    width: 47%;
     margin-left:auto;
     position: absolute !important;
-    top:10%;
-    right:15%;
+    top:4rem;
+    left:22%;
+
+    
+    z-index: 1000;
 }
 
 #registros-div button{
@@ -44,8 +58,6 @@ h6{
     padding: 15px;    
     overflow:hidden;
 }
-
-
 
 #tables-div button{
     margin-left: 5rem;

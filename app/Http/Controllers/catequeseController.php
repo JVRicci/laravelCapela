@@ -49,7 +49,16 @@ class catequeseController extends Controller
         return view('components/catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas],);
     
 
-        return back();
+        //return back();
+    }
+
+    public function search_cons_catequizando(Request $request){
+        $catequizandos = DB::table('catequizandos')
+        ->join('responsavels', 'responsavels.id','=','catequizandos.idResponsavel')
+        ->select('catequizandos.id as id','catequizandos.nome as nome', 'responsavels.responsavel as responsavel')
+        ->where('nome','like','%'.$request->catequizandoTxt."%")->get();
+
+        return back()->with('catequizandos',$catequizandos);
     }
 
 
@@ -123,6 +132,7 @@ class catequeseController extends Controller
         return view('components/catequese/cons-catequizando',['catequizando'=>$catequizando]);
         //return ($catequizando);
     }
+
 
     
     //Cadastros
