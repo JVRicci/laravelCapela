@@ -21,6 +21,7 @@ Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
 
 Route::POST('/cons-catequese','catequeseController@search_catequizandos')->name('cons-turma-reg');
 
+
 Route::POST('/cons-turma/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
  
 Route::GET('/registrar', function(){
@@ -42,6 +43,7 @@ Route::POST('/cad-encontro','catequeseController@cad_encontro')->name('registrar
 
 Route::get('/cons-dizimista','dizimoController@search');
 Route::get('/cons-dizimos/id={id}','dizimoController@search_dizimista');
+Route::POST('/cons-dizimos/id={id}','dizimoController@search_data_dizimo')->name('cons-data-dizimo');
 Route::get('/cons-contas', 'contasController@search');
 
 Route::POST('/delete-dizimo','dizimoController@delete_dizimo');

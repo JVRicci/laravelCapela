@@ -12,6 +12,7 @@
 
 
 <!-- barra de pesquisa da pagina-->
+<br>
 <div class="container" id="catequese-search-div">
     <div class="form-group" id="pesquisa-div" >
         

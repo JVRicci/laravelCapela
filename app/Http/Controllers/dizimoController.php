@@ -88,10 +88,64 @@ class dizimoController extends Controller
         'enderecos.endereco as endereco', 'enderecos.cep as cep', 'enderecos.numero as numero', 'enderecos.cidade as cidade',
         'enderecos.bairro as bairro', 'enderecos.uf as uf')->get()
         ->where('id',$id);
+        
 
         $dizimos = DB::table("dizimos")->get()->where('idDizimista',$id);
 
-        return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista ], ['dizimos'=>$dizimos]);
+        $valorTotal = 0;
+
+        foreach($dizimos as $d){
+            $valorAtual = strtr($d->qtdRecebida, ',','.');
+            $valorTotal= $valorTotal+(floatval($valorAtual));
+            $valorTotal= number_format($valorTotal, 2);
+            //$valorTotal = strtr($valorTotal,'.',',');
+        }
+
+        return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal, 'dizimos'=>$dizimos, ]);
+        
+    }
+
+    public function search_data_dizimo(Request $request){
+        $id = request('id');
+        $data= request("pesquisaDate");
+        $periodo = request("data-opt");
+
+        $dizimista = DB::table("dizimistas")
+        ->join('enderecos','enderecos.id', '=', 'dizimistas.idEndereco')
+        ->join('contatos', 'contatos.id', '=', 'dizimistas.idContato')
+        ->select('dizimistas.id as id', 'dizimistas.nome as nomed', 'dizimistas.cpf as cpf','dizimistas.nascimento as nascimento',
+        'dizimistas.estadoCivil as estadoCivil', 'dizimistas.tipoCasamento as tipoCasamento', 'dizimistas.conjuge as conjuge',
+        'dizimistas.conjugeNascimento as conjugeNascimento','dizimistas.ativo as ativo',
+        'contatos.telefone as telefone', 'contatos.celular as celular', 'contatos..email as email',
+        'enderecos.endereco as endereco', 'enderecos.cep as cep', 'enderecos.numero as numero', 'enderecos.cidade as cidade',
+        'enderecos.bairro as bairro', 'enderecos.uf as uf')->get()
+        ->where('id',$id);
+        
+        $valorTotal = 0;
+
+        
+        $dizimosVal = DB::table("dizimos")->get()->where('idDizimista',$id);
+
+        foreach($dizimosVal as $d){
+            $valorAtual = strtr($d->qtdRecebida, ',','.');
+            $valorTotal= $valorTotal+(floatval($valorAtual));
+            $valorTotal= number_format($valorTotal, 2);
+            //$valorTotal = strtr($valorTotal,'.',',');
+        }
+        
+
+        if($periodo ==  "antes"){
+            $dizimos = DB::table("dizimos")->get()->where('idDizimista',$id)->where('created_at','<=',$data);
+            return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal, 'dizimos'=>$dizimos]);
+
+        }
+
+        elseif($periodo == "depois"){
+            $dizimos = DB::table("dizimos")->get()->where('idDizimista',$id)->where('created_at','>=',$data);
+            return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal,'dizimos'=>$dizimos]);
+        }
+
+        
     }
 
     public function search(){

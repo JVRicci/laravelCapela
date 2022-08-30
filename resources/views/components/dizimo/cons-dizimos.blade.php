@@ -2,6 +2,14 @@
 @section('title','Cadastro do Dizimista')
 @section('content')
 
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.15/jquery.mask.min.js"></script>
+
+
+
 <link rel="stylesheet" href="../style/dizimo/perfil-dizimista.css">
 <link rel='stylesheet' href='../style/main.css'>
 <div id="principal" class="container">
@@ -12,13 +20,13 @@
         
         @foreach ($dizimista as $dizimista)
             <div class="col-6">
-
                 <table id="dados-dizimista" >
                     <tr>
                         <td>
                         <h6> {{$dizimista->id}} - {{$dizimista->nomed}} </h6>
                             
                         </td>
+                        
                     </tr>
                     <tr>
                         <td> CPF: </td>
@@ -98,27 +106,31 @@
                         
 
                 </table>
-                    <br>
-                    
             </div>
-        @endforeach
+            <br>
 
         <div id="dados-dizimo" class="col-3">
 
             <button id="search-btn" class="btn btn-dark">Pesquisar</button>
 
             <div id="pesquisa-div">
-                <form action="/buscaDizimo" method="post">
+                
+            <h6>Valor total doado: R${{$valorTotal}} 
+                
+            </h6>
+                <form action="{{Route ('cons-data-dizimo', ['id' => $dizimista->id] )}}" method="post">
+                @csrf
                     <div class="d-flex flex-row">
-
                         <div class="col-5">
-                            <input type="date" class="form-control">
+                            <input type="hidden" name="id" value="{{$dizimista->id}}">
+                            <input type="date" name="pesquisaDate" class="form-control">
                         </div>
-                        
+                        @endforeach
+
                         <div class="col-4">
                             <select name="data-opt" id="data-opt" class="form-control">
-                                <option value="antes-opt">Antes</option>
-                                <option value="depois-opt">Depois</option>
+                                <option value="antes">Antes</option>
+                                <option value="depois">Depois</option>
                             </select>
                         </div>
 
@@ -160,11 +172,13 @@
                     </form>
                     @endforeach
                 </tbody>
+                
             </table>
-
+        
         </div>
 
     </div>
+    
     
     <div class="row" id="opt-btn-div">
 
@@ -207,7 +221,7 @@
                             <input type="txt" class="form-control" name="idTxt" value="{{request('id')}}">
                         </div>
                         <div class="col-5">
-                            <input type="txt" class="form-control" name="valorTxt" onkeypress="$(this).mask('R$ 999.990,00')"
+                            <input type="text" class="form-control" name="valorTxt" 
                             id="valorTxt" placeholder="Valor" required>
                         </div>
                         <div class="col-5">
@@ -230,12 +244,8 @@
 
 
 <!--Imports de scripts-->
-<script src="js/dizimo/cad-dizimo.js">
+<script src="../js/dizimo/cad-dizimo.js">
 </script>
 
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.15/jquery.mask.min.js"></script>
 
 @endsection
