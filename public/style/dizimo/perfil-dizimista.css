@@ -34,6 +34,10 @@ input [type="text"]{
     width: 70%;
 }
 
+#btns-div{
+ left:50%;
+}
+
 #pesquisa-div{
     background-color: var(--cor-terciaria--);
     border-radius:10px;
@@ -46,7 +50,7 @@ input [type="text"]{
 
 #opt-btn-div{
     margin-top: 1rem !important;
-    margin-left: 35rem !important;
+    margin-left: 15% !important;
 }
 
 #search-btn{
@@ -63,8 +67,8 @@ input [type="text"]{
     display:grid;
 }
 
-.modal-dizimo{
-    border-radius: 10px;
+.modal-content, .modal-header{
+    background: var(--cor-primaria--)
 }
 
 #idDiz{
@@ -78,7 +82,7 @@ input [type="text"]{
     padding: 1rem;
     margin-top: 3vh;
     margin-left: 2rem;
-    overflow: scroll;
+    overflow-y: scroll;
     position:relative;
     display:flex;
     align-items: center;
@@ -94,7 +98,7 @@ input [type="text"]{
     border: none;
     box-shadow: 0 0 7px inset;
     animation: surgir 0.5s;
-    overflow: scroll;
+    overflow-y: scroll;
     width: 27rem;
     
 }

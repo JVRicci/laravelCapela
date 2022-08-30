@@ -11,98 +11,96 @@
             
         
         @foreach ($dizimista as $dizimista)
-        <div class="col-6">
+            <div class="col-6">
 
-            <table id="dados-dizimista" >
-                <tr>
-                    <td>
-                    <h6> {{$dizimista->id}} - {{$dizimista->nomed}} </h6>
-                        
-                    </td>
-                </tr>
-                <tr>
-                    <td> CPF: </td>
-                    <td> {{$dizimista->cpf}}</td>
-                </tr>
-                <tr>
-                    <td>Nascimento:</td>
-                    <td> {{$dizimista->nascimento}}</td>
-                </tr>
-                <tr>
-                    <td>Estado Civil: </td>
-                    <td>{{$dizimista->estadoCivil}}</td>
-                </tr>
-                <tr>
-                    <td>Tipo de Casamento:</td>
-                    <td> {{$dizimista->tipoCasamento}}</td>
-                    
-                </tr>
-                <tr>
-                    <td>Conjuge:</td>
-                    <td> {{$dizimista->conjuge}} </td>
-                
-                </tr>
-                <tr>
-                    <td>Data de Nascimento: </td>
-                    <td>{{$dizimista->conjugeNascimento}}</td>
-                </tr>
-                <tr>
-                    <td> Ativo:</td>
-                    <td>{{$dizimista->ativo}}</td>
-                </tr>
-
-                
-                <div id="conDiv">
-                    <tr class="cabec">
-                        <td >
-                            <hr>
-                            <h6>Contato</h6>
+                <table id="dados-dizimista" >
+                    <tr>
+                        <td>
+                        <h6> {{$dizimista->id}} - {{$dizimista->nomed}} </h6>
+                            
                         </td>
                     </tr>
                     <tr>
-                        <td> Telefone:</td>
-                        <td> {{$dizimista->telefone}}</td>
+                        <td> CPF: </td>
+                        <td> {{$dizimista->cpf}}</td>
                     </tr>
                     <tr>
-                        <td> Celular: </td>
-                        <td> {{$dizimista->celular}}</td>
+                        <td>Nascimento:</td>
+                        <td> {{$dizimista->nascimento}}</td>
                     </tr>
                     <tr>
-                        <td> Celular:</td>
-                        <td> {{$dizimista->email}}</td>
-                    </tr>
-
-                <div id="endDiv">
-                    <tr>
-                        <td><hr>
-                        <h6>Endereço</h6></td>
+                        <td>Estado Civil: </td>
+                        <td>{{$dizimista->estadoCivil}}</td>
                     </tr>
                     <tr>
-                        <td>Endereço:</td>
-                        <td> {{$dizimista->endereco}}</td>
+                        <td>Tipo de Casamento:</td>
+                        <td> {{$dizimista->tipoCasamento}}</td>
+                        
                     </tr>
                     <tr>
-                        <td> Número: </td>
-                        <td> {{$dizimista->numero}}</td>
+                        <td>Conjuge:</td>
+                        <td> {{$dizimista->conjuge}} </td>
+                    
                     </tr>
                     <tr>
-                        <td> Bairro: </td>
-                        <td> {{$dizimista->bairro}}</td>
+                        <td>Data de Nascimento: </td>
+                        <td>{{$dizimista->conjugeNascimento}}</td>
                     </tr>
                     <tr>
-                        <td> Cidade:</td>
-                        <td> {{$dizimista->cidade}}</td>
+                        <td> Ativo:</td>
+                        <td>{{$dizimista->ativo}}</td>
                     </tr>
-                </div>
 
                     
+                    <div id="conDiv">
+                        <tr class="cabec">
+                            <td >
+                                <hr>
+                                <h6>Contato</h6>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td> Telefone:</td>
+                            <td> {{$dizimista->telefone}}</td>
+                        </tr>
+                        <tr>
+                            <td> Celular: </td>
+                            <td> {{$dizimista->celular}}</td>
+                        </tr>
+                        <tr>
+                            <td> Celular:</td>
+                            <td> {{$dizimista->email}}</td>
+                        </tr>
 
-            </table>
-                
-                
-        </div>
+                    <div id="endDiv">
+                        <tr>
+                            <td><hr>
+                            <h6>Endereço</h6></td>
+                        </tr>
+                        <tr>
+                            <td>Endereço:</td>
+                            <td> {{$dizimista->endereco}}</td>
+                        </tr>
+                        <tr>
+                            <td> Número: </td>
+                            <td> {{$dizimista->numero}}</td>
+                        </tr>
+                        <tr>
+                            <td> Bairro: </td>
+                            <td> {{$dizimista->bairro}}</td>
+                        </tr>
+                        <tr>
+                            <td> Cidade:</td>
+                            <td> {{$dizimista->cidade}}</td>
+                        </tr>
+                    </div>
 
+                        
 
+                </table>
+                    <br>
+                    
+            </div>
         @endforeach
 
         <div id="dados-dizimo" class="col-3">
@@ -164,19 +162,27 @@
                 </tbody>
             </table>
 
-    </div>
+        </div>
 
-    <div id="opt-btn-div">
-        <button class="btn btn-dark" id="dizimo-btn" data-toggle="modal" data-target="#modal-dizimo" >
-            Registrar Dizimo
-        </button>
-        <a href="/atualiza-dizimista/id={{$dizimista->id}}">
-            <button  class="btn btn-warning" > 
-                Atualizar Dizimista
-            </button>
-        </a>
     </div>
-</div>
+    
+    <div class="row" id="opt-btn-div">
+
+        <div class="col-7">
+            <a href="/atualiza-dizimista/id={{$dizimista->id}}">
+                <button  class="btn btn-warning" > 
+                    Atualizar Dizimista
+                </button>
+            </a>
+        </div>
+        
+        <div class="col-4">
+            <button class="btn btn-dark" id="dizimo-btn" data-toggle="modal" data-target="#modal-dizimo" >
+                Registrar Dizimo
+            </button>
+        </div>
+        
+    </div>
 </div>
 
 @yield('content')

@@ -33,8 +33,8 @@
                         @foreach ($doadores as $doadores)
                         <tr onclick="carregaId({{$doadores->id}})">        
                             <td scope="row">
-                                <input type='radio' name="doadorSel{{$doadores->id}}" id="" value="{{$doadores->id}}"/></td>
-                             
+                                <input type='hidden' name="doadorSel{{$doadores->id}}" id="" value="{{$doadores->id}}"/></td>
+                               
                             <td scope="row">{{$doadores->id}}</td>
                             <td scope="row">{{$doadores->nome}}</td>
                         </tr>
@@ -109,7 +109,7 @@
             Registrar Doador</button> 
         </div>
         <div Class="col-3">
-            <button value="cadastrar" class="btn btn-dark"
+            <button value="cadastrar" class="btn btn-dark" id="doacaoBtn"
             data-toggle="modal" data-target="#doacaoModal">
             Nova Doação</button>  
         </div>
@@ -159,7 +159,7 @@
   <div class="modal-dialog modal-dialog-centered" role="document">
     <div class="modal-content" id="doacao-modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="regDoacaoTitle">Registrar Doação</h5>
+        <h5 class="modal-title" id="regDoacaoTitle">Registrar Doação de: </h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -168,7 +168,7 @@
             <form method="POST" action="{{route('registrar-doacao')}}">
                 @csrf
             <div class="flex-container" id="formDiv">
-                <input type="text" id="doadorIdTxt" name="doadorIdTxt" required oninvalid="alert('Selecione um doador')"> </input>
+                <input type="hidden" id="doadorIdTxt" name="doadorIdTxt" required oninvalid="alert('Selecione um doador')"> </input>
                 <div class="row">
                     <div class="col-5">
                         <label for="tipoSel">Tipo</label>

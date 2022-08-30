@@ -5,6 +5,8 @@ const listaDoador = $('#doador-table tbody');
 
 var nomes = $('#doador-table tbody').text();
 
+var nomesDoador = $('#doador-table tbody tr td:eq(2)').text();
+
 var tabelaFull= []
 
 
@@ -15,6 +17,7 @@ $(listaDoador).find('tr').each((index, tr)=>{
     +')"><td>'+[$(tr).find('td:eq(0)').html()]+"</td>"+
     "<td>"+[$(tr).find('td:eq(1)').html()]+"</td>"+
     "<td>"+[$(tr).find('td:eq(2)').html()]+"</td></tr>")
+    
 
 })
 function carregaAlterDoa(elemento){
@@ -33,12 +36,16 @@ function pesquisar(elemento){
     $(listaDoador).find('tr').each((index, tr)=>{
 
         var nomeAtual = $(tr).find('td:eq(2)').html().toLowerCase()
+
+
         if(nomeAtual.indexOf(elemento) != -1) {
         
             result.push('<tr onclick="carregaId('+[$(tr).find('td:eq(1)').html()]
             +')"><td>'+[$(tr).find('td:eq(0)').html()]+"</td>"+
             "<td>"+[$(tr).find('td:eq(1)').html()]+"</td>"+
             "<td>"+[$(tr).find('td:eq(2)').html()]+"</td></tr>")}
+            //$('#regDoacaoTitle').append(nomeAtual)
+            
     })
     
     if(elemento==""){ 
@@ -65,6 +72,7 @@ function carregaId(elemento){
 
     let doacaofull = []
     let doacaoDoador = []
+    $('#doacaoBtn').css('display','block')
 
     $(lista).find("tr").each((index, tr)=>{
         doacaofull.push([[$(tr).find('td:eq(0)').html()],
@@ -87,14 +95,18 @@ function carregaId(elemento){
             "<td>"+[$(tr).find('td:eq(6)').html()]+"</td></tr>")
         }
      });
-
     $('#doacao-table tbody tr').css( "display","none");
 
+    
     var doacaoArray = doacaoDoador.filter((este,i)=>doacaoDoador.indexOf(este)===i)
     $('#doacao-table tbody').append(doacaoArray)
 
     $('#doadorIdTxt').val(elemento)
+    $('#doadorNomeTxt').val(elemento)
     $('#doadorSel'+elemento).prop('checked',true);
+
+    $('#regDoacaoTitle').html("Registrar Doação de: ")
+    $('#regDoacaoTitle').append(elemento)
 
      
 };

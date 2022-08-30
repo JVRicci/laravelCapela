@@ -86,6 +86,10 @@ tbody tr:hover{
 
 }
 
+#doacaoBtn{
+    display:none;
+}
+
 #btnDiv{
     padding-right: 5vh;
 }
