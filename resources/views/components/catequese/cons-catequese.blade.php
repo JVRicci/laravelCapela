@@ -112,7 +112,6 @@
 
     </div>
 
-
 </div>
 <!-- Fim das Tabelas de turmas e catequisandos -->
 
@@ -456,7 +455,7 @@
             
             <div class="container" id="turmas-div"> 
                 <div id="pesquisa-div">
-                    <form action="{{Route('cons-catequizando-reg')}}" method="POST" >
+                    <form action="/cons-catequizando/id={id}" method="POST" >
                         @csrf
                         <div class="row">
                             <div class="col-8">

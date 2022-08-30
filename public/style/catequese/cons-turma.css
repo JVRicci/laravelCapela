@@ -22,6 +22,16 @@
     background-color: var(--cor-primaria--);
 }
 
+#verificar-encontros{
+    
+    padding: 1rem;
+    border-radius: 15px;
+    box-shadow: 0 0 5px inset white;
+
+    color:white;
+    background-color: var(--cor-primaria--);
+}
+
 #pesquisa-div{
     padding: 25px;
     color: white;

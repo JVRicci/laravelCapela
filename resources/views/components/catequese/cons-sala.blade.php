@@ -39,16 +39,39 @@
         </div>
         <!-- Fim da tabela de infos da sala-->
 
+        
+        <!--Inicio da div de pesquisa do catequizando-->
+        <div class="col-4" id="search-div">
+
+            <div class="row" id="pesquisa-div">
+                <div class="col-8" >
+                    
+                    @foreach($turma as $t)
+                    <form method="POST" action="{{Route('cons-catequizando-reg',['id'=>$t->id] )}}" >
+                        @csrf
+                            <input type="hidden" name="id" value="{{$t->id}}" placeholder="Catequizando">
+                        
+                        <input type="text" name="catequizandoTxt" class="form-control" id="catequizandoTxt"  placeholder="Catequizando">
+                    @endforeach 
+                </div>
+                <div class="col-2">
+                <button class="btn btn-dark">Pesquisar</button>
+                </form> 
+                </div>
+            </div>     
+        </div>
+        <!--Fim da div de pesquisa do catequizando-->
+
+
         <!--Inicio da div de botões-->
         <div class="col-4" id="btn-func-div">
-            <div class="row">
-            </div>
 
             <div class="row">
                 <div class="col-6">
-                    <button class="btn btn-dark" data-toggle="modal" data-target="#cons-encontro-modal">
-                        Consultar Encontros
+                    <button class="btn btn-dark" data-toggle="modal" data-target="#cad-encontro-modal">
+                        Registrar encontro
                     </button>
+        
                 </div>
                 
                 <div class="col-6">
@@ -60,28 +83,13 @@
         </div>
         <!--Fim da div de botões-->
 
-        <!--Inicio da div de pesquisa do catequizando-->
-        <div class="col-4" id="search-div">
-
-            <div class="row" id="pesquisa-div">
-                <div class="col-8" >
-                    <form action="" method="POST">
-                        @csrf
-                        <input type="text" name="" class="form-control" id="" placeholder="Catequizando">
-                    </form>  
-                </div>
-                <div class="col-2">
-                <button class="btn btn-dark">Pesquisar</button>
-                </div>
-            </div>     
-        </div>
-        <!--Fim da div de pesquisa do catequizando-->
 
     </div>
 
     <div class="row">
         <!--Inicio da tabela de catequizandos-->
-        <div class="container" id="turmas-div">
+        
+        <div class="col-7" id="turmas-div">
             <table class="table table-dark table-striped-columns">
                 <thead class='thead'>
                     <tr>
@@ -107,6 +115,24 @@
                 </tbody>
             </table>
         </div>
+        <div class="col-4" id="verificar-encontros">
+            <table class="table table-dark">
+                <thead>
+                    <tr>
+                        <td>Descrição</td>
+                        <td>Data do Encontro</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($encontros as $e)
+                        <tr id='encontroRow' data-toggle="modal" data-target="#cons-encontro-modal">
+                            <td>{{$e->descricao}}</td>
+                            <td>{{$e->diaEncontro}}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
         <!--Fim da tabela de catequizandos-->
     </div>
 </div>
@@ -127,33 +153,33 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="{{route('registrar-cat-turma')}}" method="POST">
-        @csrf
-        <div class="modal-body">
-                <div id="dados-catequizando-div">
-                        
-                    <div class="row">
-                        <div class="col-8">
-                            <input type="hidden" name="idTxt" value="{{request('id')}}">
-                            <label for="nomeTxt">Nome</label>
-                            <select class="form-control" name="catequizandoTxt" required>
+            <form action="{{route('registrar-cat-turma')}}" method="POST">
+                @csrf
+                <div class="modal-body">
+                        <div id="dados-catequizando-div">
+                                
+                            <div class="row">
+                                <div class="col-8">
+                                    <input type="hidden" name="idTxt" value="{{request('id')}}">
+                                    <label for="nomeTxt">Nome</label>
+                                    <select class="form-control" name="catequizandoTxt" required>
 
-                            @foreach ($catSemSala as $cs)
-                                <option value="{{$cs->id}}"> {{$cs->nome}}</option>
-                            @endforeach
+                                    @foreach ($catSemSala as $cs)
+                                        <option value="{{$cs->id}}"> {{$cs->nome}}</option>
+                                    @endforeach
 
-                            </select>
+                                    </select>
+                                </div>
+                                
+                            </div>
                         </div>
-                        
-                    </div>
+                    
                 </div>
-            
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
-          <input type="submit" class="btn btn-secondary" value="Cadastrar" >
-        </div>
-    </form>
+                <div class="modal-footer">
+                <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
+                <input type="submit" class="btn btn-secondary" value="Cadastrar" >
+                </div>
+            </form>
       </div>
     </div>
   </div>
@@ -181,10 +207,12 @@
                             <input type="text" class="form-control" name="descricaoTxt" placeholder="Nome" required>
                         </div>
                     </div>
+                    <br>
                     <div class="row ">
-                        <div class="col-6">
+                        <div class="col-10">
                         <!--Tabela para registro de faltas -->
-                        <table>
+                        
+                    <table class="table table-dark">
                             <thead>
                                 <tr>
                                     <td>Nome</td>
@@ -216,61 +244,42 @@
 <!-- Modal de cad-encontro-->
 
 <!-- Modal de cons-encontro-->
-<div class="modal fade" id="cons-encontro-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cad-encontro" aria-hidden="true">
+<div class="modal fade" id="cons-encontro-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cons-encontro" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content" >
         <div class="modal-header">
-          <h5 class="modal-title" id="encontro-title-modal">Consultar encontro</h5>
+          <h5 class="modal-title" id="encontro-title-modal">Consulta faltas</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="{{route('registrar-encontro')}}" method="POST">
-        @csrf
         <div class="modal-body">
-
-        <button class="btn btn-dark" data-toggle="modal" data-target="#cad-encontro-modal">Registrar encontro</button>
-        
-                
-            <div id="verificar-encontros">
-                <table class="table table-dark">
-                    <thead>
-                        <tr>
-                            <td>Descrição</td>
-                            <td>Data do Encontro</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($encontros as $e)
-                            <tr id='encontroRow'>
-                                <td>{{$e->descricao}}</td>
-                                <td>{{$e->diaEncontro}}</td>
-                                @foreach($faltas as $c)
-                                <tr id='faltasRows'>
-                                    <td>{{$c->nome}}</td>
-                                    <td>{{$c->faltaEncontro}}</td>
-                                </tr>
-
-                                @endforeach
-                            </tr>
-
-                            
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
             
+        <table class="table table-dark">
+            <thead>
+            <tr>
+                <td>Catequizando</td>
+                <td>Presença</td>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach($faltas as $c)
+                <tr id='faltasRows'>
+                    <td>{{$c->nome}}</td>
+                    <td>{{$c->faltaEncontro}}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
-          <input type="submit" class="btn btn-secondary" value="Registrar" >
-        </div>
-    </form>
       </div>
     </div>
   </div>
 <!-- Modal de cons-encontro-->
+
+<!-- Modal de cons-encontro-->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src='../js/catequese/cons-turma.js'></script>
 
-  @endsection
+@endsection
