@@ -20,13 +20,34 @@ tbody tr:hover{
     display: flex;
 }
 
-
-.div-pesquisa{
-    height: 10vh;
-    width: 50vh;
-    margin-left: auto;
-    margin-right: auto;
+#search-row{
+    margin-left:auto;
+    margin-right:auto;
+    height:5rem;
+    width:100%;
+    
+    
 }
+
+#div-pesquisa{
+    border: 0px none;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 5px;
+    background-color:  var(--cor-terciaria--);
+}
+
+
+
+#div-pesquisa-doacao{
+    border: 0px none;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 5px;
+    background-color:  var(--cor-terciaria--);
+}
+
+
 
 #doadorIdTxt{
     display:none;
@@ -50,7 +71,6 @@ tbody tr:hover{
     margin-left: auto;
     margin-right: auto;
 
-    justify-content: space-around;
 
     overflow: hidden;
 }

@@ -22,10 +22,35 @@ class doacoesController extends Controller
             
             $doadores = doadores::all();
             $doacoes = doacoes::get();
-        
         }
 
         return view('\components\doacoes\doacoes', ['doadores'=> $doadores], ['doacoes'=>$doacoes]);
+    }
+
+    public function search_doacao(Request $request){
+        $doacao = request("pesquisaDoacaoTxt");
+        $dataReceb = request("dataRecebimento");
+        $destino = request("destinoOpt"); 
+
+        if($doacao || $dataReceb || $destino){
+
+            $doadores = doadores::all();
+            $doacoes = doacoes::where('descricao','like','%'.$doacao.'%')->
+                where('datarecebimento','like','%'.$dataReceb.'%')->
+                where('destino','like','%'.$destino.'%')->get();
+
+        }
+        else{
+            
+            $doadores = doadores::all();
+            $doacoes = doacoes::get();
+            return redirect()->back();
+        }
+
+        
+
+        return view('\components\doacoes\doacoes', ['doadores'=> $doadores], ['doacoes'=>$doacoes]);
+        
     }
 
     public function store_doacao(request $request){

@@ -31,7 +31,7 @@ Table{
 #registros-div{
     display: none ;
     background-color:var(--cor-primaria--);
-    /*box-shadow: 0 0 5px inset white;*/
+    /*box-shadow: 0 0 5px inset white;
     padding: 10px;
     margin-bottom: 10px;
     border-radius: 15px;
@@ -39,7 +39,7 @@ Table{
     margin-left:auto;
     position: absolute !important;
     top:4rem;
-    left:22%;
+    left:22%;*/
 
     
     z-index: 1000;

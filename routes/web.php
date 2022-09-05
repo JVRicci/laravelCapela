@@ -11,7 +11,10 @@ Route::get('/', function () {  return redirect('/login');});
 
 
 Route::get('/cad-dizimista','dizimoController@index');
+
 Route::get('/doacoes','doacoesController@search');
+Route::get('/doacoesSearch','doacoesController@search_doacao');
+
 Route::get('/cons-catequese','catequeseController@index');
 Route::get('/cons-eventos','eventosController@index');
 Route::get('/cons-turma/id={id}','catequeseController@cons_turma');

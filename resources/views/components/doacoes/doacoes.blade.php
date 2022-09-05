@@ -6,16 +6,53 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.13/jquery.mask.min.js"></script> 
 <link rel="stylesheet" type="text/css" href="style\doacoes\doacoes.css">
-<link rel='stylesheet' type='text/css' href='style\pesquisa.css'>
 
 
-<div id="div-principal" class="flex-container">
-    <div class="div-pesquisa">
-        <form action="/doacoes" method="get">
-        <input type="text" id="pesquisaTxt" name="pesquisaTxt" class="pesquisa-text" placeholder="Pesquisar Doador"  >
-        </form>
-      </div>
+<div id="div-principal" class="container">
 
+    <div class="row">
+        <div class="col-4">
+            <div id="div-pesquisa" >
+                <h6>Pesquisar Doador</h6>
+
+                <form action="/doacoes" method="get">
+                <input type="text" id="pesquisaTxt" name="pesquisaTxt" class="form-control" placeholder="Pesquisar Doador"  >
+                <!-- class="pesquisa-text" -->
+                </form>
+            </div>
+        </div>
+
+        <div class="col-8">
+            <div id="div-pesquisa-doacao" >
+                
+            <form action="/doacoesSearch" method="get">
+                <div class="row">
+                    <div class="col-4">
+                        <h6>Pesquisar Doação</h6>
+                        <input type="text" id="pesquisaDoacaoTxt" name="pesquisaDoacaoTxt" class="form-control" placeholder="Pesquisar Doação"  >
+                        <!-- class="pesquisa-text" -->
+                    </div>
+
+                    <div class="col-4">
+                        <h6>Data</h6>
+                            <input type="date" name="dataRecebimento" class="form-control" id="">
+                        
+                    </div>
+
+                    <div class="col-4">
+                        <h6>Destino</h6>
+                            <select name="destinoOpt" class="form-control" id="">
+                                <option value="">Todos</option>
+                                <option value="comunidade">Comunidade</option>
+                                <option value="externo">Externo</option>
+                            </select>
+                    
+                    </div>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
 
     <div class="row">
         <div class="col-4">

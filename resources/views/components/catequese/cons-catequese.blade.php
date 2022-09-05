@@ -18,7 +18,7 @@
         
         <div class="row">
                 
-                <div class="col-4">
+                <div id="pesquisa-opt-div" class="col-4">
                     <form action="{{Route('cons-turma-reg')}}" method="POST">
                         @csrf
                         <select name="anoCatequeseCombo" class="form-control">
@@ -30,12 +30,37 @@
                             <option value="Ano 5">Ano 5</option>
                         </select>
                     
-                    </div>
-                        <div class="col-2">
+                </div>
+                    <div class="col-2">
                             <button class="btn btn-dark">Pesquisar</button>
                     </form>  
 
                 </div>   
+                
+                <div id="registros-div" class="col-4">
+                    
+                    <div class="row">
+                        <div class="col-5">
+                            <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
+                                Catequizando
+                            </button>    
+                        </div>  
+
+                        <div class="col-4">
+                            <button class="btn btn-dark" data-toggle="modal"  data-target="#modal-cad-catequista" >
+                                Catequista
+                            </button>
+                        </div>    
+
+                        <div class="col-2">
+                            <button class="btn btn-dark" data-toggle="modal" data-target="#modal-cad-turmas">
+                                Sala
+                            </button>
+                        </div>
+
+                        
+                    </div>
+                </div>
                 
                 <div class="col-4">
                     <button class="btn btn-dark" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Catequizandos</button>
@@ -48,30 +73,6 @@
         </div>
     </div>
 
-    <div id="registros-div" class="row">
-        
-        <div class="row">
-            <div class="col-5">
-                <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
-                    Catequizando
-                </button>    
-            </div>  
-
-            <div class="col-4">
-                <button class="btn btn-dark" data-toggle="modal"  data-target="#modal-cad-catequista" >
-                    Catequista
-                </button>
-            </div>    
-
-            <div class="col-2">
-                <button class="btn btn-dark" data-toggle="modal" data-target="#modal-cad-turmas">
-                    Sala
-                </button>
-            </div>
-
-            
-        </div>
-    </div>
 </div>
 
 <!-- fim da barra de pesquisa -->
