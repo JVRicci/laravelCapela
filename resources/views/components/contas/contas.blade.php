@@ -5,34 +5,46 @@
 
 <div class="menuContas">
 
-    <div class="pesq-div">
+        <div class="pesq-div">
 
-        <dir class="row">
-        <div class="col-lg">
-            
-        <form action="/cons-contas" method="get">
-            <select name="estado" class="form-control" aria-label="Estado da Conta">
-                <option value="">Todas</option>
-                <option value="Aberto">Em Aberto</option>
-                <option value="Vencido">Vencido</option>
-                <option value="Pago">Pago</option>
-            </select>
-        </div>
+        <div class="row">
+        
+        <div class="col-2">
+            <form action="/cons-contas" method="get">
+                    <h6>Situação</h6>
+                        <select name="estado" class="form-control" aria-label="Estado da Conta">
+                            <option value="">Todas</option>
+                            <option value="Aberto">Aberto</option>
+                            <option value="Vencido">Vencido</option>
+                            <option value="Pago">Pago</option>
+                        </select>
+                    </div>
+                    <div class="col-3">
+                    <h6>Vencimento</h6>
+                        <input type="date" name="vencimentoDate" class="form-control">
+                    </div>
+                    <div class="col-3">
+                    <h6>Responsavel</h6>
+                        <select name="responsavelOpt" class="form-control">
+                            <!-- Codigo para responsável-->
+                        </select>
+                    </div>
+                    
+                    <div class="col-2">
+                        <button name="listConta" class="btn btn-dark" id="filtro-btn">Filtrar</button>
+                    </div>
+            </form>
+
             <div class="col-sm">
-            <button name="listConta" class="btn btn-dark" id="filtro-btn">Filtrar</button>
-            </div>
-        </form>
-
-
-            <div class="col-sm">
-            <button name="cadastraConta" class="btn btn-dark" id="caddastrar-btn" 
+            <button name="cadastraConta" class="btn btn-secondary" id="cadastrar-btn" 
             data-toggle="modal" data-target="#cadastroModal">
                 Cadastrar
                 </button>
             </div>
 
-        </dir>
-    </div>
+        </div>
+            
+        </div>
 
     <div class="table-div">
         
@@ -56,8 +68,8 @@
                 <td>{{$contas->valor}}</td>
                 <td>{{$contas->categoria}}</td>
                 <td>{{$contas->fornecedor}}</td>
-                <td>{{$contas->vencimento}}</td>
-                <td>{{$contas->pagamento}}</td>
+                <td>{{\Carbon\Carbon::parse($contas->vencimento)->format('d/m/Y')}}</td>
+                <td>{{\Carbon\Carbon::parse($contas->pagamento)->format('d/m/Y')}}</td>
             </tr>
             @endforeach
         </tbody>
