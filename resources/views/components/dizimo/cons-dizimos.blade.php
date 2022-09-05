@@ -34,7 +34,7 @@
                     </tr>
                     <tr>
                         <td>Nascimento:</td>
-                        <td> {{$dizimista->nascimento}}</td>
+                        <td> {{\Carbon\Carbon::parse($dizimista->nascimento)->format('d/m/Y')}}</td>
                     </tr>
                     <tr>
                         <td>Estado Civil: </td>
@@ -52,7 +52,7 @@
                     </tr>
                     <tr>
                         <td>Data de Nascimento: </td>
-                        <td>{{$dizimista->conjugeNascimento}}</td>
+                        <td>{{\Carbon\Carbon::parse($dizimista->conjugeNascimento)->format('d/m/Y')}}</td>
                     </tr>
                     <tr>
                         <td> Ativo:</td>
@@ -141,9 +141,10 @@
                 </form>
             </div>
 
+            
             <table class="table table-dark" id="tabela-dizimo">
+                
                 <thead class="thead">
-                    <th></th>
                     <th></th>
                     <th>ID</th>
                     <th>Data</th>
@@ -151,26 +152,35 @@
                     <th></th>
                 </thead>
                 <tbody>
-                    @foreach ($dizimos as $dizimos)
-                    <form action="/delete-dizimo" method="post">
-                        @csrf
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td >
-                                <input type="hidden" name='id_dizimo' value="{{$dizimos->id}}">
-                                {{$dizimos->id}}
-                            </td>
-                            <td>{{$dizimos->dataRecebimento}}</td>
-                            <td>{{$dizimos->qtdRecebida}}</td>
-                            <td>
-                                <button id="btn-excluir" class="btn btn-danger"> Excluir</button>
-                            </td>
-                            
-                            <td></td>
-                        </tr>
-                    </form>
-                    @endforeach
+                @if($dizimos!=[])
+                        @foreach ($dizimos as $dizimos)
+                        <form action="/delete-dizimo" method="post">
+                            @csrf
+                            <tr>
+                                <td></td>
+                                <td >
+                                    <input type="hidden" name='id_dizimo' value="{{$dizimos->id}}">
+                                    {{$dizimos->id}}
+                                </td>
+                                <td>{{\Carbon\Carbon::parse($dizimos->dataRecebimento)->format('d/m/Y')}}</td>
+                                <td>R${{$dizimos->qtdRecebida}}</td>
+                                <td></td>
+                                <td>
+                                    <button id="btn-excluir" class="btn btn-danger"> Excluir</button>
+                                </td>
+                                
+                            </tr>
+                        </form>
+                        @endforeach
+                    
+                @else
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>Nenhum dizimo registrado</td>
+                </tr>
+                @endif
+
                 </tbody>
                 
             </table>

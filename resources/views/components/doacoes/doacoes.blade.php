@@ -115,7 +115,7 @@
 
                             <td scope="row" >
                                 <input type="hidden" name="dataRecebimento" id="recebimentoHd" value='{{$doacoes->dataRecebimento}}' data-toggle="modal" data-target="#alter-doacao">
-                                {{$doacoes->dataRecebimento}}
+                                {{\Carbon\Carbon::parse($doacoes->dataRecebimento)->format('d/m/Y')}}
                             </td>
 
                             <td scope="row" >

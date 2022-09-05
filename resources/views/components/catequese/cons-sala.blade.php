@@ -127,7 +127,8 @@
                     @foreach($encontros as $e)
                         <tr id='encontroRow' data-toggle="modal" data-target="#cons-encontro-modal">
                             <td>{{$e->descricao}}</td>
-                            <td>{{$e->diaEncontro}}</td>
+                            <td>{{\Carbon\Carbon::parse($e->diaEncontro)->format('d/m/Y   h:m')}}
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
