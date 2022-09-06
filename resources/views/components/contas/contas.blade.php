@@ -14,29 +14,54 @@
                     <h6>Situação</h6>
                         <select name="estado" class="form-control" aria-label="Estado da Conta">
                             <option value="">Todas</option>
-                            <option value="Aberto">Aberto</option>
-                            <option value="Vencido">Vencido</option>
-                            <option value="Pago">Pago</option>
+                            <option value="aberto">Aberto</option>
+                            <option value="vencido">Vencido</option>
+                            <option value="pago">Pago</option>
                         </select>
                     </div>
-                    <div class="col-3">
+                    <div class="col-2">
+                    <h6>Categoria</h6>
+                        <select name="categoriaOpt" class="form-control" aria-label="Estado da Conta">
+                            <option value="">Todas</option>
+                            <option value="unico">Único</option>
+                            <option value="mensal">Mensal</option>
+                            <option value="anual">Anual</option>
+                        </select>
+                    </div>
+
+                    <div class="col-2">
                     <h6>Vencimento</h6>
                         <input type="date" name="vencimentoDate" class="form-control">
                     </div>
-                    <div class="col-3">
+                    <div class="col-1">
+                    <h6>Periodo</h6>
+                        <select name="vencimentoDate" class="form-control">
+                            <option value="antes">Antes</option>
+                            <option value="depois">Depois</option>
+                        </select>
+                    </div>
+
+                    <div class="col-2">
                     <h6>Responsavel</h6>
                         <select name="responsavelOpt" class="form-control">
-                            <!-- Codigo para responsável-->
+                            <option value="">Todos</option>
+
+                            @foreach ($responsavel as $r)
+                            <option value="{{$r->name}}">{{$r->name}}</option><!--{ {nomeUser} }-->
+                            @endforeach
+
                         </select>
                     </div>
                     
-                    <div class="col-2">
-                        <button name="listConta" class="btn btn-dark" id="filtro-btn">Filtrar</button>
+                    <div class="col-1">
+                        <br>
+                        <button name="listConta" class="btn btn-secondary" id="filtro-btn">Filtrar</button>
                     </div>
             </form>
 
-            <div class="col-sm">
-            <button name="cadastraConta" class="btn btn-secondary" id="cadastrar-btn" 
+            <div class="col-1">
+                <br>
+            <button name="cadastraConta" class="btn btn-info" id="cadastrar-btn" 
             data-toggle="modal" data-target="#cadastroModal">
                 Cadastrar
                 </button>
@@ -58,6 +83,7 @@
             <th>Fornecedor</th>
             <th>Vencimento</th>
             <th>Pagamento</th>
+            <th>Responsavel</th>
         </thead>
         <tbody class="tbody">
             @foreach ($contas as $contas)
@@ -70,6 +96,9 @@
                 <td>{{$contas->fornecedor}}</td>
                 <td>{{\Carbon\Carbon::parse($contas->vencimento)->format('d/m/Y')}}</td>
                 <td>{{\Carbon\Carbon::parse($contas->pagamento)->format('d/m/Y')}}</td>
+                <td>{{$contas->responsavel}}</td>
+                <td><button class="btn btn-warning" data-toggle="modal" data-target="#alteraModal">Alterar</button></td>
+                <td><button class="btn btn-danger" data-toggle="modal" data-target="#excluirModal">Excluir</button></td>
             </tr>
             @endforeach
         </tbody>
@@ -78,6 +107,7 @@
     </div>
 </div>
 
+<!-- Inicio Modal de cadastro-->
 <div class="modal fade" id="cadastroModal" tabindex="-1" role="dialog" aria-labelledby="cadastroModal" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered " role="document">
     <div class="modal-content">
@@ -143,7 +173,7 @@
                     
                     <select name="responsavelCombo" id="responsavelCombo" class="form-control">
                         @foreach ($responsavel as $responsavel)
-                            <option value="nomeUser">{{$responsavel->name}}</option><!--{ {nomeUser} }-->
+                            <option value="{{$responsavel->name}}">{{$responsavel->name}}</option><!--{ {nomeUser} }-->
                         @endforeach
                     </select>
                 </div>
@@ -178,5 +208,143 @@
     </div>
   </div>
 </div>
+<!-- Fim Modal de cadastro-->
 
+<!-- Inicio -->
+<div class="modal fade" id="alteraModal" tabindex="-1" role="dialog" aria-labelledby="alteraModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cadastroModalLabel">Alterar Conta</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        </div>
+        
+        <form id="cad-conta" action="" method="post">
+        @csrf
+        <div class="modal-body">
+
+                <div class="container">
+                <div class="row">
+                    <div class="col-7">
+                        <label for="descricaoTxt">Descrição</label>
+                        <input type="text" class="form-control" name="descricaoTxt" placeholder="Descrição" required>
+                    </div>
+                    
+                    <div class="col-5">
+                        <label for="pagamentoDate">Pagamento</label>
+                            <input type="date" name="pagamentoDate" class="form-control" required>
+                        
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm">
+                        <label for="valorTxt">Valor</label>
+                        <input type="text" name="valorTxt" class="form-control" required>
+                    </div>
+
+                    <div class="col-sm">
+                        <label for="categoriaCombo">Categoria</label>
+                            <select name="categoriaCombo" id="categoriaCombo" class="form-control" required>
+                                <option value=""></option>
+                                <option value="Unico">Unico</option>
+                                <option value="Mensal">Mensal</option>
+                                <option value="Anual">Anual</option>
+                            </select>
+                        
+                    </div>
+
+                    <div class="col-sm">
+                        <label for="vencimentoDate">Vencimento</label>
+                        <input type="date" name="vencimentoDate" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <label for="fonecedorText">Fornecedor</label>
+                        <input type="text" name="fonecedorTxt" id="fonecedorTxt" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-4">
+                        <label for="responsavelCombo">Responsavel: </label>
+                        
+                        <select name="responsavelCombo" id="responsavelCombo" class="form-control">
+                            <!--foreach ($responsavel as $res)-->
+                                <option value="$res->name">$responsavel->name</option><!--{ {nomeUser} }-->
+                            <!--endforeach-->
+                        </select>
+                    </div>
+
+                    <div class="col-4">
+                        <label for="pagamentoCombo">Pagamento:</label>
+                        <select name="pagamentoCombo" id="pagamentoCombo" class="form-control">
+                            <option value="cartao">Cartão</option>
+                            <option value="boleto">Boleto</option>
+                            <option value="dinheiro">Dinheiro</option>
+                        </select>
+                    </div>
+
+                    <div class="col-4">
+                        <label for="estadoCombo">Estado</label>
+                        <select name="estadoCombo" id="estadoCombo" class="form-control">
+                            <option value="Aberta">Aberta</option>
+                            <option value="Vencida">Vencida</option>
+                            <option value="Paga">Paga</option>
+                        </select>
+                    </div>
+                </div>
+        
+            
+                </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            <input type="submit" class="btn btn-dark" value="Registrar"></input>
+        </div>
+       </form>
+    </div>
+  </div>
+</div>
+
+<!--Inicio modal excluir-->
+<div class="modal fade" id="excluirModal" tabindex="-1" role="dialog" aria-labelledby="excluirModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cadastroModalLabel">Excluir Conta</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        </div>
+        
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-6">
+                    <h6>Deseja mesmo excluir?</h6>
+                </div>
+            </div>
+            
+            <div class="row">
+
+                <div class="col-9">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Voltar</button>
+                </div>
+
+                <div class="col-2">
+                    <input type="submit" class="btn btn-danger" value="Excluir"></input>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+      </div>
+    </div>
+  </div>
+</div>
+<!--Fim modal excluir-->
 @endsection

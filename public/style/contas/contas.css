@@ -8,14 +8,17 @@ h6{
     position: inherit;
     justify-content:center;
     align-items:center;
-    margin-top: 2%;
+    margin-top: 1rem;
     margin-left: auto;
     margin-right: auto;
 
     border-radius: 10px;
     box-shadow: 0 0 5px rgb(255, 255, 255) inset;
 
-    width: 138vh;
+    width: 97%;
+    max-width: 97%;
+    height: 90%;
+    max-height: 90%;
     background: var(--cor-primaria--);
 }
 
@@ -27,7 +30,7 @@ h6{
     border-radius: 10px;
     box-shadow: 0 0 5px rgb(255, 255, 255) inset;
 
-    width: 132vh;
+    width: 100%;
 
 }
 
