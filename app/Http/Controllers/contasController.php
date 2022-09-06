@@ -8,19 +8,49 @@ use Illuminate\Http\Request;
 
 class contasController extends Controller
 {
-    public function search(){
-        $search = request('estado');
+    
+    public function search(Request $request){
+        $estado = request("estado");
+        $categoria = request("categoriaOpt");
+        $vencimento = request("vencimentoDate");
+        $periodo = request("periodoOpt");
+        $responsavelTxt = request("responsavelOpt");
 
         $responsavel = User::all();
         
-        if($search){
-            $contas = contas::where('estado','like','%'.$search.'%')->get();
-        }else if($search==""){
+        if($periodo == ""){
+            $contas = contas::where("estado","like","%".$estado."%")
+            ->where("categoria","like","%".$categoria."%")
+            ->where("responsavel","like","%".$responsavelTxt."%")->get();
+        
+            return view('components/contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
+            
+        }
+        else if ($periodo == "antes"){
+            $contas = contas::where("estado","like","%".$estado."%")
+            ->where("categoria","like","%".$categoria."%")
+            ->where("vencimento","<=",$vencimento)
+            ->where("responsavel","like","%".$responsavelTxt."%")->get();
+        
+            return view('components/contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
+        }
+        if ($periodo == "depois"){
+
+            $contas = contas::where("estado","like","%".$estado."%")
+            ->where("categoria","like","%".$categoria."%")
+            ->where("vencimento",">=",$vencimento)
+            ->where("responsavel","like","%".$responsavelTxt."%")->get();
+        
+            return view('components/contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
+
+        }
+        else{
 
             $contas = contas::all();
         }
+
+        return $periodo;
         
-        return view('components/contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
     }
 
     public function store_conta(request $request){

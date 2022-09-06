@@ -21,6 +21,10 @@ h6{
     max-height: 90%;
     background: var(--cor-primaria--);
 }
+#periodo-div{
+    display:none;
+}
+
 
 .pesq-div{
     background-color: var(--cor-terciaria--);

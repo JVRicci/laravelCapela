@@ -97,6 +97,27 @@
                 </a>
 
             </div>
+            <div class="col-4">
+
+            <form action="/logout" method="post">
+            @csrf
+
+                <a href="/logout" onclick="event.preventDefault();
+                    this.closest('form').submit();">
+                    <div class='option'>
+                        <div class="opt-cont">
+                            <div class="div-img">
+                                <img src="img/sair.png" alt="">
+                                    
+                            </div>
+                            
+                        </div>
+                        <h3>Sair</h3>
+                    </div>
+                </a>
+            </form>
+
+            </div>
 
 
         </div>

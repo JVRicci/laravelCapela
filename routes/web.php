@@ -55,7 +55,6 @@ Route::POST('/delete-doacao','doacoesController@delete_doacao');
 Route::POST('/atualiza-doacao','doacoesController@update_doacao');
 Route::POST('/alterar-dizimista/id={id}','dizimoController@update_dizimista');
 
-
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),

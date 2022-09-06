@@ -23,19 +23,20 @@
                     <h6>Categoria</h6>
                         <select name="categoriaOpt" class="form-control" aria-label="Estado da Conta">
                             <option value="">Todas</option>
-                            <option value="unico">Único</option>
-                            <option value="mensal">Mensal</option>
-                            <option value="anual">Anual</option>
+                            <option value="Unico">Único</option>
+                            <option value="Mensal">Mensal</option>
+                            <option value="Anual">Anual</option>
                         </select>
                     </div>
 
                     <div class="col-2">
                     <h6>Vencimento</h6>
-                        <input type="date" name="vencimentoDate" class="form-control">
+                        <input type="date" name="vencimentoDate" id="vencimentoDate" class="form-control">
                     </div>
-                    <div class="col-1">
+                    <div class="col-1.6" id="periodo-div">
                     <h6>Periodo</h6>
-                        <select name="vencimentoDate" class="form-control">
+                        <select name="periodoOpt" class="form-control">
+                            <option value=""></option>
                             <option value="antes">Antes</option>
                             <option value="depois">Depois</option>
                         </select>
@@ -128,20 +129,18 @@
                     <label for="descricaoTxt">Descrição</label>
                     <input type="text" class="form-control" name="descricaoTxt" placeholder="Descrição" required>
                 </div>
-                
-                <div class="col-5">
-                    <label for="pagamentoDate">Pagamento</label>
-                        <input type="date" name="pagamentoDate" class="form-control" required>
-                    
-                </div>
-            </div>
-
-
-            <div class="row">
                 <div class="col-sm">
                     <label for="valorTxt">Valor</label>
                     <input type="text" name="valorTxt" class="form-control" required>
                 </div>
+                
+            </div>
+
+
+            <div class="row">
+                
+
+                
 
                 <div class="col-sm">
                     <label for="categoriaCombo">Categoria</label>
@@ -189,14 +188,19 @@
 
                 <div class="col-4">
                     <label for="estadoCombo">Estado</label>
-                    <select name="estadoCombo" id="estadoCombo" class="form-control">
+                    <select name="estadoCombo" id="estadoCombo" class="form-control" required>
                         <option value="Aberta">Aberta</option>
                         <option value="Vencida">Vencida</option>
-                        <option value="Paga">Paga</option>
+                        <option value="Pago">Pago</option>
                     </select>
                 </div>
             </div>
-       
+            <div class="row">
+                <div class="col-5" id="pagamento-div">
+                    <label for="pagamentoDate">Pagamento</label>
+                        <input type="date" name="pagamentoDate" id="pagamentoDate" class="form-control" required>
+                </div>
+            </div>
         
             </div>
       </div>
@@ -347,4 +351,7 @@
   </div>
 </div>
 <!--Fim modal excluir-->
+
+<script src="../js/contas/contas.js"></script>
+
 @endsection
