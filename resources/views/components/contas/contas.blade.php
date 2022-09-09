@@ -14,7 +14,7 @@
                     <h6>Situação</h6>
                         <select name="estado" class="form-control" aria-label="Estado da Conta">
                             <option value="">Todas</option>
-                            <option value="aberto">Aberto</option>
+                            <option value="aberta">Aberta</option>
                             <option value="vencido">Vencido</option>
                             <option value="pago">Pago</option>
                         </select>
@@ -56,7 +56,7 @@
                     
                     <div class="col-1">
                         <br>
-                        <button name="listConta" class="btn btn-secondary" id="filtro-btn">Filtrar</button>
+                        <button name="listConta" id="listConta" class="btn btn-secondary" id="filtro-btn">Filtrar</button>
                     </div>
             </form>
 
@@ -85,12 +85,14 @@
             <th>Vencimento</th>
             <th>Pagamento</th>
             <th>Responsavel</th>
+            <th>Estado</th>
+            <th>Pagamento</th>
         </thead>
         <tbody class="tbody">
             @foreach ($contas as $contas)
             <tr>
                 <td></td>
-                <td>{{$contas->id}}</td>
+                <td class="id">{{$contas->id}}</td>
                 <td>{{$contas->descricao}}</td>
                 <td>{{$contas->valor}}</td>
                 <td>{{$contas->categoria}}</td>
@@ -98,7 +100,9 @@
                 <td>{{\Carbon\Carbon::parse($contas->vencimento)->format('d/m/Y')}}</td>
                 <td>{{\Carbon\Carbon::parse($contas->pagamento)->format('d/m/Y')}}</td>
                 <td>{{$contas->responsavel}}</td>
-                <td><button class="btn btn-warning" data-toggle="modal" data-target="#alteraModal">Alterar</button></td>
+                <td>{{$contas->estado}}</td>
+                <td>{{$contas->formaPagamento}}</td>
+                <td><button class="btn btn-warning" id="alterarBtn" data-toggle="modal" data-target="#alteraModal">Alterar</button></td>
                 <td><button class="btn btn-danger" data-toggle="modal" data-target="#excluirModal">Excluir</button></td>
             </tr>
             @endforeach
@@ -227,18 +231,23 @@
         
         <form id="cad-conta" action="" method="post">
         @csrf
+
         <div class="modal-body">
 
                 <div class="container">
                 <div class="row">
+                    
+                <input type="hidden" name="idAltera" value="0">
+
                     <div class="col-7">
                         <label for="descricaoTxt">Descrição</label>
-                        <input type="text" class="form-control" name="descricaoTxt" placeholder="Descrição" required>
-                    </div>
+                        <input type="text" class="form-control" name="descricaoTxt" 
+                        id="descAlterTxt" placeholder="Descrição" required>
+                        </div>
                     
                     <div class="col-5">
                         <label for="pagamentoDate">Pagamento</label>
-                            <input type="date" name="pagamentoDate" class="form-control" required>
+                            <input type="date" name="pagamentoDate"  class="form-control" required>
                         
                     </div>
                 </div>
@@ -252,8 +261,7 @@
 
                     <div class="col-sm">
                         <label for="categoriaCombo">Categoria</label>
-                            <select name="categoriaCombo" id="categoriaCombo" class="form-control" required>
-                                <option value=""></option>
+                            <select name="categoriaCombo" id="categoriaCombo"  class="form-control" required>
                                 <option value="Unico">Unico</option>
                                 <option value="Mensal">Mensal</option>
                                 <option value="Anual">Anual</option>
@@ -263,7 +271,7 @@
 
                     <div class="col-sm">
                         <label for="vencimentoDate">Vencimento</label>
-                        <input type="date" name="vencimentoDate" class="form-control" required>
+                        <input type="date" name="vencimentoDate"  class="form-control" required>
                     </div>
                 </div>
 
@@ -279,15 +287,16 @@
                         <label for="responsavelCombo">Responsavel: </label>
                         
                         <select name="responsavelCombo" id="responsavelCombo" class="form-control">
-                            <!--foreach ($responsavel as $res)-->
-                                <option value="$res->name">$responsavel->name</option><!--{ {nomeUser} }-->
-                            <!--endforeach-->
+                        @foreach ($responsavel as $r)
+                            <option value="$r->name}}">$r->name}}</option><!--{ {nomeUser} }-->
+                        @endforeach
                         </select>
                     </div>
 
                     <div class="col-4">
                         <label for="pagamentoCombo">Pagamento:</label>
                         <select name="pagamentoCombo" id="pagamentoCombo" class="form-control">
+
                             <option value="cartao">Cartão</option>
                             <option value="boleto">Boleto</option>
                             <option value="dinheiro">Dinheiro</option>
@@ -306,10 +315,11 @@
         
             
                 </div>
+                
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-            <input type="submit" class="btn btn-dark" value="Registrar"></input>
+            <input type="submit" class="btn btn-warning" value="Atualizar"></input>
         </div>
        </form>
     </div>

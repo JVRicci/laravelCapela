@@ -25,6 +25,16 @@ h6{
     display:none;
 }
 
+.table-div{
+    height:23rem;
+    max-height:23rem;
+    overflow-y: scroll;
+    background-color: #343a40;
+    border-radius: 10px;
+}
+#tabela-contas{
+    box-shadow: none;
+}
 
 .pesq-div{
     background-color: var(--cor-terciaria--);

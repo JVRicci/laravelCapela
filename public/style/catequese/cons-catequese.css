@@ -22,6 +22,11 @@ Table{
     margin-left: auto;
 }
 
+#cadatros-btn{
+    position:fixed;
+    right: 25%;
+}
+
 #turmas-div #pesquisa-div{
     background-color: var(--cor-terciaria--);
     
@@ -31,17 +36,8 @@ Table{
 #registros-div{
     display: none ;
     background-color:var(--cor-primaria--);
-    /*box-shadow: 0 0 5px inset white;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 15px;
-    width: 47%;
-    margin-left:auto;
-    position: absolute !important;
-    top:4rem;
-    left:22%;*/
 
-    
+    left:1%;
     z-index: 1000;
 }
 

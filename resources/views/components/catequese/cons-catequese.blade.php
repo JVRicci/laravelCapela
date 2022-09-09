@@ -29,15 +29,16 @@
                             <option value="Ano 4">Ano 4</option>
                             <option value="Ano 5">Ano 5</option>
                         </select>
+                        
                     
-                </div>
-                    <div class="col-2">
+                    
+                </div> 
+                <div class="col-2" id="btn-pesquisa-div">
                             <button class="btn btn-dark">Pesquisar</button>
-                    </form>  
-
+                    </form> 
                 </div>   
                 
-                <div id="registros-div" class="col-4">
+                <div id="registros-div" class="col-6">
                     
                     <div class="row">
                         <div class="col-5">
@@ -62,7 +63,7 @@
                     </div>
                 </div>
                 
-                <div class="col-4">
+                <div class="col-4" id="catequizandos-div">
                     <button class="btn btn-dark" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Catequizandos</button>
                 </div>  
 

@@ -22,9 +22,7 @@ $(listaDizimista).find('tr').each((index, tr)=>{
 //função de pesquisa
 function pesquisar(elemento){
 
-    var valElemento = elemento
 
-    var nomes = $('#dizimistas tbody').text();
     
     var result= []
 
