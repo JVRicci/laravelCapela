@@ -8,6 +8,9 @@ $(document).ready(($)=>{
 
     var pagamentoDiv = $("#pagamento-div");
 
+    
+    var linhas = $('#tabela-contas tbody').text();
+
     vencimentoDate.keyup((e)=>{
         periodoDiv.css("display","block");
     })
@@ -27,20 +30,30 @@ $(document).ready(($)=>{
     })
 
 
-    //carrega dados da conta no modal alterar
-
-    $("#tabela-contas tbody").on("click","#alterarBtn",(e)=>{//
-
-        var nome =$("#tabela-contas tbody").find('tr:eq('+1+')').find('td:eq(2)').html();
-
-        var id = $(this).closest('td').text();
-        var descricao = $(nome).find('td:eq(2)').text();
-        
-        alert(nome);
-
-        //alert($("#tabela-contas tbody").find('tr:eq(0)').find('td:eq(2)').html())
-
-        
-    })
+    
 
 })
+
+function alterarDados(linha){
+
+
+    var row = $(linha).closest('tr')
+
+    var id = row.find('td:eq(1)').text();
+    var descricao = row.find('td:eq(2)').text();
+    var valor = row.find('td:eq(3)').text();
+    var categoria = row.find('td:eq(4)').text();
+    var fornecedor = row.find('td:eq(5)').text();
+    var vencimento = row.find('td:eq(6)').text();
+    var pagamento = row.find('td:eq(7)').text(); 
+    var responsavel = row.find('td:eq(8)').text(); 
+    var estado = row.find('td:eq(9)').text(); 
+    var pagamento = row.find('td:eq(10)').text(); 
+
+    $('#descAlterTxt').val(descricao);
+    $('#valAlterTxt').val(valor);
+    $("#categAlterCombo").val(categoria);
+    $("#fonecAlterTxt").val(fornecedor);
+    
+
+}

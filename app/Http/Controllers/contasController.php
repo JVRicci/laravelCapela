@@ -53,6 +53,7 @@ class contasController extends Controller
         
     }
 
+
     public function store_conta(request $request){
         //['descricao', 'valor','categoria','fornecedor','vencimento','responsavel',
         //'pagamento','formaPagamento','estado'];

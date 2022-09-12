@@ -104,6 +104,7 @@ function carregaId(elemento){
     $('#doadorIdTxt').val(elemento)
     $('#doadorNomeTxt').val(elemento)
     $('#doadorSel'+elemento).props('checked',true);
+    
 
     $('#regDoacaoTitle').html("Registrar Doação de: "+elemento)
 

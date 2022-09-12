@@ -90,9 +90,9 @@
         </thead>
         <tbody class="tbody">
             @foreach ($contas as $contas)
-            <tr>
+            <tr >
                 <td></td>
-                <td class="id">{{$contas->id}}</td>
+                <td >{{$contas->id}}</td>
                 <td>{{$contas->descricao}}</td>
                 <td>{{$contas->valor}}</td>
                 <td>{{$contas->categoria}}</td>
@@ -102,7 +102,10 @@
                 <td>{{$contas->responsavel}}</td>
                 <td>{{$contas->estado}}</td>
                 <td>{{$contas->formaPagamento}}</td>
-                <td><button class="btn btn-warning" id="alterarBtn" data-toggle="modal" data-target="#alteraModal">Alterar</button></td>
+                <td><button class="btn btn-warning" onclick="alterarDados(this)" data-toggle="modal" 
+                data-target="#alteraModal" >Alterar</button></td>
+            
+
                 <td><button class="btn btn-danger" data-toggle="modal" data-target="#excluirModal">Excluir</button></td>
             </tr>
             @endforeach
@@ -240,14 +243,15 @@
                 <input type="hidden" name="idAltera" value="0">
 
                     <div class="col-7">
-                        <label for="descricaoTxt">Descrição</label>
+                        <label for="descAlterTxt">Descrição</label>
                         <input type="text" class="form-control" name="descricaoTxt" 
                         id="descAlterTxt" placeholder="Descrição" required>
                         </div>
                     
                     <div class="col-5">
                         <label for="pagamentoDate">Pagamento</label>
-                            <input type="date" name="pagamentoDate"  class="form-control" required>
+                            <input type="date" name="pagamentoDate" id="pagAlterDate"  
+                            class="form-control" required>
                         
                     </div>
                 </div>
@@ -256,12 +260,13 @@
                 <div class="row">
                     <div class="col-sm">
                         <label for="valorTxt">Valor</label>
-                        <input type="text" name="valorTxt" class="form-control" required>
+                        <input type="text" name="valorTxt" id="valAlterTxt"
+                         class="form-control" required>
                     </div>
 
                     <div class="col-sm">
                         <label for="categoriaCombo">Categoria</label>
-                            <select name="categoriaCombo" id="categoriaCombo"  class="form-control" required>
+                            <select name="categoriaCombo" id="categAlterCombo"  class="form-control" required>
                                 <option value="Unico">Unico</option>
                                 <option value="Mensal">Mensal</option>
                                 <option value="Anual">Anual</option>
@@ -288,7 +293,7 @@
                         
                         <select name="responsavelCombo" id="responsavelCombo" class="form-control">
                         @foreach ($responsavel as $r)
-                            <option value="$r->name}}">$r->name}}</option><!--{ {nomeUser} }-->
+                            <option value="{{$responsavel->name}}">{{$responsavel->name}}</option><!--{ {nomeUser} }-->
                         @endforeach
                         </select>
                     </div>
@@ -363,5 +368,6 @@
 <!--Fim modal excluir-->
 
 <script src="../js/contas/contas.js"></script>
+<script src="../js/contas/contas-mask.js"></script>
 
 @endsection
