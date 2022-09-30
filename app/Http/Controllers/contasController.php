@@ -53,6 +53,37 @@ class contasController extends Controller
         
     }
 
+    public function update_conta(){
+
+        $id= request('idAltera');
+        $descricao = request('descAlterTxt');
+        $dataPagamento = request('pagAlterDate');
+        $valor = request('valAlterTxt');
+        $categoria = request('categAlterCombo');
+        $dataVencimento = request ('vencAlterDate');
+        $fornecedor =  request('fonecAlterTxt');
+        $responsavel = request ('responsAlterCombo');
+        $formaPagamento = request('pagFormAltCombo');
+        $estado = request('estAlterCombo');
+
+        $atualiza = contas::where('id',$id)->update(
+            [
+                'descricao'=>$descricao,
+                'valor'=>$valor,
+                'categoria'=>$categoria,
+                'fornecedor'=>$fornecedor,
+                'vencimento'=>$dataVencimento,
+                'responsavel'=>$responsavel,
+                'pagamento'=>$dataPagamento,
+                'formaPagamento'=>$formaPagamento,
+                'estado'=>$estado,
+            ]
+            );
+
+
+        return back();
+    }
+
 
     public function store_conta(request $request){
         //['descricao', 'valor','categoria','fornecedor','vencimento','responsavel',
@@ -68,6 +99,11 @@ class contasController extends Controller
             'formaPagamento'=>$request->pagamentoCombo,
             'estado'=>$request->estadoCombo
         ]);
+        return back();
+    }
+
+    public function delete_conta(request $request){
+        contas::where('id',$request->iddel)->delete();
         return back();
     }
 }

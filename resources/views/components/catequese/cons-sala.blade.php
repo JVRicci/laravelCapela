@@ -11,7 +11,7 @@
     <div class="row" id="row-dados-div">
         
         <!-- Inicio da tabela de infos da sala-->
-        <div class="col-3" id="dados-turma-div">
+        <div class="col-md" id="dados-turma-div">
             <table id="table-turma-div">
                 @foreach($turma as $t)
                 <tr>
@@ -67,17 +67,18 @@
         <div class="col-4" id="btn-func-div">
 
             <div class="row">
-                <div class="col-6">
+                <div class="col-sm">
                     <button class="btn btn-dark" data-toggle="modal" data-target="#cad-encontro-modal">
-                        Registrar encontro
+                    Registrar encontro
                     </button>
-        
+                        
                 </div>
-                
-                <div class="col-6">
+
+                <div class="col-sm">
                     <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
-                        Adcionar Catequizando
+                        Registrar Catequizando
                     </button>
+                        
                 </div>
             </div>
         </div>
@@ -89,8 +90,8 @@
     <div class="row">
         <!--Inicio da tabela de catequizandos-->
         
-        <div class="col-7" id="turmas-div">
-            <table class="table table-dark table-striped-columns">
+        <div class="col-md" id="turmas-div">
+            <table id="turma-ttb" class="table table-dark table-striped-columns">
                 <thead class='thead'>
                     <tr>
                         <td>ID</td>
@@ -115,6 +116,9 @@
                 </tbody>
             </table>
         </div>
+        <!--Fim da tabela de catequizandos-->
+
+        <!--Tabela de encontros-->
         <div class="col-4" id="verificar-encontros">
             <table class="table table-dark">
                 <thead>
@@ -134,7 +138,7 @@
                 </tbody>
             </table>
         </div>
-        <!--Fim da tabela de catequizandos-->
+        <!--Fim da tabela de encontros-->
     </div>
 </div>
 

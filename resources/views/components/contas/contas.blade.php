@@ -106,7 +106,9 @@
                 data-target="#alteraModal" >Alterar</button></td>
             
 
-                <td><button class="btn btn-danger" data-toggle="modal" data-target="#excluirModal">Excluir</button></td>
+                <td><button class="btn btn-danger" id="delBtn" onclick="idDeleta({{$contas->id}})"
+                data-target="#excluirModal" data-toggle="modal">
+                Excluir</button></td>
             </tr>
             @endforeach
         </tbody>
@@ -232,7 +234,7 @@
         </button>
         </div>
         
-        <form id="cad-conta" action="" method="post">
+        <form id="altera-conta" action="{{route('atualizarContas')}}" method="post">
         @csrf
 
         <div class="modal-body">
@@ -240,17 +242,17 @@
                 <div class="container">
                 <div class="row">
                     
-                <input type="hidden" name="idAltera" value="0">
+                <input type="hidden" name="idAltera" id="idAltera" >
 
                     <div class="col-7">
                         <label for="descAlterTxt">Descrição</label>
-                        <input type="text" class="form-control" name="descricaoTxt" 
+                        <input type="text" class="form-control" name="descAlterTxt" 
                         id="descAlterTxt" placeholder="Descrição" required>
                         </div>
                     
                     <div class="col-5">
-                        <label for="pagamentoDate">Pagamento</label>
-                            <input type="date" name="pagamentoDate" id="pagAlterDate"  
+                        <label for="pagAlterDate">Pagamento</label>
+                            <input type="date" name="pagAlterDate" id="pagAlterDate"  
                             class="form-control" required>
                         
                     </div>
@@ -259,14 +261,14 @@
 
                 <div class="row">
                     <div class="col-sm">
-                        <label for="valorTxt">Valor</label>
-                        <input type="text" name="valorTxt" id="valAlterTxt"
+                        <label for="valAlterTxt">Valor</label>
+                        <input type="text" name="valAlterTxt" id="valAlterTxt"
                          class="form-control" required>
                     </div>
 
                     <div class="col-sm">
-                        <label for="categoriaCombo">Categoria</label>
-                            <select name="categoriaCombo" id="categAlterCombo"  class="form-control" required>
+                        <label for="categAlterCombo">Categoria</label>
+                            <select name="categAlterCombo" id="categAlterCombo"  class="form-control" required>
                                 <option value="Unico">Unico</option>
                                 <option value="Mensal">Mensal</option>
                                 <option value="Anual">Anual</option>
@@ -275,23 +277,23 @@
                     </div>
 
                     <div class="col-sm">
-                        <label for="vencimentoDate">Vencimento</label>
-                        <input type="date" name="vencimentoDate"  class="form-control" required>
+                        <label for="vencAlterDate">Vencimento</label>
+                        <input type="date" name="vencAlterDate"  class="form-control" required>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-12">
-                        <label for="fonecedorText">Fornecedor</label>
-                        <input type="text" name="fonecedorTxt" id="fonecedorTxt" class="form-control" required>
+                        <label for="fonecAlterTxt">Fornecedor</label>
+                        <input type="text" name="fonecAlterTxt" id="fonecAlterTxt" class="form-control" required>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-4">
-                        <label for="responsavelCombo">Responsavel: </label>
+                        <label for="responsAlterCombo">Responsavel: </label>
                         
-                        <select name="responsavelCombo" id="responsavelCombo" class="form-control">
+                        <select name="responsAlterCombo" id="responsAlterCombo" class="form-control" required>
                         @foreach ($responsavel as $r)
                             <option value="{{$responsavel->name}}">{{$responsavel->name}}</option><!--{ {nomeUser} }-->
                         @endforeach
@@ -299,8 +301,8 @@
                     </div>
 
                     <div class="col-4">
-                        <label for="pagamentoCombo">Pagamento:</label>
-                        <select name="pagamentoCombo" id="pagamentoCombo" class="form-control">
+                        <label for="pagFormAltCombo">Pagamento:</label>
+                        <select name="pagFormAltCombo" id="pagFormAltCombo" class="form-control" required>
 
                             <option value="cartao">Cartão</option>
                             <option value="boleto">Boleto</option>
@@ -310,10 +312,10 @@
 
                     <div class="col-4">
                         <label for="estadoCombo">Estado</label>
-                        <select name="estadoCombo" id="estadoCombo" class="form-control">
+                        <select name="estAlterCombo" id="estAlterCombo" class="form-control" required>
                             <option value="Aberta">Aberta</option>
                             <option value="Vencida">Vencida</option>
-                            <option value="Paga">Paga</option>
+                            <option value="Pago">Pago</option>
                         </select>
                     </div>
                 </div>
@@ -333,7 +335,7 @@
 
 <!--Inicio modal excluir-->
 <div class="modal fade" id="excluirModal" tabindex="-1" role="dialog" aria-labelledby="excluirModal" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered " role="document">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="cadastroModalLabel">Excluir Conta</h5>
@@ -343,24 +345,16 @@
         </div>
         
         <div class="modal-body">
-            <div class="row">
-                <div class="col-6">
-                    <h6>Deseja mesmo excluir?</h6>
-                </div>
-            </div>
+            <h6>Deseja mesmo excluir?</h6>
             
-            <div class="row">
-
-                <div class="col-9">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Voltar</button>
-                </div>
-
-                <div class="col-2">
-                    <input type="submit" class="btn btn-danger" value="Excluir"></input>
-                </div>
-            </div>
         </div>
         <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Voltar</button>
+            <form action="/delete-conta" method="POST">
+                @csrf
+                <input type="hidden" name="iddel" id="iddel">
+                <input type="submit" class="btn btn-danger" value="Excluir"></input>
+            </form>
       </div>
     </div>
   </div>

@@ -1,5 +1,9 @@
 .container{
+    margin-top:1rem;
     padding: 2rem;
+    background-color: var(--cor-primaria--);
+    border-radius: 20px;
+    box-shadow: 0 0 10px white inset;
 }
 
 #div-principal .col-4{
@@ -19,23 +23,27 @@
     box-shadow: 0 0 5px inset white;
 
     color:white;
-    background-color: var(--cor-primaria--);
+    background-color: var(--cor-terciaria--);
 }
 
-#verificar-encontros{
+#verificar-encontros {
     
     padding: 1rem;
     border-radius: 15px;
     box-shadow: 0 0 5px inset white;
 
     color:white;
-    background-color: var(--cor-primaria--);
+    background-color: var(--cor-terciaria--);
+}
+
+tbody{
+    cursor: pointer;
 }
 
 #pesquisa-div{
     padding: 25px;
     color: white;
-    background-color: var(--cor-primaria--);
+    background-color: var(--cor-terciaria--);
     border-radius: 10px;
     box-shadow: 0 0 5px inset ;
     
@@ -46,7 +54,7 @@
 
     padding: 15px;
     color: white;
-    background-color: var(--cor-primaria--);
+    background-color: var(--cor-terciaria--);
     border-radius: 10px;
     box-shadow: 0 0 5px inset ;
 
@@ -57,7 +65,7 @@
 
 .modal-content{
     color:white;
-    background-color: var(--cor-primaria--);
+    background-color: var(--cor-terciaria--);
 }
 #dados-turma-div{
     padding: 0.50rem;
@@ -68,7 +76,7 @@
     box-shadow: 0 0 5px inset white;
 
     color:white;
-    background-color: var(--cor-primaria--);
+    background-color: var(--cor-terciaria--);
 
     overflow-y: scroll;
 

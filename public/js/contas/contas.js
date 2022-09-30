@@ -36,6 +36,7 @@ $(document).ready(($)=>{
 
 function alterarDados(linha){
 
+    
 
     var row = $(linha).closest('tr')
 
@@ -48,12 +49,27 @@ function alterarDados(linha){
     var pagamento = row.find('td:eq(7)').text(); 
     var responsavel = row.find('td:eq(8)').text(); 
     var estado = row.find('td:eq(9)').text(); 
-    var pagamento = row.find('td:eq(10)').text(); 
+    var pagamentoForma = row.find('td:eq(10)').text(); 
 
+    vencimento.replace()
+
+    $('#idAltera').val(id)
     $('#descAlterTxt').val(descricao);
     $('#valAlterTxt').val(valor);
     $("#categAlterCombo").val(categoria);
     $("#fonecAlterTxt").val(fornecedor);
+    $('#vencAlterDate').val(vencimento);
+
+    $("#responsAlterCombo").val(responsavel);
+    $("#estAlterCombo").val(estado);
+    $("#pagFormAltCombo").val(pagamentoForma);
+
+    
     
 
+}
+
+function idDeleta(id){
+    
+    $('#iddel').val(id);
 }
