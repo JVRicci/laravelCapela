@@ -8,8 +8,6 @@ use App\Http\Controllers\contasController;
 
 Route::get('/', function () {  return redirect('/login');});
 
-
-
 Route::get('/cad-dizimista','dizimoController@index');
 
 Route::get('/doacoes','doacoesController@search');

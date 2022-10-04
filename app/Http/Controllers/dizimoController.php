@@ -98,6 +98,7 @@ class dizimoController extends Controller
             $valorAtual = strtr($d->qtdRecebida, ',','.');
             $valorTotal= $valorTotal+(floatval($valorAtual));
             $valorTotal= number_format($valorTotal, 2);
+
             //$valorTotal = strtr($valorTotal,'.',',');
         }
 

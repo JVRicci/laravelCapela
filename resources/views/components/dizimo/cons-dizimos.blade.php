@@ -57,6 +57,7 @@
                     <tr>
                         <td> Ativo:</td>
                         <td>{{$dizimista->ativo}}</td>
+                            
                     </tr>
 
                     
@@ -84,6 +85,7 @@
                         <tr>
                             <td><hr>
                             <h6>Endereço</h6></td>
+                             
                         </tr>
                         <tr>
                             <td>Endereço:</td>
@@ -109,40 +111,40 @@
             </div>
             <br>
 
-        <div id="dados-dizimo" class="col-3">
+        <div id="dados-dizimo" class="col-6">
 
             <button id="search-btn" class="btn btn-dark">Pesquisar</button>
 
             <div id="pesquisa-div">
                 
-            <h6>Valor total doado: R${{$valorTotal}} 
-                
-            </h6>
-                <form action="{{Route ('cons-data-dizimo', ['id' => $dizimista->id] )}}" method="post">
-                @csrf
-                    <div class="d-flex flex-row">
-                        <div class="col-5">
-                            <input type="hidden" name="id" value="{{$dizimista->id}}">
-                            <input type="date" name="pesquisaDate" class="form-control">
-                        </div>
-                        @endforeach
+                <h6>Valor total doado: R${{$valorTotal}} 
+                    
+                </h6>
+                    <form action="{{Route ('cons-data-dizimo', ['id' => $dizimista->id] )}}" method="post">
+                    @csrf
+                        <div class="d-flex flex-row">
+                            <div class="col-55">
+                                <input type="hidden" name="id" value="{{$dizimista->id}}">
+                                <input type="date" name="pesquisaDate" class="form-control">
+                            </div>
+                            @endforeach
 
-                        <div class="col-4">
-                            <select name="data-opt" id="data-opt" class="form-control">
-                                <option value="antes">Antes</option>
-                                <option value="depois">Depois</option>
-                            </select>
-                        </div>
+                            <div class="col-4">
+                                <select name="data-opt" id="data-opt" class="form-control">
+                                    <option value="antes">Antes</option>
+                                    <option value="depois">Depois</option>
+                                </select>
+                            </div>
 
-                        <div class="col-2">
-                            <button type="submit" class="btn btn-dark"> Pesquisar</button>
+                            <div class="col-2">
+                                <button  class="btn btn-secondary"> Procurar</button>
+                            </div>
                         </div>
-                    </div>
-                </form>
+                    </form>
             </div>
 
             
-            <table class="table table-dark" id="tabela-dizimo">
+            <table class="table table-dark table-sm" id="tabela-dizimo">
                 
                 <thead class="thead">
                     <th></th>
@@ -154,23 +156,36 @@
                 <tbody>
                 @if($dizimos!=[])
                         @foreach ($dizimos as $dizimos)
-                        <form action="/delete-dizimo" method="post">
-                            @csrf
+                            
                             <tr>
-                                <td></td>
+                                <td>
+                                </td>
                                 <td >
-                                    <input type="hidden" name='id_dizimo' value="{{$dizimos->id}}">
-                                    {{$dizimos->id}}
+                                {{$dizimos->id}}
                                 </td>
                                 <td>{{\Carbon\Carbon::parse($dizimos->dataRecebimento)->format('d/m/Y')}}</td>
-                                <td>R${{$dizimos->qtdRecebida}}</td>
-                                <td></td>
+                                <td id="valorDizTd" onclick="esseValor({{$dizimos->id}})">
+                                    <h6 id="valorDizTxt">R${{$dizimos->qtdRecebida}}</h6>
+                                </td>
                                 <td>
-                                    <button id="btn-excluir" class="btn btn-danger"> Excluir</button>
+                                    <form action="/delete-dizimo" method="post">
+                                    @csrf
+                                        <input type="hidden" name='id_dizimo' value="{{$dizimos->id}}">
+                                        <button id="btn-excluir" class="btn btn-danger"> Excluir</button>
+                                    </form>
+                                </td>
+                                <td class="td-update">
+                                    <form action="/update-dizimo" method="post">
+                                        @csrf
+                                        <input type="hidden" name='id_dizimo' value="{{$dizimos->id}}">
+                                        <input type="hidden" name='valor_dizimo' id="valorDizUp">
+                                        <button  id="btn-update" class="btn btn-warning" data-toggle="modal"
+                                        data-target="#modal-atualiza"> Atualizar</button>
+                                    </form>
                                 </td>
                                 
                             </tr>
-                        </form>
+                        
                         @endforeach
                     
                 @else
@@ -251,7 +266,9 @@
 
 <!--Fim do modal de cadastro-->
 
+<!-- Modal de Update de Dizimo-->
 
+<!-- Fim do Modal de Update de Dizimo-->
 
 <!--Imports de scripts-->
 <script src="../js/dizimo/cad-dizimo.js">
