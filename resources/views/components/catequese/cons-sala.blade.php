@@ -91,7 +91,7 @@
         <!--Inicio da tabela de catequizandos-->
         
         <div class="col-md" id="turmas-div">
-            <table id="turma-ttb" class="table table-dark table-striped-columns">
+            <table id="turma-tb" class="table table-dark table-striped-columns">
                 <thead class='thead'>
                     <tr>
                         <td>ID</td>

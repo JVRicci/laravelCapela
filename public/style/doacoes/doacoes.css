@@ -7,8 +7,9 @@ tr{
     animation: linha .3s;
 }
 
-table{
+.table{
     border-radius: 10px;
+    box-shadow: none;
 }
 
 
@@ -25,8 +26,7 @@ tbody tr:hover{
     margin-right:auto;
     height:5rem;
     width:100%;
-    
-    
+     
 }
 
 #div-pesquisa{
@@ -63,7 +63,7 @@ tbody tr:hover{
 
     background-color: var(--cor-primaria--);
     height:85vh;
-    width: 60rem;
+    width: 62rem;
 
     padding:15px;
 
@@ -77,13 +77,14 @@ tbody tr:hover{
 
 #doador-div{
 
-    background: var(--cor-principal--);
-    margin-left: 10px;
-    padding: 10px;
-
+    background-color: var(--cor-terciaria--);
     border-radius: 10px;
-    box-shadow: 0 0 3px rgb(255, 255, 255) inset;
+    padding: 10px;
+    min-width: 20rem;
+    max-width: 20rem;
+    height:20rem;
     
+    box-shadow: 0 0 5px white inset;
     overflow-y:scroll;
 }
 
@@ -93,16 +94,17 @@ tbody tr:hover{
 
 #doacao-div{
 
-    background: var(--cor-primaria--);
+    background-color: var(--cor-terciaria--);
+    border-radius: 10px;
     margin-right: 5px;
     padding: 10px;
-
-    border-radius: 10px;
+    height:20rem;
+    min-width: 39rem;
+    max-width: 39rem;
     
-    box-shadow: 0 0 3px rgb(255, 255, 255) inset;
-    
+    box-shadow: 0 0 5px white inset;
     overflow-y:scroll;
-    overflow-x:scroll;
+    overflow-x: hidden;
 
 }
 

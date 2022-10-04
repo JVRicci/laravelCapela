@@ -54,11 +54,12 @@
         </div>
     </div>
 
+    <!-- tabelas -->
     <div class="row">
         <div class="col-4">
             <div id="doador-div">
 
-                <table id="doador-table" class="table table-dark">
+                <table id="doador-table" class="table table-dark table-sm">
                     <thead >
                         <tr>
                             <th scope="col"></th>
@@ -85,7 +86,7 @@
         <div class="col-8">
             <div id="doacao-div">
                 
-                <table id="doacao-table" class="table table-dark">
+                <table id="doacao-table" class="table table-dark table-sm">
                     <thead>
                         <tr>
                             <th scope="col">Doador</th>
@@ -123,11 +124,11 @@
                                 {{$doacoes->tipoDoacao}}
                             </td>
 
-                            <td scope="row"><button class="btn btn-warning" id="alterarBtn" onclick="carregaAlterDoa({{$doacoes->id}})"
+                            <td scope="row"><button class="btn btn-warning btn-sm" id="alterarBtn" onclick="carregaAlterDoa({{$doacoes->id}})"
                             data-toggle="modal" data-target="#alter-doacao" >
                              Alterar</button></td>
                             
-                            <td scope="row"><button class="btn btn-danger" id="removerBtn" value="Remover" >Remover</button></td>
+                            <td scope="row"><button class="btn btn-danger btn-sm" id="removerBtn" value="Remover" >Remover</button></td>
                         </form>
                         </tr>
 
@@ -138,6 +139,8 @@
             </div>
         </div>
     </div>
+
+    <!--fim das tabelas-->
     <div class="row" id="btnDiv">
         <div class="col-1"></div>
         <div Class="col-6">

@@ -1,9 +1,13 @@
 .container{
     margin-top:1rem;
     padding: 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
     background-color: var(--cor-primaria--);
     border-radius: 20px;
     box-shadow: 0 0 10px white inset;
+    height:27rem;
 }
 
 #div-principal .col-4{
@@ -67,6 +71,7 @@ tbody{
     color:white;
     background-color: var(--cor-terciaria--);
 }
+
 #dados-turma-div{
     padding: 0.50rem;
 
@@ -82,4 +87,9 @@ tbody{
 
     height:5.5rem;
 
+}
+
+.table{
+    border-radius: 10px;
+    box-shadow: none;
 }
