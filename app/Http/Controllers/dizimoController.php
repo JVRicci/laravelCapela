@@ -55,6 +55,13 @@ class dizimoController extends Controller
         
     }
 
+    public function update_dizimo(request $request){
+        dizimo::where('id', $request->id_dizimo)->update([
+            'qtdRecebida'=>$request->valor_dizimo
+        ]);
+        return back();
+    }
+
     public function atualiza_dizimista(){
         $id = request('id');
 

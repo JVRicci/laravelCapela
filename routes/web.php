@@ -45,6 +45,9 @@ Route::POST('/cad-encontro','catequeseController@cad_encontro')->name('registrar
 Route::get('/cons-dizimista','dizimoController@search');
 Route::get('/cons-dizimos/id={id}','dizimoController@search_dizimista');
 Route::POST('/cons-dizimos/id={id}','dizimoController@search_data_dizimo')->name('cons-data-dizimo');
+Route::POST('/update-dizimo','dizimoController@update_dizimo');
+
+
 Route::get('/cons-contas', 'contasController@search');
 Route::POST('/atualizarConta','contasController@update_conta')->name('atualizarContas');
 
