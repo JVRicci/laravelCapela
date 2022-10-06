@@ -6,7 +6,7 @@ function carregaDiv(){
     var divCasa = document.getElementsByClassName("div-casamento")[0];
 
     estado.addEventListener('change', ()=>{
-        if(estado.value=="nulo" || estado.value=='solteiro'){
+        if(estado.val()=="nulo" || estado.val()=='solteiro'){
             divCasa.style.display = "none";
             conjugeTxt.value = "Nenhum";
             tipoCasamento.value="Nenhum"

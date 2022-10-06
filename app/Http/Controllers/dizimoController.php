@@ -50,7 +50,7 @@ class dizimoController extends Controller
 
         //return view('components\dizimo\cons-dizimos',['id' => $id]);
 
-        return redirect('/cons-dizimista');
+        return back();
         
         
     }
@@ -88,13 +88,16 @@ class dizimoController extends Controller
         $dizimista = DB::table("dizimistas")
         ->join('enderecos','enderecos.id', '=', 'dizimistas.idEndereco')
         ->join('contatos', 'contatos.id', '=', 'dizimistas.idContato')
-        ->select('dizimistas.id as id', 'dizimistas.nome as nomed', 'dizimistas.cpf as cpf','dizimistas.nascimento as nascimento',
+        ->select('dizimistas.id as id', 'enderecos.id as idend', 'contatos.id as idcont', 
+        'dizimistas.nome as nomed', 'dizimistas.cpf as cpf','dizimistas.nascimento as nascimento',
         'dizimistas.estadoCivil as estadoCivil', 'dizimistas.tipoCasamento as tipoCasamento', 'dizimistas.conjuge as conjuge',
         'dizimistas.conjugeNascimento as conjugeNascimento','dizimistas.ativo as ativo',
         'contatos.telefone as telefone', 'contatos.celular as celular', 'contatos..email as email',
         'enderecos.endereco as endereco', 'enderecos.cep as cep', 'enderecos.numero as numero', 'enderecos.cidade as cidade',
         'enderecos.bairro as bairro', 'enderecos.uf as uf')->get()
         ->where('id',$id);
+
+        $estadoCivil = dizimista::all('estadoCivil');
         
 
         $dizimos = DB::table("dizimos")->get()->where('idDizimista',$id);
@@ -110,7 +113,7 @@ class dizimoController extends Controller
         }
 
         return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal, 'dizimos'=>$dizimos, ]);
-        
+        //return $estadoCivil;
     }
 
     public function search_data_dizimo(Request $request){

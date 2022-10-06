@@ -2,7 +2,9 @@ body, html {
     height:100%;
  }
 
-
+#tabela-dados{
+    box-shadow: none;
+}
 
 div h6, button{
     color:white;
@@ -28,11 +30,11 @@ input [type="text"]{
     margin-left: auto;
     margin-right: auto;
     margin-top: 5px;
-    padding-bottom:50px;
+    padding-bottom:30px;
     padding-top:20px;
     border-radius: 15px;
     box-shadow: 0 0 10px white inset;
-    width: 65%;
+    width: 60%;
 }
 
 #btns-div{
@@ -40,7 +42,7 @@ input [type="text"]{
 }
 
 .td-update{
-    visibility:hidden;
+    display:none;
 }
 
 #pesquisa-div{
@@ -48,13 +50,45 @@ input [type="text"]{
     border-radius:10px;
     padding: 10px;
     box-shadow: 0 0 5px inset white;
-    margin-top: 1rem;
     /*display:none;*/
 }
 
 #opt-btn-div{
     margin-top: 1rem !important;
-    margin-left: 15% !important;
+    padding-left: 5% !important;
+    
+    margin-left:50px;
+    margin-right:50px;
+    height:70%;
+}
+
+
+#atualiza-btn-div{
+    padding: 10px;
+    padding-left: 6.6rem;
+    padding-right: 6.6rem;
+    margin-top:10px !important;
+    margin-left:25px !important;
+
+    background-color: var(--cor-terciaria--);
+    box-shadow: 0 0 5px inset white;
+    border-radius:10px;
+}
+
+#registrar-btn-div{
+    padding: 10px;
+    padding-left: 7.5rem;
+    padding-right: 7.5rem;
+
+    background-color: var(--cor-terciaria--);
+    box-shadow: 0 0 5px inset white;
+    border-radius:10px;
+    margin-top:10px !important;
+    margin-left:.8rem
+}
+#registrar-btn-div button, #atualiza-btn-div button{
+    margin-left:auto;
+    margin-right:auto
 }
 
 #search-btn{
@@ -69,6 +103,7 @@ input [type="text"]{
 
 .modal-body{
     display:grid;
+    color: white;
 }
 
 .modal-content, .modal-header{
@@ -84,29 +119,41 @@ input [type="text"]{
     box-shadow: 0 0px 7px inset rgb(190, 190, 190);
     color:white;
     padding: 1rem;
-    margin-top: 3vh;
-    margin-left: .5rem;
-    overflow-y: scroll;
     position:relative;
-    display:flex;
+    margin-left:1.5rem;
     align-items: center;
-    width: 23rem;
+    height:25rem;
     max-width: 23rem;
+}
+#dados-pessoais{
+    height:80%;
+    overflow-y: scroll;
+}
+#dados-contato, #dados-endereco{
+    display:none;
 }
 
 #tabela-dizimo{
     display:block;
-    height: 80%;
+    height: 40%;
     margin-top: 3vh;
     border-radius: 10px;
     border: none;
     box-shadow: 0 0 7px inset;
     animation: surgir 0.5s;
     overflow-y: scroll;
+    height:75%
     
 }
 
 
+#up-end-diz, #up-cont-diz{
+    display:none
+}
+
+.div-casamento{
+    display:none
+}
 
 @media only screen and (max-width: 900px){
     #principal{

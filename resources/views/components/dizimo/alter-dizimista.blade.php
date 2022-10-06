@@ -34,7 +34,7 @@
     <div class="row">
         
         <div class="col-4">
-            <label for="nascimentoDate" class="form-label">Data de nascimento</label>
+            <label for="nascimentoDate" class="form-label">Nascimento</label>
             <input type="date" name="nascimentoDate" placeholder="Data de nascimento" value="{{$dizimista->nascimento}}" class="form-control"required>
         </div>
 
@@ -58,29 +58,29 @@
     </div>
 
     <div class="div-casamento" >
-    <div class="row" >
+        <div class="row" >
 
-        <div class="col-11">
-            <label for="conjugeTxt" class="form-label">Conjuge</label>
-            <input type="txt" name="conjugeTxt" class="form-control" value="{{$dizimista->conjuge}}" placeholder="Conjuge">
+            <div class="col-11">
+                <label for="conjugeTxt" class="form-label">Conjuge</label>
+                <input type="txt" name="conjugeTxt" class="form-control" value="{{$dizimista->conjuge}}" placeholder="Conjuge">
+            </div>
+
+            <div class="col-6">
+                <label for="tipoCasamento" class="form-label">Tipo de casamento</label>
+                <select name="tipoCasamento" class="form-control">
+                    <option value="nenhum">Nenhum</option>
+                    <option value="igreja">Igreja</option>
+                    <option value="civil">Civil</option>
+                    <option value="ambos">Ambos</option>
+                </select>
+            </div>
+
+            <div class="col-5">
+                <label for="conjuge-date" class="form-label">Nascimento</label>
+                <input type="date" name="conjugeDate" placeholder="Nascimento" value="{{$dizimista->conjugeNascimento}}" class="form-control">
+            </div>
+
         </div>
-
-        <div class="col-6">
-            <label for="tipoCasamento" class="form-label">Tipo de casamento</label>
-            <select name="tipoCasamento" class="form-control">
-                <option value="nenhum">Nenhum</option>
-                <option value="igreja">Igreja</option>
-                <option value="civil">Civil</option>
-                <option value="ambos">Ambos</option>
-            </select>
-        </div>
-
-        <div class="col-5">
-            <label for="conjuge-date" class="form-label">Data de Nascimento</label>
-            <input type="date" name="conjugeDate" placeholder="Nascimento" value="{{$dizimista->conjugeNascimento}}" class="form-control">
-        </div>
-
-    </div>
     </div>
 
     <hr>
