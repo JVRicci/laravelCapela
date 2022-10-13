@@ -7,7 +7,7 @@
     background-color: var(--cor-primaria--);
     border-radius: 20px;
     box-shadow: 0 0 10px white inset;
-    height:27rem;
+    height:30rem;
 }
 
 #div-principal .col-4{
@@ -28,6 +28,14 @@
 
     color:white;
     background-color: var(--cor-terciaria--);
+    height:20rem;
+
+}
+
+#turma-table-div{
+    
+    overflow-y: scroll;
+    height:18rem;
 }
 
 #verificar-encontros {
@@ -38,6 +46,11 @@
 
     color:white;
     background-color: var(--cor-terciaria--);
+}
+
+#encontros-table-div{
+    overflow-y: scroll;
+    height: 18rem;
 }
 
 tbody{

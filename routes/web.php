@@ -24,7 +24,8 @@ Route::POST('/cons-catequese','catequeseController@search_catequizandos')->name(
 
 
 Route::POST('/cons-turma/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
- 
+Route::POST('/removerCateqTurma','catequeseController@removerCateqTurma');
+
 Route::GET('/registrar', function(){
     return view('auth/register');
 });
@@ -54,6 +55,7 @@ Route::POST('/atualizarConta','contasController@update_conta')->name('atualizarC
 Route::POST('/delete-dizimo','dizimoController@delete_dizimo');
 Route::POST('/delete-conta','contasController@delete_conta');
 Route::POST('/delete-doacao','doacoesController@delete_doacao');
+Route::POST('/excluirEncontro','catequeseController@delete_encontro');
 
 Route::POST('/atualiza-doacao','doacoesController@update_doacao');
 Route::POST('/alterar-dizimista/id={id}','dizimoController@update_dizimista');

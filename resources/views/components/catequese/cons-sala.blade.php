@@ -91,52 +91,65 @@
         <!--Inicio da tabela de catequizandos-->
         
         <div class="col-md" id="turmas-div">
-            <table id="turma-tb" class="table table-dark table-striped-columns">
-                <thead class='thead'>
-                    <tr>
-                        <td>ID</td>
-                        <td>Nome</td>
-                        <td>Faltas por Encontro</td>
-                        <td>Faltas por Missa</td>
-                        <td>Situação</td>
-                    </tr>
-                </thead>
-                <tbody class="tbody">
-                    @foreach($catequizandos as $c)
-                    <tr>
-                        <td>{{$c->id}}</td>
-                        <td>
-                            <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
-                            </a></td>
-                        <td>{{$c->faltaEncontro}}</td>
-                        <td>{{$c->faltaMissa}}</td>
-                        <td>{{$c->ativo}}</td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+            <div id="turma-table-div">
+                <table id="turma-tb" class="table table-dark table-striped-columns">
+                    <thead class='thead'>
+                        <tr>
+                            <td>ID</td>
+                            <td>Nome</td>
+                            <td>Faltas por Encontro</td>
+                            <td>Faltas por Missa</td>
+                            <td>Situação</td>
+                        </tr>
+                    </thead>
+                    <tbody class="tbody">
+                        @if($catequizandos != null)
+                        @foreach($catequizandos as $c)
+                            <tr>
+                                <td>{{$c->id}}</td>
+                                <td>
+                                    <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
+                                    </a></td>
+                                <td>{{$c->faltaEncontro}}</td>
+                                <td>{{$c->faltaMissa}}</td>
+                                <td>{{$c->ativo}}</td>
+                                <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando({{$c->id}})"
+                                data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>
+                            </tr>
+                        @endforeach
+                        @else
+                            <td><h6>Nenhum catequizando registrado nessa turma</h6></td>
+                        
+                        @endif
+                    </tbody>
+                </table>
+            </div>
         </div>
         <!--Fim da tabela de catequizandos-->
 
         <!--Tabela de encontros-->
         <div class="col-4" id="verificar-encontros">
-            <table class="table table-dark">
-                <thead>
-                    <tr>
-                        <td>Descrição</td>
-                        <td>Data do Encontro</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($encontros as $e)
-                        <tr id='encontroRow' data-toggle="modal" data-target="#cons-encontro-modal">
-                            <td>{{$e->descricao}}</td>
-                            <td>{{\Carbon\Carbon::parse($e->diaEncontro)->format('d/m/Y   h:m')}}
-                            </td>
+            <div id="encontros-table-div">
+                <table class="table table-dark table-sm">
+                    <thead>
+                        <tr>
+                            <td>Descrição</td>
+                            <td>Data do Encontro</td>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach($encontros as $e)
+                            <tr id='encontroRow' >
+                                <td data-toggle="modal" data-target="#cons-encontro-modal">{{$e->descricao}}</td>
+                                <td>{{\Carbon\Carbon::parse($e->diaEncontro)->format('d/m/Y')}}
+                                </td>
+                                <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerEncontro({{$e->id}})"
+                                data-toggle="modal" data-target="#remove-encontro-modal" >Excluir</button></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
         <!--Fim da tabela de encontros-->
     </div>
@@ -181,7 +194,6 @@
                     
                 </div>
                 <div class="modal-footer">
-                <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
                 <input type="submit" class="btn btn-secondary" value="Cadastrar" >
                 </div>
             </form>
@@ -239,7 +251,6 @@
             
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
           <input type="submit" class="btn btn-secondary" value="Registrar" >
         </div>
     </form>
@@ -282,6 +293,60 @@
     </div>
   </div>
 <!-- Modal de cons-encontro-->
+
+<!-- Modal remover Catequizandos-->
+<div class="modal fade" id="remove-catequizando-modal" tabindex="-1" role="dialog" aria-labelledby="modal-remove-catequizando" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+      <div class="modal-content" >
+        <div class="modal-header">
+          <h5 class="modal-title" id="encontro-title-modal">Remover Catequizando</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" >
+        <form method="post" action="/removerCateqTurma">
+            @csrf
+                <input type="hidden" id="idRemover" name="idRemover">
+                <h6>Deseja mesmo remover o catequizando dessa turma?</h6>
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger">Excluir</button>
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Fim do Modal remover-->
+
+<!-- Modal remover Encontro-->
+<div class="modal fade" id="remove-encontro-modal" tabindex="-1" role="dialog" aria-labelledby="modal-remove-catequizando" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+      <div class="modal-content" >
+        <div class="modal-header">
+          <h5 class="modal-title" id="encontro-title-modal">Remover Encontro</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" >
+        <form method="post" action="/excluirEncontro">
+            @csrf
+                <input type="hidden" id="idRemoverEncontro" name="idRemoverEncontro">
+                <h6>Deseja mesmo remover esse encontro?</h6>
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger">Excluir</button>
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Fim do Modal remover-->
 
 <!-- Modal de cons-encontro-->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>

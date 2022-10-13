@@ -64,7 +64,6 @@ class catequeseController extends Controller
     public function search_catequizando_turma(Request $request){
         $id = request('id');
         $nome = request('catequizandoTxt');
-
         $catequizandos = DB::table('catequizandos')
         ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
         ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo',
@@ -131,6 +130,7 @@ class catequeseController extends Controller
         'faltas.faltasCatequese as faltaEncontro','faltas.faltasMissa as faltaMissa',)
         ->where('idTurma','=',$id)
         ->get();
+        
 
         $faltas = DB::table('faltas')
         ->join('catequizandos','catequizandos.id','=','faltas.idcatequizando')
@@ -140,7 +140,7 @@ class catequeseController extends Controller
 
         $encontros = DB::table('encontros')->
         join('turmas','turmas.id','=','encontros.idTurma')->
-        select('encontros.descricao as descricao','encontros.created_at as diaEncontro')->
+        select('encontros.id as id','encontros.descricao as descricao','encontros.created_at as diaEncontro')->
         where('idTurma','=',$id)->get();
 
         
@@ -173,7 +173,22 @@ class catequeseController extends Controller
         //return ($catequizando);
     }
 
+    //alterações
+    public function removerCateqTurma(request $request){
+    catequizandos::where("id",'=',$request->idRemover)->update([
+        'idTurma'=>0,
 
+    ]);
+
+        return back();
+    }
+
+
+    //Exclusões
+    public function delete_encontro(request $request){
+        encontros::where('id',$request->idRemoverEncontro)->delete();
+        return back();
+    }
     
     //Cadastros
     public function cad_turma(request $request){
