@@ -80,7 +80,7 @@ function carregaId(elemento){
                         [$(tr).find('td:eq(2)').html()],
                         [$(tr).find('td:eq(3)').html()],
                         [$(tr).find('td:eq(4)').html()],
-                        [$(tr).find('td:eq(6)').html()],
+                        [$(tr).find('td:eq(5)').html()],
                         [$(tr).find('td:eq(6)').html()]],)
         
        
@@ -111,7 +111,9 @@ function carregaId(elemento){
      
 };
 
-
+function carregaDel(id){
+    $("#id-excluir").val(id);
+}
 
 
 //alterarBtn.click()

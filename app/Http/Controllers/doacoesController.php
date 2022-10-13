@@ -72,10 +72,9 @@ class doacoesController extends Controller
         return back();
     }
 
-    public function delete_doacao(){
+    public function delete_doacao(request $request){
 
-        $doacao = request('idDoacao');
-        doacoes::where('id','=',$doacao)->delete();
+        doacoes::where('id','=',$request->idDoacao)->delete();
         return back();
 
     }

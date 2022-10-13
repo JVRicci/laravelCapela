@@ -107,6 +107,9 @@
                                 </td>
                                 <td>{{$t->diaEncontro}}</td>
                                 <td>{{$t->formacao}}</td>
+
+                                <td><button class="btn btn-danger" >Excluir</button></td>
+                                <td><button class="btn btn-warning" >Alterar</button></td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -117,8 +120,6 @@
 
 </div>
 <!-- Fim das Tabelas de turmas e catequisandos -->
-
-
 
 
 
@@ -508,7 +509,9 @@
   </div>
 <!-- Fim do modal de Catequizandos-->
 
+<!-- Modal Excluir -->
 
+<!-- Fim Modal Excluir -->
   
 
 @endsection

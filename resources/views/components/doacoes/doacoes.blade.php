@@ -102,6 +102,7 @@
                         <form  method="get" id="doacaoTbForm" action="/doacoes"><!-- method="get" action="/delete-doacao"-->
                             @csrf
                             <input type="hidden" name="idDoacao" id="idDoacaoHd" value='{{$doacoes->id}}' data-toggle="modal" data-target="#alter-doacao">
+                            
                             <td scope="row"> {{$doacoes->idDoador}}</td>
 
                             <td scope="row" >
@@ -127,9 +128,10 @@
                             <td scope="row"><button class="btn btn-warning btn-sm" id="alterarBtn" onclick="carregaAlterDoa({{$doacoes->id}})"
                             data-toggle="modal" data-target="#alter-doacao" >
                              Alterar</button></td>
-                            
-                            <td scope="row"><button class="btn btn-danger btn-sm" id="removerBtn" value="Remover" >Remover</button></td>
-                        </form>
+                        </form>  
+                            <td scope="row"><button class="btn btn-danger btn-sm" id="removerBtn" value="Remover" 
+                            data-toggle="modal" data-target="#delete-doacao" onclick="carregaDel({{$doacoes->id}})">Remover</button></td>
+                        
                         </tr>
 
                         @endforeach
@@ -318,6 +320,39 @@
       </div>
     </div>
   </div>
+<!-- fim do modal alterar doacao -->
+
+<!-- Fim do Modal de excluir doacao -->
+    <div class="modal fade" id="delete-doacao" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+      <div class="modal-content " id="doacao-modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="alterarDoacaoTitle">Alterar doação:  </h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          
+        </div>
+        
+        <form id="altera-doacaoForm"action="/delete-doacao" method="post">
+            @csrf
+            <div class="modal-body">
+                <input type="hidden" name="idDoacao" id="id-excluir">
+
+                <h6>Deseja mesmo excluir esse registro?</h6>
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                <button type="submit" class="btn btn-dark">Excluir</button>
+            
+            </div>
+        </form>
+      </div>
+    </div>
+  </div>
+<!-- Modal de excluir doacao -->
+
 
   <script src="jquery-3.6.0.min.js"></script>
   <script src="js/doacao/doacao.js"> </script>   
