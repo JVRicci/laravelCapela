@@ -211,7 +211,7 @@
 
     </div>
     
-    <div class="row" >
+    <div class="row" > 
 
         <div  id="atualiza-btn-div">
             <button  class="btn btn-warning" data-toggle="modal" data-target="#modal-dizimista"

@@ -59,6 +59,7 @@ Route::POST('/excluirEncontro','catequeseController@delete_encontro');
 
 Route::POST('/atualiza-doacao','doacoesController@update_doacao');
 Route::POST('/alterar-dizimista/id={id}','dizimoController@update_dizimista');
+Route::POST('/alterar-falta','catequeseController@altera_falta');
 
 Route::middleware([
     'auth:sanctum',

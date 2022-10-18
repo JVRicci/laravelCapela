@@ -27,9 +27,8 @@
     animation: abrir 1.5s; 
     box-shadow: 0 0 10px;
 
-    background: rgb(0,6,36);
-    background: linear-gradient(90deg, rgba(0,6,36,0.46336206896551724) 0%, 
-    rgba(41,168,213,0.9892241379310345) 0%, rgba(0,215,255,0.3426724137931034) 99%);
+    background: rgb(0,6,36);background: rgb(0,0,0);
+    background: linear-gradient(90deg, rgba(0,0,0,0.46336206896551724) 0%, rgba(120,120,120,1) 0%, rgba(200,200,200,0.3426724137931034) 99%);
 
 }
 

@@ -68,14 +68,14 @@
 
             <div class="row">
                 <div class="col-sm">
-                    <button class="btn btn-dark" data-toggle="modal" data-target="#cad-encontro-modal">
+                    <button class="btn btn-primary" data-toggle="modal" data-target="#cad-encontro-modal">
                     Registrar encontro
                     </button>
                         
                 </div>
 
                 <div class="col-sm">
-                    <button class="btn btn-dark" data-toggle="modal" data-target="#cad-catequizando-modal">
+                    <button class="btn btn-warning" data-toggle="modal" data-target="#cad-catequizando-modal">
                         Registrar Catequizando
                     </button>
                         
@@ -92,7 +92,7 @@
         
         <div class="col-md" id="turmas-div">
             <div id="turma-table-div">
-                <table id="turma-tb" class="table table-dark table-striped-columns">
+                <table id="turma-tb" class="table table-dark table-striped-columns table-sm">
                     <thead class='thead'>
                         <tr>
                             <td>ID</td>
@@ -106,15 +106,38 @@
                         @if($catequizandos != null)
                         @foreach($catequizandos as $c)
                             <tr>
-                                <td>{{$c->id}}</td>
-                                <td>
-                                    <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
-                                    </a></td>
-                                <td>{{$c->faltaEncontro}}</td>
-                                <td>{{$c->faltaMissa}}</td>
-                                <td>{{$c->ativo}}</td>
+                                    <form action="/alterar-falta" method="post">
+                                    @csrf
+                                        <td>
+                                            <input type="hidden" name="idC" value="{{$c->id}}">
+                                            {{$c->id}}
+                                        </td>
+                                        <td>
+                                            <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
+                                            </a></td>
+                                        <td >
+                                            <input type="hidden" name="faltaCTxt" id="faltaCTxt" class="form-control form-control-sm">
+                                            <h6 id="qtdEncTd" onClick="qtdFalta({{$c->id}})">{{$c->faltaEncontro}}</h6>
+
+                                        </td>
+                                        <td>
+                                            <input type="hidden" name="faltaMTxt" id="faltaMTxt" class="form-control form-control-sm">
+                                            <h6 id="qtdMisTd" onClick="qtdFalta({{$c->id}})">{{$c->faltaMissa}}</h6>
+                                        </td>
+                                        <td>{{$c->ativo}}</td>
+                                        <td id="alter-td">
+
+                                            <button class="btn btn-warning btn-sm" id="alter-cateq-btn" >
+                                            Atualizar</button>
+                                        
+                                    </form>
+                                    </td>
+                               
                                 <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando({{$c->id}})"
                                 data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>
+                                
+                                
+                                
                             </tr>
                         @endforeach
                         @else

@@ -175,17 +175,32 @@ class catequeseController extends Controller
 
     //alterações
     public function removerCateqTurma(request $request){
-    catequizandos::where("id",'=',$request->idRemover)->update([
-        'idTurma'=>0,
+        catequizandos::where("id",'=',$request->idRemover)->update([
+            'idTurma'=>0,
 
-    ]);
+        ]);
 
         return back();
+    }
+
+    public function altera_falta(request $request){
+        $id = $request->idC;
+        $faltaC = $request->faltaCTxt;
+        $faltaM = $request->faltaMTxt;
+
+        faltas::where('idCatequizando', $id)->update([
+            'faltasCatequese'=>$faltaC,
+            'faltasMissa'=>$faltaM
+        ]);
+
+        return back();
+
     }
 
 
     //Exclusões
     public function delete_encontro(request $request){
+        faltas::where('idEncontro',$request->idRemoverEncontro)->update(['idEncontro'=>null]);
         encontros::where('id',$request->idRemoverEncontro)->delete();
         return back();
     }
@@ -286,7 +301,7 @@ class catequeseController extends Controller
     }
 
     public function cad_encontro(request $request){
-
+        
         encontros::create([
             'idTurma'=>$request->turmaTxt,
             'descricao'=>$request->descricaoTxt
@@ -300,11 +315,7 @@ class catequeseController extends Controller
         
         faltas::where('idcatequizando',$p)->increment('faltasCatequese');
             
-        
         }
-
         return back();
-
-        //return $falta;
     }
 }

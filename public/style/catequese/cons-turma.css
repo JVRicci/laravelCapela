@@ -106,3 +106,7 @@ tbody{
     border-radius: 10px;
     box-shadow: none;
 }
+
+#alter-td{
+    display:none;
+}
