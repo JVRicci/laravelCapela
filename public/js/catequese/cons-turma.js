@@ -32,12 +32,11 @@ function qtdFalta(id){
             faltaC=faltaC.trim()
             faltaM=faltaM.trim()
 
+            faltaCL = $(tr).find($('td #faltaCTxt'));
+            faltaML = $(tr).find($('td #faltaMTxt'));
 
-            faltaCL = $(tr).find($('td #faltaCTxt'))
-            faltaML = $(tr).find($('td #faltaMTxt'))
-
-            faltaCH = $(tr).find($('td #qtdEncTd'))
-            faltaMH = $(tr).find($('td #qtdMisTd'))
+            faltaCH = $(tr).find($('td #qtdEncTd'));
+            faltaMH = $(tr).find($('td #qtdMisTd'));
 
             faltaCL.prop('type','number');
             faltaCL.val(faltaC);
@@ -53,16 +52,3 @@ function qtdFalta(id){
     })
 }
 
-/*
-
-
-            $('#faltaCTxt').prop('type','number');
-            $('#faltaCTxt').val(faltaC);
-            $('#qtdEncTd').css('display','none');
-
-            $('#faltaMTxt').prop('type','number');
-            $('#faltaMTxt').val(faltaM);
-            $('#qtdMisTd').css('display','none');
-
-            $(tr).find('td:eq(5)').css('display','block');
-*/

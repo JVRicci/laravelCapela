@@ -233,7 +233,7 @@
 
 <!--Modal de Verifica dizimo-->
 
-    <div class="modal fade" id="modal-dizimo" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="modal-dizimo" tabindex="-1" role="dialog"  aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -272,7 +272,7 @@
 <!--Fim do modal de cadastro-->
 
 <!-- Modal de Update de Dizimista-->
-    <div class="modal fade" id="modal-dizimista" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="modal-dizimista" tabindex="-1" role="dialog"  aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -281,7 +281,7 @@
                 <span aria-hidden="true">&times;</span>
             </button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body modal-lg ml-4">
                 <div class="row" id="dados-btns">
                     <div class="col-4">
                         <button class="btn btn-primary" id="dados-up-btn">Dados</button>

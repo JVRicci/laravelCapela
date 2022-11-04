@@ -108,7 +108,6 @@ function carregaId(elemento){
 
     $('#regDoacaoTitle').html("Registrar Doação de: "+elemento)
 
-     
 };
 
 function carregaDel(id){
