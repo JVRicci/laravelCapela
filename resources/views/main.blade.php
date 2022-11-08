@@ -17,51 +17,66 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.13/jquery.mask.min.js"></script> 
     
-    <header class="nav-list" id="headerItens">
+    <header class="nav-list">
         @auth
         <nav class="navbar navbar-expand-lg fixed-top">
-        <p>
-            <a href="/">Inicio</a>
-        </p>
+        <ul class="navbar-nav ">
+            <li class="nav-item" >
+                <a class="nav-link" href="/" >Inicio</a> 
+            </li>
+       
 
-        <div class="dropdown">
-            <p>
-                <a href="/cons-catequese">Catequese</a>
-            </p>
-        </div>
+            <li class="nav-item" >
+                <a class="nav-link" href="/cons-catequese">Catequese</a>
+            </li>
 
-        <div class="dropdown">
-            <p>Dizimo</p>
-            <div class="dropdown-content">
-                <a href="/cad-dizimista">Cadastrar</a>
-                <a href="/cons-dizimista">Consultar</a>
-            </div>
-        </div>
+            <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Dizimo
+            </a>
+                <div class="dropdown-menu text-white">
+                        <a class="nav-link" href="/cad-dizimista">Cadastrar</a>
+                        <a  class="nav-link" href="/cons-dizimista">Consultar</a>
+                </div>
+            </li>
 
-        <p>
-        <a href="/doacoes">Doações</a>
-        </p>
-        <p>
-            <a href="/cons-eventos">Eventos</a>
-        </p>
-        <p>
-        <a href="/cons-contas">Contas</a>
-        </p>
-        <p>
+            <li class="nav-item" >
+                <a class="nav-link" href="/doacoes">Doações</a>
+            </li>
+
             
-        <a href="/registrar">Registrar Usuários</a>
-        </p>
-            <p id="nav-item">
-                                
-                <form action="/logout" method="post">
-                    @csrf
-                <p>
-                        <a href="/logout" id="nav-link" onclick="event.preventDefault();
-                        this.closest('form').submit();">Sair</a>
+            <li class="nav-item" >
+                <a class="nav-link" href="/cons-contas">Contas</a>
+            </li>
+            <li class="nav-item" >
+                <a class="nav-link"href="/cons-eventos">Eventos</a>
+            </li>
+            
+            <span id="user-opt">
+                <li class="nav-item " >
+                    
+                    <a class="nav-link" href="/registrar">Registrar Usuários</a>
+                </li>
 
-                </p>    
-                </form>
-            </p>
+                <li class="nav-item">
+
+                    <a class="nav-link" href="">{{ Auth::user()->name }}</a>
+                    
+                </li>
+                <li id="nav-item">
+                                    
+                    <form action="/logout" method="post">
+                        @csrf
+                            <a href="/logout" class="nav-link" onclick="event.preventDefault();
+                            this.closest('form').submit();">Sair</a>
+                    </form>
+                </li>
+            </span>
+        </ul>
+
+        
+            
+        
         @endauth
 
         @guest

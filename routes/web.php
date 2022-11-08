@@ -6,7 +6,6 @@ use App\Http\Controllers\doacoesController;
 use App\Http\Controllers\contasController;
 
 
-Route::get('/', function () {  return redirect('/login');});
 
 Route::get('/cad-dizimista','dizimoController@index');
 
@@ -29,7 +28,6 @@ Route::POST('/removerCateqTurma','catequeseController@removerCateqTurma');
 Route::GET('/registrar', function(){
     return view('auth/register');
 });
-
 
 Route::POST('/cons-dizimista', 'dizimoController@store')->name('registrar-dizimista');
 Route::POST('/cons-dizimos','dizimoController@store_dizimos')->name('registrar-dizimos');
@@ -61,6 +59,10 @@ Route::POST('/atualiza-doacao','doacoesController@update_doacao');
 Route::POST('/alterar-dizimista/id={id}','dizimoController@update_dizimista');
 Route::POST('/alterar-falta','catequeseController@altera_falta');
 
+
+
+Route::get('/', function () {  return redirect('/login');});
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
@@ -69,4 +71,5 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('inicio');
     })->name('dashboard');
+
 });

@@ -31,10 +31,17 @@ body{
   100%{background-position:0% 50%}
 }
 
-header, .navbar{
+header, .navbar, .dropdown-menu{
     background-color: var(--cor-primaria--);
 
 }
+
+#user-opt{
+  display:block;
+  margin-left:35em !important;
+  display:inherit;
+}
+
 thead{
   
   text-shadow:0 0 7px white;
@@ -70,9 +77,6 @@ p{
     text-align:center;
   }
 
-.dropdown{
-    display:block;
-}
 
 .dropdown-content{
     display:none;
@@ -143,5 +147,12 @@ tbody tr:hover{
   }
   to{
     opacity: 1;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  #user-opt{
+    display: inline;
+    margin-left:0rem !important;
   }
 }

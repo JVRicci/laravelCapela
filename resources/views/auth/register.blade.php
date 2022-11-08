@@ -2,12 +2,12 @@
 @section('title','Registrar Usuário')
 @section('content')
 
-<x-guest-layout>
+<x-guest-layout id='layout-register'>
     <x-jet-authentication-card >
         <x-slot name="logo">
         </x-slot>
 
-        <x-jet-validation-errors class="mb-4" />
+        <x-jet-validation-errors class="mb-3" />
 
         <form method="POST" action="{{ route('register') }}">
             @csrf
@@ -44,5 +44,11 @@
         </form>
     </x-jet-authentication-card>
 </x-guest-layout>
+
+<style>
+    #layout-register{
+        margin-top:-10%
+    }
+</style>
 
 @endsection
