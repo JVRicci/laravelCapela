@@ -1,7 +1,11 @@
-import './bootstrap';
+require('./bootstrap');
 
-import Alpine from 'alpinejs';
+window.Vue = require('vue').default;
 
-window.Alpine = Alpine;
 
-Alpine.start();
+Vue.component('example-component', require('./components/ExampleComponent.vue').default);
+
+
+const app = new Vue({
+    el: '#app',
+});
