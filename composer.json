@@ -13,7 +13,7 @@
         "laravel/jetstream": "^2.10",
         "laravel/sanctum": "^2.14.1",
         "laravel/tinker": "^2.7",
-        "laravel/ui": "^4.1",
+        "laravel/ui": "*",
         "livewire/livewire": "^2.5"
     },
     "require-dev": {
