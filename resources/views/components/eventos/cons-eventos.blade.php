@@ -7,19 +7,27 @@
 <!-- Inicio da tela de eventos -->
 <div class="flex-container" id="div-eventos">
 
-    <div class="row">
+    <div class="row mb-5">
 
     @foreach($eventos as $e)
 
         <div class="col-3" id="evento">
-            <label for="nome">Nome:<h6 name="nome">{{$e->nomeEvt}}</h6></label>
-            <label for="data">Data:<h6 name="data">{{$e->data}}</h6></label>
-            <label for="responsavel">Responsavel:<h6 name="responsavel">{{$e->responsavel}}</h6></label>
-            <div id="imgEvento"><a href="/evento/--nome--">
-            <img src="img/fundo.jpg"/>
-            </a></div>
 
-        </div>
+            <div class="card bg-dark">
+              <a href="/evento/--nome--">
+                <img class="card-img-top" alt="Card image cap" src="img/fundo.jpg"/>
+
+                <div class="card-body">
+                  <h5 class="card-title justify-content-center">{{$e->nomeEvt}}</h5>
+                  <p name="responsavel" class="card-subtitle ml-2 text-muted">Responsável: {{$e->responsavel}}</p>
+                  <p class='card-text'>{{$e->data}}
+                  </p>
+                </div>
+              </a>
+            </div>
+
+
+       </div>
     @endforeach
 
         <div class="col-3" id="novo-evento">

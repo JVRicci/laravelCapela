@@ -19,7 +19,7 @@
     
     <header class="nav-list" >
         @auth
-        <nav class="navbar navbar-expand-lg fixed-top"  data-aos="fade-down" data-aos-duration="1000">
+        <nav class="navbar navbar-expand-lg fixed-top"   data-aos-duration="1000">
         <ul class="navbar-nav ">
             <li class="nav-item" >
                 <a class="nav-link" href="/" >Inicio</a> 
@@ -95,12 +95,10 @@
     </header>
 
     @auth
-    
+
+    <div id="app"></div>
         
         @yield('content')
-    
-        <div id="app">
-        </div>
         
         
         @vite('resources/js/app.js')

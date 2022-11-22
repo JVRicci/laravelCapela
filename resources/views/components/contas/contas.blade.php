@@ -117,6 +117,7 @@
     </div>
 </div>
 
+
 <!-- Inicio Modal de cadastro-->
 <div class="modal fade" id="cadastroModal" tabindex="-1" role="dialog" aria-labelledby="cadastroModal" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered " role="document">

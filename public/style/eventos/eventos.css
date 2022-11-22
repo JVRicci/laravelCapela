@@ -1,6 +1,7 @@
 body{
     color:white;
 }
+
 #novo-evento img{
     background: white;
     border-radius: 30px;
@@ -26,14 +27,14 @@ overflow: hidden;
     position:static;
     
     justify-content: center;
-    margin-left: 5vh;
-    margin-top: 15vh;
+    margin-left: 10vh;
+    margin-top: 10vh;
+    margin-bottom: 10vh;
 
     border-radius:10px;
     background: var(--cor-primaria--);
 
-    height:35vh;
-    width: 35vh;
+    height: 45vh;
 
     box-shadow: 0 0 10px white inset;
 }
@@ -51,15 +52,10 @@ overflow: hidden;
     position:static;
     cursor: pointer;
     
-    margin-left: 5vh;
+    margin-left: 10vh;
     height: 50vh;
     padding: 15px;
 
-    border-radius:10px;
-    background: var(--cor-primaria--);
-
-
-    box-shadow: 0 0 10px white inset;
 }
 
 #imgEvento{
@@ -75,21 +71,6 @@ overflow: hidden;
     
     margin-right: auto;
     margin-left: auto;
-    
-}
-#imgEvento img{
-    
-    background: white;
-    border-radius: 20px;
-    width:145px;
-    height:80px;
-    cursor: pointer;
-    box-shadow: 0 0 5px black inset;
-    
-    
-}
 
-#evento label, h6{
-    height:5px;
-    cursor:pointer;
+    
 }
