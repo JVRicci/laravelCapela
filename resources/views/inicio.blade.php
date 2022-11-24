@@ -3,119 +3,99 @@
 @section('content')
 
     <link rel="stylesheet" href="style/menuInicio.css">
-    <div class="container">
+    <div class="container-fluid">
+        <div class="row ">
+            <h1>Olá <strong class="font-white">{{Auth::user()->name }}</strong>, o que você deseja fazer hoje?</h1>
+        </div>
+
         <div class="row">
 
-            <div class="col-4">
-
+            <div class="col-2">
                 <a href="/cons-catequese">
-                    <div class='option'>
-                        <div>
-                            <div class="div-img">
-                            <img src="img/icons8-aula-80.png" alt="">
-                            
-                            </div>
-                            
+                    <div class='card bg-dark'>
+                    
+                    <img class="card-img-top bg-light " src="img/icons8-aula-80.png"  alt="">
+
+                    <div class="card-body">
+
+                            <h4 class="card-title">Catequese</h4>
+                            <p class="card-text">Pesquisar turmas</p>
                         </div>
-                        <h3>Catequese</h3>
                     </div>
                 </a>
-
             </div>
 
             
-            <div class="col-4">
+            <div class="col-2">
 
                 <a href="/cons-dizimista">
-                    <div class='option'>
-                        <div>
-                            <div class="div-img">
-                                <img src="img/icons8-dinheiro-80.png" alt="">
-                            
-                            </div>
-                            
+                    <div class='card bg-dark'>
+                        
+                        <img class="card-img-top bg-light " src="img/icons8-dinheiro-80.png" alt="">
+                        
+                        <div class="card-body">
+                            <h4 class="card-title">Dizimos</h4>
+                            <p class="card-text">Ver dizimistas</p>
                         </div>
-                        <h3>Dizimos</h3>
+                        
                     </div>
                 </a>
 
             </div>
 
 
-            <div class="col-4">
+            <div class="col-2">
 
                 <a href="/doacoes">
-                    <div class='option'>
+                    <div class='card bg-dark'>
+                        <img class="card-img-top bg-light " src="img/icons8-bem-estar-96.png" alt="">
                         
-                    <div>
-                        <div class="div-img">
-                                <img src="img/icons8-bem-estar-96.png" alt="">
-                            
+                        <div class="card-body">
+                            <h3 class="card-title">Doações</h3>
+                            <p class="card-text">Analisar Doações</p>
                         </div>
-                            
-                        </div>
-                        <h3>Doações</h3>
+                    </div>
                     </div>
                 </a>
 
-            </div>
 
-        </div>
-        <div class="row">
 
-            <div class="col-4">
+
+            <div class="col-2">
 
                 <a href="/cons-eventos">
-                    <div class='option'>
-                        <div>
-                            <div class="div-img">
-                                    <img src="img/icons8-new-year-calendar-96.png" alt="">
-                                
-                            </div>
-                            
+                    <div class='card bg-dark'>
+                        <img class="card-img-top bg-light " src="img/icons8-new-year-calendar-96.png" alt="">
+                        
+                        <div class="card-body">
+                            <h3 class="card-title">Eventos</h3>
+                            <p class="card-text">Consultar eventos</p>
                         </div>
-                        <h3>Eventos</h3>
+                            
+                        
                     </div>
                 </a>
 
             </div>
 
             
-            <div class="col-4">
+            <div class="col-2">
 
                 <a href="/cons-contas">
-                    <div class='option'>
-                        <div class="opt-cont">
-                            <div class="div-img">
-                                <img src="img/contas.png" alt="">
-                                    
-                            </div>
-                            
+                    <div class='card bg-dark'>
+                        <img class="card-img-top bg-light " src="img/contas.png" alt="">
+                                
+                        <div class="card-body">
+                            <h3 class="card-title">Contas</h3>
+                            <p class="card-text">Verificar contas</p>
                         </div>
-                        <h3>Contas</h3>
                     </div>
                 </a>
 
             </div>
             <div class="col-4">
 
-            <form action="/logout" method="post">
-            @csrf
-
-                <a href="/logout" onclick="event.preventDefault();
-                    this.closest('form').submit();">
-                    <div class='option'>
-                        <div class="opt-cont">
-                            <div class="div-img">
-                                <img src="img/sair.png" alt="">
-                                    
-                            </div>
-                            
-                        </div>
-                        <h3>Sair</h3>
-                    </div>
-                </a>
-            </form>
+            
 
             </div>
 
