@@ -18,7 +18,7 @@
 
                     <div class="card-body">
 
-                            <h4 class="card-title">Catequese</h4>
+                            <h6 class="card-title">Catequese</h6>
                             <p class="card-text">Pesquisar turmas</p>
                         </div>
                     </div>
@@ -34,7 +34,7 @@
                         <img class="card-img-top bg-light " src="img/icons8-dinheiro-80.png" alt="">
                         
                         <div class="card-body">
-                            <h4 class="card-title">Dizimos</h4>
+                            <h6 class="card-title">Dizimos</h6>
                             <p class="card-text">Ver dizimistas</p>
                         </div>
                         
@@ -51,7 +51,7 @@
                         <img class="card-img-top bg-light " src="img/icons8-bem-estar-96.png" alt="">
                         
                         <div class="card-body">
-                            <h3 class="card-title">Doações</h3>
+                            <h6 class="card-title">Doações</h6>
                             <p class="card-text">Analisar Doações</p>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
                         <img class="card-img-top bg-light " src="img/icons8-new-year-calendar-96.png" alt="">
                         
                         <div class="card-body">
-                            <h3 class="card-title">Eventos</h3>
+                            <h6 class="card-title">Eventos</h6>
                             <p class="card-text">Consultar eventos</p>
                         </div>
                             
@@ -86,7 +86,7 @@
                         <img class="card-img-top bg-light " src="img/contas.png" alt="">
                                 
                         <div class="card-body">
-                            <h3 class="card-title">Contas</h3>
+                            <h6 class="card-title">Contas</h6>
                             <p class="card-text">Verificar contas</p>
                         </div>
                     </div>
