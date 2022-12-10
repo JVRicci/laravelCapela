@@ -8,6 +8,9 @@ $(document).ready(()=>{
 })
 
 var listaCateq = $('#turma-tb tbody')
+var catequizandoTbody = $('#turma-tb tbody').text();
+
+
 
 function removerCatequizando(id){
     $("#idRemover").val(id);
@@ -52,3 +55,37 @@ function qtdFalta(id){
     })
 }
 
+
+// nesse momento ainda não funcional
+function listCatequizando( elemento){
+
+    var result = [];
+    
+    $(catequizandoTbody).find('tr').each((index, tr)=>{
+        var nomeAtual = $(tr).find('td:eq(2)').html().toLowerCase();
+
+        if(nomeAtual.indexOf(elemento) != -1){
+            result.push('<form action="/alterar-falta" method="post">'+
+            '@crsf'+
+            "<td>"+[$(tr).find('td:eq(0)').html()]+"</td>"+
+            "<td>"+[$(tr).find('td:eq(1)').html()]+"</td>"+
+            "<td>"+[$(tr).find('td:eq(2)').html()]+"</td>"+
+            "<td>"+[$(tr).find('td:eq(3)').html()]+"</td>"+
+            "<td>"+[$(tr).find('td:eq(4)').html()]+"</td>"+
+            "<td>"+[$(tr).find('td:eq(5)').html()]+"</td>"+
+            "<td>"+[$(tr).find('td:eq(6)').html()]+"</td></tr>"+
+            '</form>')
+        }
+    })
+
+    if(elemento == ""){
+
+        var catequizArray =  result.filter((este,i)=>result.indexOf(este)===i);
+        $('#turma-tb tbody').html(catequizandoTbody);
+    }
+    else{
+        $('#turma-tb tbody tr').html("");
+
+    }
+
+}

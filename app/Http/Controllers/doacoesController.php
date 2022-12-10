@@ -24,7 +24,7 @@ class doacoesController extends Controller
             $doacoes = doacoes::get();
         }
 
-        return view('\components\doacoes\doacoes', ['doadores'=> $doadores], ['doacoes'=>$doacoes]);
+        return view('\doacoes\doacoes', ['doadores'=> $doadores], ['doacoes'=>$doacoes]);
     }
 
     public function search_doacao(Request $request){
@@ -49,7 +49,7 @@ class doacoesController extends Controller
 
         
 
-        return view('\components\doacoes\doacoes', ['doadores'=> $doadores], ['doacoes'=>$doacoes]);
+        return view('\doacoes\doacoes', ['doadores'=> $doadores], ['doacoes'=>$doacoes]);
         
     }
 

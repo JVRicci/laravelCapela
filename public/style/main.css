@@ -15,6 +15,11 @@ body{
   animation: AnimationName 40s ease infinite;
 }
 
+img{
+  animation: surgir 1.5s ;
+}
+
+
 #div-content{
   min-height: 36rem;
   max-height: 36rem;
@@ -22,9 +27,20 @@ body{
   max-width: 100%;
 }
 
+#logo-header{
+  width: 40px;
+  height: 35px;
+}
+
 #sidebar{
   
   text-shadow: none;
+}
+
+#sidebar-options img{
+  width:40px;
+  height:40px;
+
 }
 
 @-webkit-keyframes AnimationName {

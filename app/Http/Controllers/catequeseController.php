@@ -28,7 +28,7 @@ class catequeseController extends Controller
         'catequistas.nome as nome')->get();
         $catequistas = DB::table('catequistas')->get();
 
-        return view('components/catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas],);
+        return view('catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas],);
     }
 
     //searchs
@@ -46,7 +46,7 @@ class catequeseController extends Controller
         ->get();
         $catequistas = DB::table('catequistas')->get();
 
-        return view('components/catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas],);
+        return view('catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas],);
     
 
         //return back();
@@ -60,6 +60,7 @@ class catequeseController extends Controller
 
         return back()->with('catequizandos',$catequizandos);
     }
+    
 
     public function search_catequizando_turma(Request $request){
         $id = request('id');
@@ -87,7 +88,7 @@ class catequeseController extends Controller
 
         $encontros = DB::table('encontros')->
         join('turmas','turmas.id','=','encontros.idTurma')->
-        select('encontros.descricao as descricao','encontros.created_at as diaEncontro')->
+        select('encontros.id as id','encontros.descricao as descricao','encontros.created_at as diaEncontro')->
         where('idTurma','=',$id)->get();
 
         
@@ -95,7 +96,7 @@ class catequeseController extends Controller
         select('catequizandos.id as id','catequizandos.nome as nome')->where('idTurma','!=',$id)->get();
 
 
-        return view('components/catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
+        return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
         'encontros'=>$encontros, 'faltas'=>$faltas]);
 
         //return back(302,['$catequizandos'=>$catequizandos]);
@@ -147,7 +148,7 @@ class catequeseController extends Controller
         $catSemSala = DB::table('catequizandos')->
         select('catequizandos.id as id','catequizandos.nome as nome')->where('idTurma','!=',$id)->get();
 
-        return view('components/catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
+        return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
         'encontros'=>$encontros, 'faltas'=>$faltas]);
         //return ($catequizandos);
     }
@@ -169,7 +170,7 @@ class catequeseController extends Controller
         where('catequizandos.id',$id)->get();
 
         
-        return view('components/catequese/cons-catequizando',['catequizando'=>$catequizando]);
+        return view('catequese/cons-catequizando',['catequizando'=>$catequizando]);
         //return ($catequizando);
     }
 

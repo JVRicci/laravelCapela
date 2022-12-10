@@ -12,7 +12,7 @@ class dizimoController extends Controller
 {
     public function index(){
 
-        return view("\components\dizimo\cad-dizimista");
+        return view("\dizimo\cad-dizimista");
     
     }
 
@@ -48,7 +48,7 @@ class dizimoController extends Controller
         ]);
 
 
-        //return view('components\dizimo\cons-dizimos',['id' => $id]);
+        //return view('dizimo\cons-dizimos',['id' => $id]);
 
         return back();
         
@@ -78,7 +78,7 @@ class dizimoController extends Controller
 
         $dizimos = DB::table("dizimos")->get()->where('idDizimista',$id);
 
-        return view ('\components\dizimo\alter-dizimista', ['dizimista'=>$dizimista ], ['dizimos'=>$dizimos]);
+        return view ('\dizimo\alter-dizimista', ['dizimista'=>$dizimista ], ['dizimos'=>$dizimos]);
     }
 
     public function search_dizimista(request $request){
@@ -112,7 +112,7 @@ class dizimoController extends Controller
             //$valorTotal = strtr($valorTotal,'.',',');
         }
 
-        return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal, 'dizimos'=>$dizimos, ]);
+        return view ('dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal, 'dizimos'=>$dizimos, ]);
         //return $estadoCivil;
     }
 
@@ -147,13 +147,13 @@ class dizimoController extends Controller
 
         if($periodo ==  "antes"){
             $dizimos = DB::table("dizimos")->get()->where('idDizimista',$id)->where('created_at','<=',$data);
-            return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal, 'dizimos'=>$dizimos]);
+            return view ('dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal, 'dizimos'=>$dizimos]);
 
         }
 
         elseif($periodo == "depois"){
             $dizimos = DB::table("dizimos")->get()->where('idDizimista',$id)->where('created_at','>=',$data);
-            return view ('components\dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal,'dizimos'=>$dizimos]);
+            return view ('dizimo\cons-dizimos', ['dizimista'=>$dizimista, 'valorTotal'=>$valorTotal,'dizimos'=>$dizimos]);
         }
 
         
@@ -184,7 +184,7 @@ class dizimoController extends Controller
             
         }
         
-        return view('components\dizimo\cons-dizimista', ['dizimista'=>$dizimista] );
+        return view('dizimo\cons-dizimista', ['dizimista'=>$dizimista] );
     }
 
     public function store(request $request){

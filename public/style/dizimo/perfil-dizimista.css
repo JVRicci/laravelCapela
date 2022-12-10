@@ -29,12 +29,12 @@ input [type="text"]{
     background: var(--cor-primaria--);
     margin-left: auto;
     margin-right: auto;
-    margin-top: 5px;
+    margin-top: 2rem;
     padding-bottom:30px;
     padding-top:20px;
     border-radius: 15px;
     box-shadow: 0 0 10px white inset;
-    width: 60%;
+    width: 75%;
 }
 
 #btns-div{

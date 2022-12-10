@@ -32,7 +32,7 @@
 
         <div class="col-3" id="novo-evento">
             <h6>Adcionar novo evento</h6>
-            <img src="img/adcionar.png" alt="Adcionar evento"
+            <img src="img/adcionar.jpg" alt="Adcionar evento"
             data-toggle="modal" data-target="#registrar-evento"></div>
         </div>
     </div>

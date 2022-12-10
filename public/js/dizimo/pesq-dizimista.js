@@ -46,10 +46,10 @@ function pesquisar(elemento){
         
     }
     else{   
-    $('#dizimistas tbody tr').html("");
-    var dizimistaArray = result.filter((este,i)=>result.indexOf(este)===i)
+        $('#dizimistas tbody tr').html("");
+        var dizimistaArray = result.filter((este,i)=>result.indexOf(este)===i)
 
-    listaDiz.html(dizimistaArray)
+        listaDiz.html(dizimistaArray)
     }
 }
 

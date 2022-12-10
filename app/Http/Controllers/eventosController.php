@@ -16,7 +16,7 @@ class eventosController extends Controller
         ->get();
         $users = DB::table('users')->
         select('id','name')->get();
-        return view ('components/eventos/cons-eventos', ['eventos'=> $eventos, 'users'=> $users]);
+        return view ('eventos/cons-eventos', ['eventos'=> $eventos, 'users'=> $users]);
     }
 
     public function cad_eventos(request $request){

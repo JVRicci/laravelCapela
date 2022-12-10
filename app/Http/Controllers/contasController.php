@@ -23,7 +23,7 @@ class contasController extends Controller
             ->where("categoria","like","%".$categoria."%")
             ->where("responsavel","like","%".$responsavelTxt."%")->get();
         
-            return view('components/contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
+            return view('contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
             
         }
         else if ($periodo == "antes"){
@@ -32,7 +32,7 @@ class contasController extends Controller
             ->where("vencimento","<=",$vencimento)
             ->where("responsavel","like","%".$responsavelTxt."%")->get();
         
-            return view('components/contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
+            return view('contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
         }
         if ($periodo == "depois"){
 
@@ -41,7 +41,7 @@ class contasController extends Controller
             ->where("vencimento",">=",$vencimento)
             ->where("responsavel","like","%".$responsavelTxt."%")->get();
         
-            return view('components/contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
+            return view('contas/contas', ['contas'=>$contas], ['responsavel'=>$responsavel]);
 
         }
         else{

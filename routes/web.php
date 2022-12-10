@@ -14,7 +14,12 @@ Route::get('/doacoesSearch','doacoesController@search_doacao');
 
 Route::get('/cons-catequese','catequeseController@index');
 Route::get('/cons-eventos','eventosController@index');
-Route::get('/cons-turma/id={id}','catequeseController@cons_turma');
+
+Route::prefix('/cons-turma')->group(function(){
+    Route::GET('/id={id}','catequeseController@cons_turma');
+    Route::POST('/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
+});
+
 Route::get('/cons-catequizando/id={id}','catequeseController@cons_catequizando');
 
 Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
@@ -22,15 +27,15 @@ Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
 Route::POST('/cons-catequese','catequeseController@search_catequizandos')->name('cons-turma-reg');
 
 
-Route::POST('/cons-turma/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
 Route::POST('/removerCateqTurma','catequeseController@removerCateqTurma');
 
-Route::GET('/registrar', function(){
-    return view('auth/register');
-});
 
 Route::POST('/cons-dizimista', 'dizimoController@store')->name('registrar-dizimista');
+
 Route::POST('/cons-dizimos','dizimoController@store_dizimos')->name('registrar-dizimos');
+Route::get('/cons-dizimos/id={id}','dizimoController@search_dizimista');
+Route::POST('/cons-dizimos/id={id}','dizimoController@search_data_dizimo')->name('cons-data-dizimo');
+
 Route::POST('/cad-doador', 'doacoesController@store_doador')->name('registrar-doador');
 Route::POST('/cad-doacao','doacoesController@store_doacao')->name('registrar-doacao');
 Route::POST('/cad-conta', 'contasController@store_conta')->name('registrar-conta');
@@ -42,8 +47,6 @@ Route::POST('/cad-cat-turma','catequeseController@cad_catequizando_turma')->name
 Route::POST('/cad-encontro','catequeseController@cad_encontro')->name('registrar-encontro');
 
 Route::get('/cons-dizimista','dizimoController@search');
-Route::get('/cons-dizimos/id={id}','dizimoController@search_dizimista');
-Route::POST('/cons-dizimos/id={id}','dizimoController@search_data_dizimo')->name('cons-data-dizimo');
 Route::POST('/update-dizimo','dizimoController@update_dizimo');
 
 
@@ -63,13 +66,15 @@ Route::POST('/alterar-falta','catequeseController@altera_falta');
 
 Route::get('/', function () {  return redirect('/login');});
 
+Route::GET('/registrar', function(){
+    return view('auth/register');
+});
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified'
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('inicio');
-    })->name('dashboard');
+    Route::get('/dashboard', 'inicio@index')->name('dashboard');
 
 });

@@ -6,6 +6,9 @@ $(document).ready(($)=>{
     var btnPesquisa = document.getElementById("btn-pesquisa-div")
 
 
+    console.table(catequizandoTable);
+
+
     $("#cadatros-btn").click(()=>{
         if(registroDiv.style.display === 'none'){
             registroDiv.style.display = 'block';

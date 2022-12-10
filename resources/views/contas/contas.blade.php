@@ -74,7 +74,7 @@
 
     <div class="table-div">
         
-        <table class='table table-dark' id="tabela-contas">
+        <table class='table table-sm table-dark' id="tabela-contas">
         <thead class="thead">
             <th></th>
             <th>ID</th>

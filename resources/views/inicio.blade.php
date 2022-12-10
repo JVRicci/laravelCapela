@@ -3,23 +3,20 @@
 @section('content')
 
     <link rel="stylesheet" href="style/menuInicio.css">
-    <div class="container-fluid">
-        <div class="row ">
-            <h1>Olá <strong class="font-white">{{Auth::user()->name }}</strong>, o que você deseja fazer hoje?</h1>
-        </div>
+    <div class="container-fluid mt-2">
 
-        <div class="row">
+        <div class="row pt-5">
 
             <div class="col-2">
                 <a href="/cons-catequese">
                     <div class='card bg-dark'>
                     
-                    <img class="card-img-top bg-light " src="img/icons8-aula-80.png"  alt="">
+                    <img class="img-thumbnail card-img-top bg-light" src="img/aula.jpg"  alt="">
 
                     <div class="card-body">
-
-                            <h6 class="card-title">Catequese</h6>
-                            <p class="card-text">Pesquisar turmas</p>
+                            <p"><strong>Encontro de catequese mais recente: </strong>
+                                {{$encontros->descricao}}
+                            </p>
                         </div>
                     </div>
                 </a>
@@ -31,11 +28,10 @@
                 <a href="/cons-dizimista">
                     <div class='card bg-dark'>
                         
-                        <img class="card-img-top bg-light " src="img/icons8-dinheiro-80.png" alt="">
+                        <img class="card-img-top bg-light " src="img/dinheiro.jpg" alt="">
                         
                         <div class="card-body">
-                            <h6 class="card-title">Dizimos</h6>
-                            <p class="card-text">Ver dizimistas</p>
+                            <h6 class="card-title">Maior quantidade de dizimo doada: R${{$dizimo}}</h6>
                         </div>
                         
                     </div>
@@ -48,11 +44,10 @@
 
                 <a href="/doacoes">
                     <div class='card bg-dark'>
-                        <img class="card-img-top bg-light " src="img/icons8-bem-estar-96.png" alt="">
+                        <img class="card-img-top bg-light " src="img/doacao.jpg" alt="">
                         
                         <div class="card-body">
-                            <h6 class="card-title">Doações</h6>
-                            <p class="card-text">Analisar Doações</p>
+                            <h6 class="card-title">Analisar Doações</p>
                         </div>
                     </div>
                     </div>
@@ -65,11 +60,10 @@
 
                 <a href="/cons-eventos">
                     <div class='card bg-dark'>
-                        <img class="card-img-top bg-light " src="img/icons8-new-year-calendar-96.png" alt="">
+                        <img class="card-img-top bg-light " src="img/calendario.jpg" alt="">
                         
                         <div class="card-body">
-                            <h6 class="card-title">Eventos</h6>
-                            <p class="card-text">Consultar eventos</p>
+                            <h6 class="card-title">Consultar eventos</p>
                         </div>
                             
                         
@@ -83,19 +77,13 @@
 
                 <a href="/cons-contas">
                     <div class='card bg-dark'>
-                        <img class="card-img-top bg-light " src="img/contas.png" alt="">
+                        <img class="card-img-top bg-light " src="img/contas.jpg" alt="">
                                 
                         <div class="card-body">
-                            <h6 class="card-title">Contas</h6>
-                            <p class="card-text">Verificar contas</p>
+                            <h6 class="card-title">Verificar contas</p>
                         </div>
                     </div>
                 </a>
-
-            </div>
-            <div class="col-4">
-
-            
 
             </div>
 
