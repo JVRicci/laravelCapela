@@ -12,19 +12,12 @@ Table{
     padding: 15px;
 
     color: white;
-    background-color: var(--cor-primaria--);
+    background-color: #343a40;
     border-radius: 10px;
-    box-shadow: 0 0 5px inset ;
-    max-height: 10%;
-    width: 70%;
+    box-shadow: 0 0 2px inset ;
 
     margin-right: auto;
     margin-left: auto;
-}
-
-#cadatros-btn{
-    position:fixed;
-    right: 25%;
 }
 
 #turmas-div #pesquisa-div{
@@ -35,23 +28,18 @@ Table{
 
 #registros-div{
     display: none ;
-    background-color:var(--cor-primaria--);
 
-    left:1%;
     z-index: 1000;
 }
 
-#registros-div button{
-    margin-left: 10px;
-}
 
 #tables-div{
     background-color: var(--cor-primaria--);
     border-radius:10px;
     box-shadow: 0 0 5px inset white;
 
-    width: 125vh;
-    padding: 15px;    
+    width: 120vh;
+    padding: 10px;    
     overflow:hidden;
 }
 
@@ -64,5 +52,3 @@ Table{
     background-color: var(--cor-primaria--);
     color: white !important;
 }
-
-

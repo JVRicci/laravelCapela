@@ -75,6 +75,6 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified'
 ])->group(function () {
-    Route::get('/dashboard', 'inicio@index')->name('dashboard');
+    Route::get('/dashboard', 'inicioController@index')->name('dashboard');
 
 });

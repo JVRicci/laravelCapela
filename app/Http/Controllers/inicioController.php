@@ -19,7 +19,7 @@ use App\Models\turmas;
 
 use Illuminate\Http\Request;
 
-class inicio extends Controller
+class inicioController extends Controller
 {
     //
 
@@ -40,7 +40,7 @@ class inicio extends Controller
         foreach ($dizimistas as $dizimos) array_push($listaDizimistas, $dizimos->idDizimista);
         foreach ($listaDizimistas as $dizimista) $dizimosPorDizimista[$dizimista]=dizimo::where('idDizimista', '=', $dizimista)->sum('qtdRecebida');
 
-        // Ver quem doou mais
+        // Ver quem doou mais 
         $doadores = doacoes::select('idDoador')->distinct('idDoador')->get();
 
         $listaDoadores = [];

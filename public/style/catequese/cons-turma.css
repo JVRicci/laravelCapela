@@ -1,23 +1,21 @@
-.container{
-    margin-top:1rem;
+#div-principal{
+    margin-top:1em;
     padding: 2rem;
     padding-top: 1rem;
     padding-bottom: 1rem;
 
+
+    
+    box-shadow: 0 0 4px inset white;
     background-color: var(--cor-primaria--);
     border-radius: 20px;
-    box-shadow: 0 0 10px white inset;
-    height:30rem;
+    height:85%;
 }
 
 #div-principal .col-4{
     margin-left: 2.8rem;
 }
 
-
-#row-dados-div{
-    margin-bottom:1rem;
-}
 
 
 #turmas-div{
@@ -35,7 +33,6 @@
 #turma-table-div{
     
     overflow-y: scroll;
-    height:18rem;
 }
 
 #verificar-encontros {

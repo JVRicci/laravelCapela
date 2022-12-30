@@ -5,10 +5,10 @@
 <link rel='stylesheet' href='../style/main.css'>
 <link rel='stylesheet' href='../style/catequese/cons-turma.css'>
 
-<div class="container" id="div-principal">
+<div id="div-principal">
 <!-- Inicio do layout-->
 
-    <div class="row" id="row-dados-div">
+    <div class="row pt-3" >
         
         <!-- Inicio da tabela de infos da sala-->
         <div class="col-md" id="dados-turma-div">
@@ -87,7 +87,7 @@
 
     </div>
 
-    <div class="row">
+    <div class="row pt-5">
         <!--Inicio da tabela de catequizandos-->
         
         <div class="col-md" id="turmas-div">
@@ -373,6 +373,6 @@
 
 <!-- Modal de cons-encontro-->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src='../js/catequese/cons-turma.js'></script>
+    <script src='js/catequese/cons-turma.js'></script>
 
 @endsection
