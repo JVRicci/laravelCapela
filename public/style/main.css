@@ -6,7 +6,7 @@
 
 body{
 
-  background:  #767676;
+  background:  #6f6f6f;
   
   /*background-size: 600% 600%;
   -webkit-animation: AnimationName 40s ease infinite;
@@ -89,6 +89,7 @@ a:hover{
   text-shadow:0 0 7px white;
 }
 
+
 div{
   animation:surgir .2s;
 }
@@ -116,6 +117,8 @@ p{
     display:block;
     animation: surgir 0.1s;
 }
+
+
 
 tbody tr:hover{
   animation: destaque .3s forwards;

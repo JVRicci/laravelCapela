@@ -59,12 +59,12 @@
                             </a>
 
 
-                            <div class="dropdown-menu text-small" aria-labelledby="dropdownDizimo2">
-                                <a class="dropdown-item text-white" href="/cad-dizimista">
+                            <div class="dropdown-menu bg-dark text-small" id="dropdown-diz" aria-labelledby="dropdownDizimo2">
+                                <a class="dropdown-item bg-dark text-white" href="/cad-dizimista">
                                     Registrar
                                 </a>
 
-                                <a href="/cons-dizimista" class="dropdown-item text-white">
+                                <a href="/cons-dizimista" class="dropdown-item bg-dark text-white">
                                     Consulta
                                 </a>
                             </div>

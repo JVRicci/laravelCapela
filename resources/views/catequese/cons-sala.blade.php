@@ -5,7 +5,7 @@
 <link rel='stylesheet' href='../style/main.css'>
 <link rel='stylesheet' href='../style/catequese/cons-turma.css'>
 
-<div id="div-principal">
+<div  id="div-principal">
 <!-- Inicio do layout-->
 
     <div class="row pt-3" >
@@ -13,6 +13,7 @@
         <!-- Inicio da tabela de infos da sala-->
         <div class="col-md" id="dados-turma-div">
             <table id="table-turma-div">
+
                 @foreach($turma as $t)
                 <tr>
                     <td>Catequista: </td>
@@ -34,6 +35,8 @@
                     <td>{{$t->ativo}}</td>
                 </tr>
                 @endforeach
+
+           
             </table>
             
         </div>
@@ -87,7 +90,7 @@
 
     </div>
 
-    <div class="row pt-5">
+    <div class="row pt-4">
         <!--Inicio da tabela de catequizandos-->
         
         <div class="col-md" id="turmas-div">

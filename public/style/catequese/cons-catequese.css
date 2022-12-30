@@ -5,7 +5,11 @@ h6{
     color: white;
 }
 Table{
+    margin-top:-2%;
+    max-width: 98%;
     z-index: 500;
+    margin-right: auto;
+    margin-left: auto;
 }
 
 #pesquisa-div{
