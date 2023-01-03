@@ -128,11 +128,13 @@ tbody tr:hover{
 
 ::-webkit-scrollbar {
     width: 20px;
+    
   }
   
   /* Track */
   ::-webkit-scrollbar-track {
     border-radius: 10px;
+    
   }
    
   /* Handle */
@@ -143,7 +145,7 @@ tbody tr:hover{
   
   /* Handle on hover */
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--cor-secundaria--); 
+    background: var(--cor-secundaria--);
   }
 
 

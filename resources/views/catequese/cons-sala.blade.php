@@ -90,7 +90,7 @@
 
     </div>
 
-    <div class="row pt-4">
+    <div class="row pt-5">
         <!--Inicio da tabela de catequizandos-->
         
         <div class="col-md" id="turmas-div">
@@ -164,6 +164,7 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @if($encontros)
                         @foreach($encontros as $e)
                             <tr id='encontroRow' >
                                 <td data-toggle="modal" data-target="#cons-encontro-modal">{{$e->descricao}}</td>
@@ -173,6 +174,9 @@
                                 data-toggle="modal" data-target="#remove-encontro-modal" >Excluir</button></td>
                             </tr>
                         @endforeach
+                        @else
+                        <td><h6>Nenhum registro encontrado</h6></td>
+                        @endif
                     </tbody>
                 </table>
             </div>
@@ -376,6 +380,6 @@
 
 <!-- Modal de cons-encontro-->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src='js/catequese/cons-turma.js'></script>
+    <script src='/js/catequese/cons-turma.js'></script>
 
 @endsection

@@ -2,20 +2,27 @@
 @section('title','Inicio')
 @section('content')
 
-<link rel="stylesheet" href="style/menuInicio.css">
 <div class="container-fluid mt-2">
+
 
     <div class="row pt-5">
 
         <div class="col-4">
             <a href="/cons-catequese">
                 <div class='card bg-dark'>
-
+                    
 
                     <div class="card-body">
-                        <h6><strong>Encontro de catequese mais recente: </strong><br>
+                        <div class="card-title">
+                            <h6>
+                                <strong>Encontro de catequese mais recente: </strong>
+                            </h6>
+                        </div>
+                        <div class="card-text">
+                            
                             {{$encontros->descricao}}
-                        </h6>
+                        </div>
+
                     </div>
                 </div>
             </a>
@@ -28,7 +35,10 @@
                 <div class='card bg-dark'>
 
                     <div class="card-body">
-                        <h6 class="card-title"> <strong> Maior quantidade de dizimo doada: </strong> R${{$dizimo}}</h6>
+                        <h6 class="card-title"> <strong> Maior quantidade de dizimo doada: </strong></h6>
+                        <div class="card-text">
+                        R${{$dizimo}}
+                        </div>
                     </div>
 
                 </div>
@@ -44,13 +54,19 @@
 
                     <div class="card-body">
                         <h6 class="card-title"> <strong> Analisar Doações </strong></h6>
+                        <div class="card-text">
+                            
+                            @foreach($doacao as $d)
+                                {{$d->descricao}}
+                            @endforeach
+                        </div>
                     </div>
                 </div>
+            </a>
         </div>
-        </a>
 
-        </div>
-        <div class="row pt-5">
+    </div>
+    <div class="row pt-5">
 
 
         <div class="col-4">
@@ -75,15 +91,16 @@
                 <div class='card bg-dark'>
 
                     <div class="card-body">
-                        <h6 class="card-title"> <strong>Verificar contas</strong> </p>
+                        <h6 class="card-title"> <strong>Verificar contas</strong> </h6>
                     </div>
                 </div>
             </a>
 
         </div>
 
-
     </div>
+
+
 </div>
 
 

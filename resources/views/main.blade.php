@@ -110,9 +110,9 @@
 
             <!-- fim da area de testes -->
             <div class="col ">
-                <div id="app"></div>
-                @yield('content')
 
+                @yield('content')
+                
                 @vite('resources/js/app.js')
             </div>
 

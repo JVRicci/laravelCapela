@@ -41,13 +41,23 @@ class inicioController extends Controller
         foreach ($listaDizimistas as $dizimista) $dizimosPorDizimista[$dizimista]=dizimo::where('idDizimista', '=', $dizimista)->sum('qtdRecebida');
 
         // Ver quem doou mais 
-        $doadores = doacoes::select('idDoador')->distinct('idDoador')->get();
+        //$doador1 = doacoes::select('idDoador')->distinct('idDoador')->get();
+        $doador1 = doacoes::get();
 
         $listaDoadores = [];
-        $ddoacoesPorDoador = [];
 
-        foreach ($doadores as $doador) array_push($listaDoadores , $doador);
+        foreach($doador1 as $doa1) array_push($listaDoadores, $doa1->idDoador);
+        $listaDoadorFiltrada = array_count_values($listaDoadores);
+        $maiorQtdDoacoes = max($listaDoadorFiltrada);
 
-        return view('/inicio', ['encontros'=>$encontro, 'dizimo'=>number_format(max($dizimosPorDizimista),2)]);
+
+
+
+        dd($maiorQtdDoacoes);
+
+        $doador = doacoes::distinct('idDoador')->count();
+        $doacoes = doacoes::select('descricao')->where('idDoador','=',$doador)->get();
+
+        return view('/inicio', ['encontros'=>$encontro, 'dizimo'=>number_format(max($dizimosPorDizimista),2), 'doacao'=>$doacoes]);
     }
 }

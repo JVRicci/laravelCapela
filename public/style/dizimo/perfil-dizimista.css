@@ -64,25 +64,17 @@ input [type="text"]{
 
 
 #atualiza-btn-div{
-    padding: 10px;
     padding-left: 6.6rem;
     padding-right: 6.6rem;
     margin-top:10px !important;
     margin-left:25px !important;
 
-    background-color: var(--cor-terciaria--);
-    box-shadow: 0 0 5px inset white;
-    border-radius:10px;
 }
 
 #registrar-btn-div{
-    padding: 10px;
     padding-left: 7.5rem;
     padding-right: 7.5rem;
 
-    background-color: var(--cor-terciaria--);
-    box-shadow: 0 0 5px inset white;
-    border-radius:10px;
     margin-top:10px !important;
     margin-left:.8rem
 }
@@ -118,7 +110,6 @@ input [type="text"]{
     border-radius: 10px;
     box-shadow: 0 0px 7px inset rgb(190, 190, 190);
     color:white;
-    padding: 1rem;
     position:relative;
     margin-left:1.5rem;
     align-items: center;
