@@ -9,6 +9,7 @@ use App\Models\contato;
 use App\Models\dizimista;
 use App\Models\dizimo;
 use App\Models\doacoes;
+use App\Models\doadores;
 use App\Models\encontros;
 use App\Models\eventos;
 use App\Models\faltas;
@@ -27,8 +28,11 @@ class inicioController extends Controller
 
         //consulta encontro mais recente
 
-        $encontro = encontros::orderBy('created_at','asc')->first();
+        $encontro = encontros::orderBy('created_at','desc')->first();
+        $turma = turmas::where('id','=',$encontro->idTurma)->get();
 
+
+        //==================================================================================================================
 
         //função para ver dizimistas, por id, e seus valores
 
@@ -40,24 +44,67 @@ class inicioController extends Controller
         foreach ($dizimistas as $dizimos) array_push($listaDizimistas, $dizimos->idDizimista);
         foreach ($listaDizimistas as $dizimista) $dizimosPorDizimista[$dizimista]=dizimo::where('idDizimista', '=', $dizimista)->sum('qtdRecebida');
 
+        //ordena pela qtd maior doada
+        arsort($dizimosPorDizimista);
+        $idDizimistaMaior = key($dizimosPorDizimista);
+
+        $dizimos = dizimo::select('qtdRecebida')->where('idDizimista','=',$idDizimistaMaior)->get();
+        $valorTotalDizimo = 0;
+
+        //formata valor somado de dizimo
+        foreach($dizimos as $d){
+            $valorAtual = strtr($d->qtdRecebida, ',','.');
+            $valorTotalDizimo= $valorTotalDizimo+(floatval($valorAtual));
+            $valorTotalDizimo= number_format($valorTotalDizimo, 2);
+            // $valorTotalDizimo= strtr($valorTotalDizimo,'.',',');
+
+        }
+
+        $dizimistaSelecionado = dizimista::select('nome')->where('id','=',$idDizimistaMaior)->get();
+
+        //divide o nome em um array com cada palavra
+        foreach($dizimistaSelecionado as $d){
+            $nomeDizimistaArray = explode(' ', $d->nome);
+        }
+        //nome resumido, array_shift pega o primeiro nome e o array_pop o ultomo
+        $nomeDizimistaResumido = array_shift($nomeDizimistaArray) .' ' . array_pop($nomeDizimistaArray);
+
+
+        //==================================================================================================================
+
         // Ver quem doou mais 
+
         //$doador1 = doacoes::select('idDoador')->distinct('idDoador')->get();
         $doador1 = doacoes::get();
 
         $listaDoadores = [];
 
+        //Preenche valores do array com o id do banco e valores totais de doações
         foreach($doador1 as $doa1) array_push($listaDoadores, $doa1->idDoador);
+        
         $listaDoadorFiltrada = array_count_values($listaDoadores);
+
+        // Ordena valores pela quantidade total doada de cada ID
+        arsort($listaDoadorFiltrada);
+
+        //Id de quem  mais doou
+        $idDoadorMaior = (key($listaDoadorFiltrada));
+
+        //pega valor maximo de doações
         $maiorQtdDoacoes = max($listaDoadorFiltrada);
 
+        $doador = doadores::where('id','=',$idDoadorMaior)->get();
 
+        
+        foreach($doador as $d){
+            $nomeDoadorArray = explode(' ', $d->nome);
+        }
+        $doador = array_shift($nomeDoadorArray) .' ' . array_pop($nomeDoadorArray);
 
+        //$doacoes = doacoes::select('descricao')->where('idDoador','=',$doador)->get();
 
-        dd($maiorQtdDoacoes);
-
-        $doador = doacoes::distinct('idDoador')->count();
-        $doacoes = doacoes::select('descricao')->where('idDoador','=',$doador)->get();
-
-        return view('/inicio', ['encontros'=>$encontro, 'dizimo'=>number_format(max($dizimosPorDizimista),2), 'doacao'=>$doacoes]);
+        return view('/inicio', ['encontros'=>$encontro, 'turma'=>$turma, 
+        'dizimo'=>$valorTotalDizimo, 'dizimista'=>$nomeDizimistaResumido,
+        'doador'=>$doador, 'qtdDoacoes'=>$maiorQtdDoacoes]);
     }
 }

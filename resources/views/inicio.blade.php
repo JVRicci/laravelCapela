@@ -20,7 +20,11 @@
                         </div>
                         <div class="card-text">
                             
-                            {{$encontros->descricao}}
+                            {{$encontros->descricao}} da turma
+
+                            @foreach($turma as $t)
+                                {{$t->formacao}}
+                            @endforeach
                         </div>
 
                     </div>
@@ -37,7 +41,7 @@
                     <div class="card-body">
                         <h6 class="card-title"> <strong> Maior quantidade de dizimo doada: </strong></h6>
                         <div class="card-text">
-                        R${{$dizimo}}
+                        R${{$dizimo}} por {{$dizimista}}
                         </div>
                     </div>
 
@@ -53,12 +57,11 @@
                 <div class='card bg-dark'>
 
                     <div class="card-body">
-                        <h6 class="card-title"> <strong> Analisar Doações </strong></h6>
+                        <h6 class="card-title"> <strong> Quem mais doou? </strong></h6>
                         <div class="card-text">
                             
-                            @foreach($doacao as $d)
-                                {{$d->descricao}}
-                            @endforeach
+                            {{$doador}}
+                            com  {{$qtdDoacoes}} doações
                         </div>
                     </div>
                 </div>
