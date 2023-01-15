@@ -60,8 +60,7 @@
                         <h6 class="card-title"> <strong> Quem mais doou? </strong></h6>
                         <div class="card-text">
                             
-                            {{$doador}}
-                            com  {{$qtdDoacoes}} doações
+                            {{$doador}} com  {{$qtdDoacoes}} doações
                         </div>
                     </div>
                 </div>
