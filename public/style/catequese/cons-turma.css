@@ -1,16 +1,5 @@
-#div-principal{
-    margin-top:1em;
-    padding: 2rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
 
 
-    
-    box-shadow: 0 0 4px inset white;
-    background-color: var(--cor-primaria--);
-    border-radius: 20px;
-    height:85%;
-}
 
 #div-principal .col-4{
     margin-left: 2.8rem;
@@ -21,8 +10,8 @@
 #turmas-div{
     
     padding: 1rem;
-    border-radius: 15px;
-    box-shadow: 0 0 5px inset white;
+    border-radius: 5px;
+    box-shadow: 0 0 3px inset white;
 
     color:white;
     background-color: var(--cor-terciaria--);
@@ -38,8 +27,8 @@
 #verificar-encontros {
     
     padding: 1rem;
-    border-radius: 15px;
-    box-shadow: 0 0 5px inset white;
+    border-radius: 5px;
+    box-shadow: 0 0 3px inset white;
 
     color:white;
     background-color: var(--cor-terciaria--);
@@ -58,7 +47,7 @@ tbody{
     padding: 25px;
     color: white;
     background-color: var(--cor-terciaria--);
-    border-radius: 10px;
+    border-radius: 5px;
     box-shadow: 0 0 5px inset ;
     
     height:5.5rem;
@@ -69,7 +58,7 @@ tbody{
     padding: 15px;
     color: white;
     background-color: var(--cor-terciaria--);
-    border-radius: 10px;
+    border-radius: 5px;
     box-shadow: 0 0 5px inset ;
 
     height:5.5rem;
@@ -87,8 +76,8 @@ tbody{
 
     font-size: 0.9rem;
 
-    border-radius: 15px;
-    box-shadow: 0 0 5px inset white;
+    border-radius: 5px;
+    box-shadow: 0 0 3px inset white;
 
     color:white;
     background-color: var(--cor-terciaria--);

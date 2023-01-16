@@ -5,13 +5,13 @@
 <link rel='stylesheet' href='../style/main.css'>
 <link rel='stylesheet' href='../style/catequese/cons-turma.css'>
 
-<div  id="div-principal">
+<div  id="principal">
 <!-- Inicio do layout-->
 
-    <div class="row pt-3" >
+    <div class="row pt-4 m-2" >
         
         <!-- Inicio da tabela de infos da sala-->
-        <div class="col-md" id="dados-turma-div">
+        <div class="col-md mr-4" id="dados-turma-div">
             <table id="table-turma-div">
 
                 @foreach($turma as $t)
@@ -44,7 +44,7 @@
 
         
         <!--Inicio da div de pesquisa do catequizando-->
-        <div class="col-4" id="search-div">
+        <div class="col-4 mr-4" id="search-div">
 
             <div class="row" id="pesquisa-div">
                 <div class="col-8" >
@@ -90,10 +90,10 @@
 
     </div>
 
-    <div class="row pt-5">
+    <div class="row pt-3 ">
         <!--Inicio da tabela de catequizandos-->
         
-        <div class="col-md" id="turmas-div">
+        <div class="col-md ml-2 mr-3" id="turmas-div">
             <div id="turma-table-div">
                 <table id="turma-tb" class="table table-dark table-striped-columns table-sm">
                     <thead class='thead'>
