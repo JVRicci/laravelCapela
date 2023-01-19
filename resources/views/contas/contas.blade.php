@@ -3,7 +3,7 @@
 @section('content')
 <link rel="stylesheet" href="style/contas/contas.css">
 
-<div class="menuContas">
+<div class="container mt-4" >
 
         <div class="pesq-div">
 
@@ -216,7 +216,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-        <input type="submit" class="btn btn-dark" value="Registrar"></input>
+        <input type="submit" class="btn btn-success" value="Registrar"></input>
       </div>
        </form>
     </div>

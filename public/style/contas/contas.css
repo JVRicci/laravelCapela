@@ -13,7 +13,7 @@ h6{
     margin-right: auto;
 
     border-radius: 10px;
-    box-shadow: 0 0 5px rgb(255, 255, 255) inset;
+    box-shadow: 0 0 1px ;
 
     width: 97%;
     max-width: 97%;
@@ -42,7 +42,7 @@ h6{
     margin-bottom:30px;
 
     border-radius: 10px;
-    box-shadow: 0 0 5px rgb(255, 255, 255) inset;
+    box-shadow: 0 0 5px ;
 
     width: 100%;
 

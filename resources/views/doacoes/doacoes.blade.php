@@ -59,8 +59,8 @@
         <div class="col-4">
             <div id="doador-div">
 
-                <table id="doador-table" class="table table-dark table-sm">
-                    <thead >
+                <table id="doador-table" class="table table-dark table-sm ">
+                    <thead>
                         <tr>
                             <th scope="col"></th>
                             <th scope="col">ID</th>
@@ -86,7 +86,7 @@
         <div class="col-8">
             <div id="doacao-div">
                 
-                <table id="doacao-table" class="table table-dark table-sm">
+                <table id="doacao-table" class="table table-dark table-sm ">
                     <thead>
                         <tr>
                             <th scope="col">Doador</th>
@@ -143,14 +143,13 @@
     </div>
 
     <!--fim das tabelas-->
-    <div class="row" id="btnDiv">
-        <div class="col-1"></div>
+    <div class="row ">
         <div Class="col-4">
-            <button value="cadastrar" class="btn btn-primary"
+            <button value="cadastrar" class="btn btn-primary form-control"
             data-toggle="modal" data-target="#doadorModal">
             Registrar Doador</button> 
         </div>
-        <div Class="col-6">
+        <div Class="col-8">
             <button value="cadastrar" class="btn btn-success form-control" id="doacaoBtn"
             data-toggle="modal" data-target="#doacaoModal">
             Nova Doação</button>  

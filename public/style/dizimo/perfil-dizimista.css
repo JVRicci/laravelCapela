@@ -1,6 +1,4 @@
-body, html {
-    height:100%;
- }
+
 
 #tabela-dados{
     box-shadow: none;
@@ -16,7 +14,7 @@ div h6, button{
 }
 
 hr{
-    box-shadow:0 0 3px white;
+    box-shadow:0 0 3px ;
     border-top: 1px solid #ccc;
 }
 
@@ -37,43 +35,16 @@ input [type="text"]{
 #pesquisa-div{
     background-color: var(--cor-terciaria--);
     border-radius:10px;
-    padding: 10px;
-    box-shadow: 0 0 3px inset white;
+    box-shadow: 0 0 3px ;
     /*display:none;*/
 }
 
-#opt-btn-div{
-    margin-top: 1rem !important;
-    padding-left: 5% !important;
-    
-    margin-left:50px;
-    margin-right:50px;
-    height:70%;
-}
-
-
-#atualiza-btn-div{
-    padding-left: 6.6rem;
-    padding-right: 6.6rem;
-    margin-top:10px !important;
-    margin-left:25px !important;
-
-}
-
-#registrar-btn-div{
-    padding-left: 7.5rem;
-    padding-right: 7.5rem;
-
-    margin-top:10px !important;
-    margin-left:.8rem
-}
 #registrar-btn-div button, #atualiza-btn-div button{
     margin-left:auto;
     margin-right:auto
 }
 
 #search-btn{
-    margin-top: 20px;
     display:none;
 }
 
@@ -97,13 +68,10 @@ input [type="text"]{
 #dados-dizimista{
     background: var(--cor-terciaria--);
     border-radius: 10px;
-    box-shadow: 0 0px 3px inset rgb(190, 190, 190);
+    box-shadow: 0 0px 3px;
     color:white;
     position:relative;
-    margin-left:1.5rem;
     align-items: center;
-    height:25rem;
-    max-width: 23rem;
 }
 #dados-pessoais{
     height:80%;
@@ -115,14 +83,13 @@ input [type="text"]{
 
 #tabela-dizimo{
     display:block;
-    height: 40%;
-    margin-top: 3vh;
     border-radius: 10px;
     border: none;
-    box-shadow: 0 0 3px inset;
+    box-shadow: 0 0 1px ;
     animation: surgir 0.5s;
     overflow-y: scroll;
-    height:75%
+    height:75%;
+    max-height:75%
     
 }
 

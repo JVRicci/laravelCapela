@@ -12,13 +12,13 @@
 
 <link rel="stylesheet" href="../style/dizimo/perfil-dizimista.css">
 <link rel='stylesheet' href='../style/main.css'>
-<div id="principal" class="container-fluid mt-5 pt-3 pb-3 ">
+<div id="principal" class="container-fluid mt-3 pt-3 pb-3 ">
 
 
     <div class="row justify-content-center ">
 
         @foreach ($dizimista as $dizimista)
-        <div class="col-10 mr-3 pt-3" id="dados-dizimista">
+        <div class="col-5 mr-3 pt-3" id="dados-dizimista">
             <div class="row" id="dados-btns">
                 <div class="col-4">
                     <button class="btn btn-primary" id="dados-btn">Dados</button>
@@ -127,7 +127,7 @@
 
             <button id="search-btn" class="btn btn-dark">Pesquisar</button>
 
-            <div id="pesquisa-div">
+            <div id="pesquisa-div" class="p-3 mb-3">
 
                 <h6>Valor total doado: R${{$valorTotal}}
 
@@ -149,14 +149,14 @@
                         </div>
 
                         <div class="col-2">
-                            <button class="btn btn-secondary btn-sm"> Procurar</button>
+                            <button class="btn btn-secondary "> Procurar</button>
                         </div>
                     </div>
                 </form>
             </div>
 
 
-            <table class="table table-dark table" id="tabela-dizimo">
+            <table class="table table-dark" id="tabela-dizimo">
 
                 <thead class="thead">
                     <th></th>
@@ -215,15 +215,15 @@
 
     </div>
 
-    <div class="row justify-content-center mt-3">
+    <div class="row justify-content-center mt-3 ">
 
-        <div class="col-3 mr-5">
+        <div class="col-5 mr-3">
             <button class="btn btn-warning btn-sm form-control" data-toggle="modal" data-target="#modal-dizimista" onclick='setEstadoCivil()'>
                 Atualizar Dizimista
             </button>
         </div>
 
-        <div class="col-4 ml-5">
+        <div class="col-5 ">
             <button class="btn btn-primary btn-sm form-control"  data-toggle="modal" data-target="#modal-dizimo">
                 Registrar Dizimo
             </button>

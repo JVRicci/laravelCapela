@@ -43,7 +43,7 @@ tbody tr:hover{
     border: 0px none;
     border-radius: 10px;
     padding: 15px;
-    box-shadow: 0 0 5px;
+    box-shadow: 0 0 1px;
     background-color:  var(--cor-terciaria--);
 }
 
@@ -57,11 +57,14 @@ tbody tr:hover{
 
     background-color: var(--cor-terciaria--);
     border-radius: 10px;
-    padding: 10px;
     height:20rem;
-    
-    box-shadow: 0 0 5px white inset;
-    overflow-y:scroll;
+    padding:5px;
+    box-shadow: 0 0 1px  ;
+    overflow-y:scroll; 
+}
+
+#doador-table thead tr{
+    position: sticky; top: 0; z-index: 1;
 }
 
 #doador-div tbody{
@@ -76,7 +79,7 @@ tbody tr:hover{
     padding: 10px;
     height:20rem;
     
-    box-shadow: 0 0 5px white inset;
+    box-shadow: 0 0 1px ;
     overflow-y:scroll;
     overflow-x: hidden;
 

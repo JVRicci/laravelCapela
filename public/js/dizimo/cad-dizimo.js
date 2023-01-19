@@ -1,5 +1,3 @@
-
-
     var estadoCivil = $('#estadoCivil')
     var estado = document.getElementById("estadoCivil");
     var divCasa = document.getElementsByClassName("div-casamento")[0];
@@ -140,6 +138,7 @@ function esseValor(elem){
 
             $(tr).find('input[type=number],select').focus()
             
+            $('#tabela-dizimo').addClass('table-sm');
             
         }
 
