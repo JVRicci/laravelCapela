@@ -53,35 +53,11 @@ tbody tr:hover{
     display:none;
 }
 
-
-#div-principal{
-    color: white;
-    box-shadow: 0 0 5px rgb(255, 255, 255) inset;
-    display: grid;
-
-    border-radius: 10px;
-
-    background-color: var(--cor-primaria--);
-    height:85vh;
-    width: 62rem;
-
-    padding:15px;
-
-    margin-top: 3vh;
-    margin-left: auto;
-    margin-right: auto;
-
-
-    overflow: hidden;
-}
-
 #doador-div{
 
     background-color: var(--cor-terciaria--);
     border-radius: 10px;
     padding: 10px;
-    min-width: 20rem;
-    max-width: 20rem;
     height:20rem;
     
     box-shadow: 0 0 5px white inset;
@@ -99,8 +75,6 @@ tbody tr:hover{
     margin-right: 5px;
     padding: 10px;
     height:20rem;
-    min-width: 39rem;
-    max-width: 39rem;
     
     box-shadow: 0 0 5px white inset;
     overflow-y:scroll;

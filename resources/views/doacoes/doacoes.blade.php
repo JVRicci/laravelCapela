@@ -8,12 +8,12 @@
 <link rel="stylesheet" type="text/css" href="style\doacoes\doacoes.css">
 
 
-<div id="div-principal" class="container">
+<div  class="container-fluid">
 
-    <div class="row">
+    <div class="row mb-3 mt-5">
         <div class="col-4">
             <div id="div-pesquisa" >
-                <h6>Pesquisar Doador</h6>
+                <h6 class="text-light">Pesquisar Doador</h6>
 
                 <form action="/doacoes" method="get">
                 <input type="text" id="pesquisaTxt" name="pesquisaTxt" class="form-control" placeholder="Pesquisar Doador"  >
@@ -28,19 +28,19 @@
             <form action="/doacoesSearch" method="get">
                 <div class="row">
                     <div class="col-4">
-                        <h6>Pesquisar Doação</h6>
+                        <h6  class="text-light">Pesquisar Doação</h6>
                         <input type="text" id="pesquisaDoacaoTxt" name="pesquisaDoacaoTxt" class="form-control" placeholder="Pesquisar Doação"  >
                         <!-- class="pesquisa-text" -->
                     </div>
 
                     <div class="col-4">
-                        <h6>Data</h6>
+                        <h6  class="text-light">Data</h6>
                             <input type="date" name="dataRecebimento" class="form-control" id="">
                         
                     </div>
 
                     <div class="col-4">
-                        <h6>Destino</h6>
+                        <h6 class="text-light">Destino</h6>
                             <select name="destinoOpt" class="form-control" id="">
                                 <option value="">Todos</option>
                                 <option value="comunidade">Comunidade</option>
@@ -55,7 +55,7 @@
     </div>
 
     <!-- tabelas -->
-    <div class="row">
+    <div class="row mb-3">
         <div class="col-4">
             <div id="doador-div">
 
@@ -145,13 +145,13 @@
     <!--fim das tabelas-->
     <div class="row" id="btnDiv">
         <div class="col-1"></div>
-        <div Class="col-6">
-            <button value="cadastrar" class="btn btn-dark"
+        <div Class="col-4">
+            <button value="cadastrar" class="btn btn-primary"
             data-toggle="modal" data-target="#doadorModal">
             Registrar Doador</button> 
         </div>
-        <div Class="col-3">
-            <button value="cadastrar" class="btn btn-dark" id="doacaoBtn"
+        <div Class="col-6">
+            <button value="cadastrar" class="btn btn-success form-control" id="doacaoBtn"
             data-toggle="modal" data-target="#doacaoModal">
             Nova Doação</button>  
         </div>
@@ -185,7 +185,7 @@
             <div class="modal-footer">
 
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-            <button type="submit"  class="btn btn-dark">Registrar</button>
+            <button type="submit"  class="btn btn-success">Registrar</button>
             
         </div>
         </form>   
@@ -248,7 +248,7 @@
             <div class="modal-footer">
                 
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-                <button type="submit" class="btn btn-dark">Registrar</button>
+                <button type="submit" class="btn btn-success">Registrar</button>
             
         </form>
         </div>

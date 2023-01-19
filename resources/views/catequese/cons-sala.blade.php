@@ -27,13 +27,9 @@
 
                 <tr>
                     <td>Turma: </td>
-                    <td>{{$t->formacao}}</td>
+                    <td>{{$t->formacao}} - ({{$t->ativo}})</td>
                 </tr>
             
-                <tr>
-                    <td>Turma ativa: </td>
-                    <td>{{$t->ativo}}</td>
-                </tr>
                 @endforeach
 
            
