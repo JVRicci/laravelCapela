@@ -1,17 +1,12 @@
-
-
-
 #div-principal .col-4{
     margin-left: 2.8rem;
 }
 
-
-
 #turmas-div{
     
     padding: 1rem;
-    border-radius: 5px;
-    box-shadow: 0 0 3px inset white;
+    border-radius: 10px;
+    box-shadow: 0 0 1px #0000;
 
     color:white;
     background-color: var(--cor-terciaria--);
@@ -27,8 +22,8 @@
 #verificar-encontros {
     
     padding: 1rem;
-    border-radius: 5px;
-    box-shadow: 0 0 3px inset white;
+    border-radius: 10px;
+    box-shadow: 0 0 1px #0000 ;
 
     color:white;
     background-color: var(--cor-terciaria--);
@@ -47,8 +42,8 @@ tbody{
     padding: 25px;
     color: white;
     background-color: var(--cor-terciaria--);
-    border-radius: 5px;
-    box-shadow: 0 0 5px inset ;
+    border-radius: 10px;
+    box-shadow: 0 0 1px #0000;
     
     height:5.5rem;
 }
@@ -58,8 +53,8 @@ tbody{
     padding: 15px;
     color: white;
     background-color: var(--cor-terciaria--);
-    border-radius: 5px;
-    box-shadow: 0 0 5px inset ;
+    border-radius: 10px;
+    box-shadow: 0 0 1px #0000 ;
 
     height:5.5rem;
     max-height: 20%;
@@ -76,8 +71,8 @@ tbody{
 
     font-size: 0.9rem;
 
-    border-radius: 5px;
-    box-shadow: 0 0 3px inset white;
+    border-radius: 10px;
+    box-shadow: 0 0 1px #0000;
 
     color:white;
     background-color: var(--cor-terciaria--);

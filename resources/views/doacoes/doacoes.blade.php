@@ -104,26 +104,13 @@
                             <input type="hidden" name="idDoacao" id="idDoacaoHd" value='{{$doacoes->id}}' data-toggle="modal" data-target="#alter-doacao">
                             
                             <td scope="row"> {{$doacoes->idDoador}}</td>
+                            <td scope="row" >{{$doacoes->descricao}}</td>
 
-                            <td scope="row" >
-                                <input type="hidden" name="descricao" id="descricaoHd" value='{{$doacoes->descricao}}' data-toggle="modal" data-target="#alter-doacao">
-                                {{$doacoes->descricao}}
-                            </td>
+                            <td scope="row" >{{$doacoes->destino}}</td>
 
-                            <td scope="row" >
-                                <input type="hidden" name="destino" id="destinoHd" value='{{$doacoes->destino}}' data-toggle="modal" data-target="#alter-doacao">
-                                {{$doacoes->destino}}
-                            </td>
+                            <td scope="row" >{{\Carbon\Carbon::parse($doacoes->dataRecebimento)->format('d/m/Y')}}</td>
 
-                            <td scope="row" >
-                                <input type="hidden" name="dataRecebimento" id="recebimentoHd" value='{{$doacoes->dataRecebimento}}' data-toggle="modal" data-target="#alter-doacao">
-                                {{\Carbon\Carbon::parse($doacoes->dataRecebimento)->format('d/m/Y')}}
-                            </td>
-
-                            <td scope="row" >
-                                <input type="hidden" name="tipoDoacao" id="tipoDoacaoHd" value='{{$doacoes->tipoDoacao}}' data-toggle="modal" data-target="#alter-doacao">
-                                {{$doacoes->tipoDoacao}}
-                            </td>
+                            <td scope="row" >{{$doacoes->tipoDoacao}}</td>
 
                             <td scope="row"><button class="btn btn-warning btn-sm" id="alterarBtn" onclick="carregaAlterDoa({{$doacoes->id}})"
                             data-toggle="modal" data-target="#alter-doacao" >
@@ -216,7 +203,7 @@
                         <select name="tipoSel" id="tipoSel" class="form-control" required>
                             <option name="NULL" value="null"></option>
                             <option name="material" value="Material">Material</option>
-                            <option name="especie" value="Especie">Em Espécie</option>
+                            <option name="especie" value="Espécie">Espécie</option>
                         </select>
                     </div>
                     <div class="col-7">
@@ -280,8 +267,8 @@
                                 <label for="tipoSel">Tipo</label>
                                 <select  id="alterTipoSel" name="alterTipoSel" class="form-control" required>
                                     <option name="NULL" value="null"></option>
+                                    <option name="especie" value="Espécie">Espécie</option>
                                     <option name="material" value="Material">Material</option>
-                                    <option name="especie" value="Especie">Em Espécie</option>
                                 </select>
                             </div>
                             <div class="col-7">
@@ -295,7 +282,7 @@
                             <div class="col-5">
                                 
                                 <label for="destinoTxt">Destino</label>
-                                <select  class="form-control" id="alterDestinoTxt" name="alterDestinoTxt" required >
+                                <select class="form-control" id="alterDestinoTxt" name="alterDestinoTxt" required >
                                     <option name='comunidadeOpt' value="Comunidade">Comunidade</option>
                                     <option name='externoOpt' value="Externo">Externo</option>
                                 </select>

@@ -20,10 +20,44 @@ $(listaDoador).find('tr').each((index, tr)=>{
     
 
 })
+
 function carregaAlterDoa(elemento){
     event.preventDefault();
     
     $('#idDoacaoAlter').val(elemento);
+        
+    $('#alterDescricaoTxt').val('')
+
+    var tipoDoacao = document.querySelector('#alterTipoSel')
+    var destinoDoacao = document.querySelector('#alterDestinoTxt')
+
+
+    $('#doacao-table tbody').find('tr').each((index,tr)=>{
+        var idDoacao = $(tr).find('#idDoacaoHd');
+        if($(idDoacao).val() == elemento){
+
+            $('#alterDescricaoTxt').val($(tr).find('td:eq(1)').html())
+
+            //seleciona destino
+            for(i=0; i < destinoDoacao.options.length; i++){
+                if(destinoDoacao.options[i].value == $(tr).find('td:eq(2)').html()){
+                    destinoDoacao.selectedIndex = i
+                }
+            }
+
+            $('#alterRecebimentoDate').val(Date.parse($(tr).find('td:eq(3)').html()))
+            alert(Date.parse($(tr).find('td:eq(3)').html()))
+            //seleciona tipo de doação no combobox
+            for(i=0; i < tipoDoacao.options.length; i++){
+                if(tipoDoacao.options[i].value == $(tr).find('td:eq(4)').html()){
+                    tipoDoacao.selectedIndex = i
+                }
+            }
+
+        }
+       
+    })
+    //#alterDescricaoTxt inserir valor aqui
 
 }
 

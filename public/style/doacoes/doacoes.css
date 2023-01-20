@@ -80,9 +80,19 @@ tbody tr:hover{
     height:20rem;
     
     box-shadow: 0 0 1px ;
-    overflow-y:scroll;
     overflow-x: hidden;
 
+}
+#doacao-table{
+    overflow-y:scroll;
+
+}
+/* #doacao-table tr td:nth-child(2){ */
+#doacao-table tr td{ 
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 #doacaoBtn{
@@ -113,6 +123,24 @@ tbody tr:hover{
     color: white !important;
 
     justify-content: center;
+  }
+
+  [data-tooltip] {
+    position: relative;
+    font-weight: bold;
+  }
+  
+  [data-tooltip]:after {
+    display: none;
+    position: absolute;
+    top: -5px;
+    padding: 5px;
+    border-radius: 3px;
+    left: calc(100% + 2px);
+    content: attr(data-tooltip);
+    white-space: nowrap;
+    background-color: #0095ff;
+    color: White;
   }
 
   @keyframes destaque{
