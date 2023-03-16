@@ -6,7 +6,19 @@ $(document).ready(($)=>{
     var btnPesquisa = document.getElementById("btn-pesquisa-div")
 
 
-   
+   function pesquisa_sala(){
+    event.preventDefault()
+    $.ajax({
+        url:'/search-salas-catequese',
+        type: 'GET',
+        data:{
+            anoCatequeseCombo : $('anoCatequeseCombo').val()
+        },
+        success:(data)=>{
+            alert(data)
+        }
+    })
+   }
 
 
     $("#cadatros-btn").click(()=>{
@@ -26,5 +38,7 @@ $(document).ready(($)=>{
         }
             
     })
+
+    $("#pesquisa-sala-btn").click(()=>pesquisa_sala())
 
 })

@@ -40,13 +40,8 @@ class catequeseController extends Controller
         'catequistas.nome as nome', 'catequistas.ativo as ativo')
         ->where('formacao','like','%'.$request->anoCatequeseCombo.'%')->get();
 
-        $catequizandos = DB::table('catequizandos')
-        ->join('responsavels', 'responsavels.id','=','catequizandos.idResponsavel')
-        ->select('catequizandos.id as id','catequizandos.nome as nome', 'responsavels.responsavel as responsavel')
-        ->get();
-        $catequistas = DB::table('catequistas')->get();
 
-        return view('catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas],);
+        return response()->json($turmas);
     
 
         //return back();
@@ -319,4 +314,6 @@ class catequeseController extends Controller
         }
         return back();
     }
+
+
 }

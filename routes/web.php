@@ -24,7 +24,8 @@ Route::get('/cons-catequizando/id={id}','catequeseController@cons_catequizando')
 
 Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
 
-Route::POST('/cons-catequese','catequeseController@search_catequizandos')->name('cons-turma-reg');
+//ESSA MERDA DE ROTA AQUI
+Route::GET('/search-salas-catequese','catequeseController@search_catequizandos');
 
 
 Route::POST('/removerCateqTurma','catequeseController@removerCateqTurma');
