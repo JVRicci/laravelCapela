@@ -5,6 +5,8 @@ $(document).ready(($)=>{
     var catequizDiv = document.getElementById("catequizandos-div")
     var btnPesquisa = document.getElementById("btn-pesquisa-div")
 
+    var salasTable = $('#salasTable tbody')
+
 
    function pesquisa_sala(){
     event.preventDefault()
@@ -12,10 +14,30 @@ $(document).ready(($)=>{
         url:'/search-salas-catequese',
         type: 'GET',
         data:{
-            anoCatequeseCombo : $('anoCatequeseCombo').val()
+            anoCatequeseCombo : $('#anoCatequeseCombo').val()
         },
         success:(data)=>{
-            alert(data)
+            const newTableSalas = []
+
+            if(data==null || data.length==0){
+                alert('Nenhum registro encontrado');
+            }else{
+                data.forEach((i)=>{
+                    newTableSalas.push(
+                            '<tr>'+
+                                '<td>'+i.id+'</td>'+
+                                '<td>'+
+                                    '<a href="/cons-turma/id='+i.id+'">'+i.nome+''+
+                                ' </a>'+
+                                '</td>'+
+                                '<td>'+i.diaEncontro+'</td>'+
+                            ' <td>'+i.formacao+'</td>'+
+
+                            '</tr>'
+                        );
+                })
+                salasTable.html(newTableSalas);
+            }
         }
     })
    }

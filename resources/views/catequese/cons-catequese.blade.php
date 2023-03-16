@@ -86,7 +86,7 @@
                         </div>
             
                     </div>
-                    <table class="table table-dark table-striped-columns mt-3">
+                    <table class="table table-dark table-striped-columns mt-3" id="salasTable">
                         <thead class='thead'>
                             <tr>
                                 <td>ID</td>
