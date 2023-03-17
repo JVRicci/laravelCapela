@@ -4,14 +4,10 @@
 
 <link rel="stylesheet" href="style/catequese/cons-catequese.css">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.13/jquery.mask.min.js"></script>
 <script src="/js/catequese/cons-catequese.js"></script>
 <script src="/js/cadastro-masks.js"></script>
 
-
-
-        <div class="row mt-4 justify-content-center">
+        <div class="row mt-5 justify-content-center">
             <div class="col-10">
                 <div class="form-group bg-dark rounded-lg py-2" id="turmas-div">
                     <div class="form-group" >
@@ -19,7 +15,7 @@
                         <div class="row justify-content-between mx-3">
             
                             <fieldset id="pesquisa-opt-div" class="col-4 p-2 border border-secondary rounded-lg">
-                                <legend class="w-auto text-sm" style="font-size:16px">Ano da Catequese</legend>
+                                <legend class="w-auto text-sm text-white" style="font-size:16px">Ano da Catequese</legend>
             
                                     <select id="anoCatequeseCombo"  class="form-control input-sm">
                                         <option value="">Todos os anos</option>
@@ -35,7 +31,7 @@
             
                                 <fieldset class="d-flex flex-row p-2 border border-secondary rounded-lg" alt="Pesquisar">
                                     
-                                    <legend class="w-auto text-sm" style="font-size:16px">Pesquisa</legend>
+                                    <legend class="w-auto text-sm text-white" style="font-size:16px">Cadatrar</legend>
                                     <div class="col-5">
                                         <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#cad-catequizando-modal">
                                             Catequizando
@@ -58,7 +54,7 @@
                                 </fieldset>
             
                             <fieldset  id="catequizandos-div" class="p-2 border border-secondary rounded-lg">
-                                <legend class="w-auto text-sm" style="font-size:16px">Ano da Catequese</legend>
+                                <legend class="w-auto text-sm text-white" style="font-size:16px">Pesquisar</legend>
                                 <button class="btn btn-primary btn-sm" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Pesquisar Catequizandos</button>
                             </fieldset>
             

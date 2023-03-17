@@ -2,37 +2,34 @@
 @section('title','Catequizando')
 @section('content')
 
-<link rel='stylesheet' href='../style/main.css'>
 <link rel='stylesheet' href='../style/catequese/cons-turma.css'>
 
-<div  id="principal">
+<div  >
 <!-- Inicio do layout-->
 
-    <div class="row pl-2 pt-4  justify-content-between" >
+    <div class="row pl-2 pt-4  justify-content-center" >
         
         <!-- Inicio da tabela de infos da sala-->
         <fieldset class="col-md mr-4 bg-dark rounded-lg border border-secondary " id="dados-turma-div">
-            <legend class="w-auto text-sm" style="font-size:16px">Informações</legend>
+            <legend class="w-auto text-sm text-white" style="font-size:16px">Informações</legend>
             
             <table class="bg-dark">
 
-                @foreach($turma as $t)
                 <tr>
                     <td class="px-2">Catequista: </td>
-                    <td class="px-2">{{$t->nome}}</td>
+                    <td class="px-2">{{$turma->nome}}</td>
                 </tr>
 
                 <tr>
                     <td class="px-2">Dia: </td>
-                    <td class="px-2">{{$t->diaEncontro}}</td>
+                    <td class="px-2">{{$turma->diaEncontro}}</td>
                 </tr>
 
                 <tr>
                     <td class="px-2">Turma: </td>
-                    <td class="px-2">{{$t->formacao}} - ({{$t->ativo}})</td>
+                    <td class="px-2">{{$turma->formacao}} - ({{$turma->ativo}})</td>
                 </tr>
             
-                @endforeach
 
            
             </table>
@@ -45,19 +42,15 @@
         <div class="col-4 mr-4">
 
             <fieldset class="row bg-dark rounded-lg border border-secondary  p-3 " >
-                <legend class="w-auto text-sm" style="font-size:16px">Pesquisar Catequizando</legend>
-                <div class="col-8" >
+                <legend class="w-auto text-sm text-white" style="font-size:16px">Pesquisar Catequizando</legend>
+                <div class="col-12" >
                     
-                    @foreach($turma as $t)
-                    <form method="POST" action="{{Route('cons-catequizando-reg',['id'=>$t->id] )}}" >
+                    <form method="get" action="{{Route('cons-catequizando-reg',['id'=>$turma->id] )}}" id="searchCatequizandoForm">
                         @csrf
-                            <input type="hidden" name="id" value="{{$t->id}}" placeholder="Catequizando">
+                            <input type="hidden" name="id" value="{{$turma->id}}" placeholder="Catequizando">
                         
                         <input type="text" name="catequizandoTxt" class="form-control" id="catequizandoTxt"  placeholder="Catequizando">
-                    @endforeach 
-                </div>
-                <div class="col-2">
-                <button class="btn btn-dark">Pesquisar</button>
+                    
                 </form> 
                 </div>
             </fieldset>     
@@ -67,7 +60,7 @@
 
         <!--Inicio da div de botões-->
         <fieldset class="col-4 bg-dark rounded-lg border border-secondary justify-content-around" >
-            <legend class="w-auto text-sm" style="font-size:16px">Registrar</legend>
+            <legend class="w-auto text-sm text-white" style="font-size:16px">Registrar</legend>
 
             <div class="row p-3">
                 <div class="col-sm">
@@ -93,8 +86,8 @@
     <div class="row pt-3 " style="min-height: 28rem; max-height: 28rem">
         <!--Inicio da tabela de catequizandos-->
         
-        <fieldset class="col-lg ml-2 mr-3 rounded-lg border border-secondary" id="turmas-div">
-            <legend class="w-auto text-sm" style="font-size:16px">Catequizandos da Sala</legend>
+        <fieldset class="col-lg ml-2 mr-3 bg-dark rounded-lg border border-secondary" >
+            <legend class="w-auto text-sm text-white" style="font-size:16px">Catequizandos da Sala</legend>
             <div id="turma-table-div">
                 <table id="turma-tb" class="table table-dark table-striped-columns table-sm">
                     <thead class='thead'>
@@ -112,7 +105,7 @@
                         @if($catequizandos != null)
                         @foreach($catequizandos as $c)
                             <tr class="border-none">
-                                    <form action="/alterar-falta" method="post">
+                                    <form action="/alterar-falta" class="alterarFaltasForm" method="POST" >
                                     @csrf
                                         <td>
                                             <input type="hidden" name="idC" value="{{$c->id}}">
@@ -141,8 +134,8 @@
                                         <td>{{$c->ativo}}</td>
                                         <td id="alter-td">
 
-                                            <button class="btn btn-warning btn-sm" id="alter-cateq-btn" >
-                                            Atualizar</button>
+                                            <input type="submit" class="btn btn-warning btn-sm" id="alter-cateq-btn" value="Atualizar">
+                                            
                                         
                                     </form>
                                     </td>
@@ -166,20 +159,21 @@
 
         <!--Tabela de encontros-->
         <fieldset class="col-4 bg-dark rounded-lg border border-secondary">
-            <legend class="w-auto text-sm" style="font-size:16px">Encontros</legend>
+            <legend class="w-auto text-sm text-white" style="font-size:16px">Encontros</legend>
             <div id="encontros-table-div">
                 <table class="table table-dark table-sm ">
                     <thead>
                         <tr>
-                            <td class='h-1'>Descrição</td>
-                            <td class="h-1">Data do Encontro</td>
+                            <td class='h-1 w-1'>Descrição</td>
+                            <td class="h-1">Data</td>
                         </tr>
                     </thead>
                     <tbody>
                         @if($encontros)
                         @foreach($encontros as $e)
                             <tr id='encontroRow' >
-                                <td data-toggle="modal" data-target="#cons-encontro-modal">{{$e->descricao}}</td>
+                                <td data-toggle="modal" data-target="#cons-encontro-modal"
+                                class="d-inline-block text-truncate" style="max-width: 150px;">{{$e->descricao}}</td>
                                 <td>{{\Carbon\Carbon::parse($e->diaEncontro)->format('d/m/Y')}}
                                 </td>
                                 <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerEncontro({{$e->id}})"

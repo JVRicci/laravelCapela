@@ -21,7 +21,7 @@ Route::prefix('/cons-catequese')->group(function(){
 
 Route::prefix('/cons-turma')->group(function(){
     Route::GET('/id={id}','catequeseController@cons_turma');
-    Route::POST('/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
+    Route::get('/searchCatequizandoDaTurma/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
 });
 
 Route::get('/cons-eventos','eventosController@index');

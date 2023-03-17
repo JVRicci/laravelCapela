@@ -3,7 +3,7 @@
     <!-- Modal de cad-catequizando-->
     <div class="modal fade" id="cad-catequizando-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cad-catequizando" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
+            <div class="modal-content bg-dark">
                 <div class="modal-header">
                     <h5 class="modal-title" id="catequizando-title-modal">Cadastrar Catequizando</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -128,7 +128,7 @@
 
                     </div>
                     <div class="modal-footer">
-                        <input type="submit" class="form-control btn btn-secondary" value="Cadastrar">
+                        <input type="submit" class="btn btn-primary" value="Cadastrar">
                     </div>
                 </form>
             </div>
@@ -140,7 +140,7 @@
     <!-- Inicio do Modal de cad-catequista-->
     <div class="modal fade" id="modal-cad-catequista" tabindex="-1" role="dialog" aria-labelledby="modal-cad-catequista" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
+            <div class="modal-content bg-dark">
                 <div class="modal-header">
                     <h5 class="modal-title" id="catequistas-title-modal">Dados do Catequista</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -230,8 +230,8 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
-                        <input type="submit" class="btn btn-secondary" value="Cadastrar">
+                        
+                        <input type="submit" class="btn btn-primary" value="Cadastrar">
                     </div>
                 </form>
             </div>
@@ -245,7 +245,7 @@
     <!-- Inicio do modal de turmas-->
     <div class="modal fade" id="modal-cad-turmas" tabindex="-1" role="dialog" aria-labelledby="modal-cad-turmas" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
+            <div class="modal-content bg-dark">
                 <div class="modal-header">
                     <h5 class="modal-title" id="catequistas-title-modal">Registrar turmas</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -302,8 +302,8 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
-                        <input type="submit" class="btn btn-secondary" value="Cadastrar">
+                        
+                        <input type="submit" class="btn btn-primary" value="Cadastrar">
                     </div>
                 </form>
             </div>
@@ -315,7 +315,7 @@
     <!-- Inicio do modal de Catequizandos-->
     <div class="modal fade" id="modal-catequizandos" tabindex="-1" role="dialog" aria-labelledby="modal-catequizandos" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
+            <div class="modal-content bg-dark">
                 <div class="modal-header">
                     <h5 class="modal-title" id="catequistas-title-modal">Lista de Catequizandos</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">

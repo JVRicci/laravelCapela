@@ -3,7 +3,7 @@
 <!-- Modal de cad-catequizando-->
 <div class="modal fade" id="cad-catequizando-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cad-catequizando" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content" >
+      <div class="modal-content bg-dark" >
         <div class="modal-header">
           <h5 class="modal-title" id="catequizando-title-modal">Dados do Catequizando</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -45,14 +45,14 @@
 <!-- Modal de cad-encontro-->
 <div class="modal fade" id="cad-encontro-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cad-encontro" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content" >
+      <div class="modal-content bg-dark" >
         <div class="modal-header">
           <h5 class="modal-title" id="encontro-title-modal">Registrar encontro</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="{{route('registrar-encontro')}}" method="POST">
+        <form action="{{route('registrar-encontro')}}" id="registrarEncontroForm" >
         @csrf
         <div class="modal-body">
                 <div id="dados-catequizando-div">
@@ -101,7 +101,7 @@
 <!-- Modal de cons-encontro-->
 <div class="modal fade" id="cons-encontro-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cons-encontro" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content" >
+      <div class="modal-content bg-dark" >
         <div class="modal-header">
           <h5 class="modal-title" id="encontro-title-modal">Consulta faltas</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -136,7 +136,7 @@
 <!-- Modal remover Catequizandos-->
 <div class="modal fade" id="remove-catequizando-modal" tabindex="-1" role="dialog" aria-labelledby="modal-remove-catequizando" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
-      <div class="modal-content" >
+      <div class="modal-content bg-dark" >
         <div class="modal-header">
           <h5 class="modal-title" id="encontro-title-modal">Remover Catequizando</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -163,7 +163,7 @@
 <!-- Modal remover Encontro-->
 <div class="modal fade" id="remove-encontro-modal" tabindex="-1" role="dialog" aria-labelledby="modal-remove-catequizando" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
-      <div class="modal-content" >
+      <div class="modal-content bg-dark" >
         <div class="modal-header">
           <h5 class="modal-title" id="encontro-title-modal">Remover Encontro</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">

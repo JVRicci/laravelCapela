@@ -1,4 +1,4 @@
-<header class="d-flex flex-row p-3 text-white bg-dark  justify-content-around">
+<header class="d-flex flex-row p-3 text-white bg-dark   justify-content-around">
 
     <div class="sticky-top">
         <ul class="nav nav-pills mb-auto pr-1" id="sidebar-options">
