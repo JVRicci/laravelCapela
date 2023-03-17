@@ -10,31 +10,18 @@
 <script src="/js/cadastro-masks.js"></script>
 
 
-<!-- barra de pesquisa da pagina-->
-<br>
 
-<div class="row justify-content-center">
-    <div class="col-10">
-        
-
-    </div>
-</div>
-<!-- fim da barra de pesquisa -->
-
-<!-- Tabelas de turmas e catequisandos -->
-
-
-        <div class="row mt-5 justify-content-center">
+        <div class="row mt-4 justify-content-center">
             <div class="col-10">
-                <div class="form-group bg-dark py-4" id="turmas-div">
+                <div class="form-group bg-dark rounded-lg py-2" id="turmas-div">
                     <div class="form-group" >
 
-                        <div class="row justify-content-center">
+                        <div class="row justify-content-between mx-3">
             
-                            <div id="pesquisa-opt-div" class="col-4">
-                                <form action="">
+                            <fieldset id="pesquisa-opt-div" class="col-4 p-2 border border-secondary rounded-lg">
+                                <legend class="w-auto text-sm" style="font-size:16px">Ano da Catequese</legend>
             
-                                    <select id="anoCatequeseCombo"  class="form-control">
+                                    <select id="anoCatequeseCombo"  class="form-control input-sm">
                                         <option value="">Todos os anos</option>
                                         <option value="Ano 1">Ano 1</option>
                                         <option value="Ano 2">Ano 2</option>
@@ -43,44 +30,37 @@
                                         <option value="Ano 5">Ano 5</option>
                                     </select>
             
-                            </div>
-                            <div class="col-2" id="btn-pesquisa-div">
-                                <button class="btn btn-light" id="pesquisa-sala-btn">Pesquisar</button>
-                                </form>
-                            </div>
+                            </fieldset>
             
-                            <div id="registros-div" class="col-6">
             
-                                <div class="row">
+                                <fieldset class="d-flex flex-row p-2 border border-secondary rounded-lg" alt="Pesquisar">
+                                    
+                                    <legend class="w-auto text-sm" style="font-size:16px">Pesquisa</legend>
                                     <div class="col-5">
-                                        <button class="btn btn-primary" data-toggle="modal" data-target="#cad-catequizando-modal">
+                                        <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#cad-catequizando-modal">
                                             Catequizando
                                         </button>
                                     </div>
             
                                     <div class="col-4">
-                                        <button class="btn btn-secondary" data-toggle="modal" data-target="#modal-cad-catequista">
+                                        <button class="btn btn-sm btn-secondary" data-toggle="modal" data-target="#modal-cad-catequista">
                                             Catequista
                                         </button>
                                     </div>
             
                                     <div class="col-2">
-                                        <button class="btn btn-success" data-toggle="modal" data-target="#modal-cad-turmas">
+                                        <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-cad-turmas">
                                             Sala
                                         </button>
                                     </div>
             
             
-                                </div>
-                            </div>
+                                </fieldset>
             
-                            <div class="mr-5" id="catequizandos-div">
-                                <button class="btn btn-primary" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Catequizandos</button>
-                            </div>
-            
-                            <div class="ml-5">
-                                <button class="btn btn-info" id="cadatros-btn">Cadastrar</button>
-                            </div>
+                            <fieldset  id="catequizandos-div" class="p-2 border border-secondary rounded-lg">
+                                <legend class="w-auto text-sm" style="font-size:16px">Ano da Catequese</legend>
+                                <button class="btn btn-primary btn-sm" id="catequizandos-view-btn" data-toggle="modal" data-target="#modal-catequizandos">Pesquisar Catequizandos</button>
+                            </fieldset>
             
             
                         </div>

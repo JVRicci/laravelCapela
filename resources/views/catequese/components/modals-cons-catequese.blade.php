@@ -5,20 +5,20 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="catequizando-title-modal">Dados do Catequizando</h5>
+                    <h5 class="modal-title" id="catequizando-title-modal">Cadastrar Catequizando</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <form action="{{route('registrar-catequizando')}}" method="POST">
-                    <div class="modal-body">
-
+                <form action="{{route('registrar-catequizando')}}" id="storeCatequizandoForm">
+                    <div class="modal-body ">
                         @csrf
                         <div id="dados-catequizando-div">
+                            <h6 class="mb-3">Dados Pessoais</h6>
 
-                            <div class="row">
+                            <div class="row  my-2">
                                 <div class="col-8">
-                                    <label for="nomeTxt">Nome</label>
+                                    <label for="nomeTxt">Nome do Catequizando</label>
                                     <input type="text" class="form-control" name="nomeTxt" placeholder="Nome" required>
                                 </div>
                                 <div class="col-4">
@@ -27,19 +27,11 @@
                                 </div>
                             </div>
 
-                            <div class="row">
-                                <div class="col-8">
+                            <div class="row  my-2">
+                                <div class="col-4">
                                     <label for="responsavelTxt">Responsável</label>
                                     <input type="text" class="form-control" name="responsavelTxt" placeholder="Responsável" required>
                                 </div>
-                                <div class="col-4">
-                                    <label for="nascimentoResponTxt">Nascimento</label>
-                                    <input type="date" class="form-control" name="nascimentoResponTxt" required>
-                                </div>
-                            </div>
-
-
-                            <div class="row">
                                 <div class="col-4">
                                     <label for="tipoCasamento" class="form-label">Tipo de casamento</label>
                                     <select name="tipoCasamentoCombo" class="form-control">
@@ -49,9 +41,15 @@
                                         <option value="ambos">Ambos</option>
                                     </select>
                                 </div>
+                                <div class="col-4">
+                                    <label for="nascimentoResponTxt">Nascimento</label>
+                                    <input type="date" class="form-control" name="nascimentoResponTxt" required>
+                                </div>
                             </div>
 
-                            <div class="row">
+
+
+                            <div class="row  my-2 ">
                                 <div class="col-6">
                                     <label for="padrinhoTxt">Padrinho</label>
                                     <input type="text" class="form-control" name="padrinhoTxt" placeholder="Padrinho" required>
@@ -63,11 +61,12 @@
                             </div>
 
                             <hr>
+                            <h6 class="my-3">Endereço</h6>
 
-                            <div class="row">
+                            <div class="row  my-2">
 
                                 <div class="col-6">
-                                    <label for="enderecoTxt" class="form-label">Endereço</label>
+                                    <label for="enderecoTxt" class="form-label">Logradouro</label>
                                     <input type="text" name="enderecoTxt" class="form-control" placeholder="Endereço" required>
                                 </div>
 
@@ -83,7 +82,7 @@
 
                             </div>
 
-                            <div class="row">
+                            <div class="row  my-2">
 
                                 <div class="col-6">
                                     <label for="cidadeTxt" class="form-label">Cidade</label>
@@ -103,8 +102,9 @@
                             </div>
 
                             <hr>
+                            <h6 class="my-3">Contato</h6>
 
-                            <div class="row">
+                            <div class="row ">
 
                                 <div class="col-6">
                                     <label for="telefoneTxt" class="form-label">Telefone</label>
@@ -116,7 +116,7 @@
                                 </div>
                             </div>
 
-                            <div class="row">
+                            <div class="row  ">
                                 <div class="col-6">
                                     <label for="emailTxt" class="form-label">Email</label>
                                     <input type="email" name="emailTxt" class="form-control" placeholder="Email" required>
@@ -128,8 +128,7 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
-                        <input type="submit" class="btn btn-secondary" value="Cadastrar">
+                        <input type="submit" class="form-control btn btn-secondary" value="Cadastrar">
                     </div>
                 </form>
             </div>
@@ -148,7 +147,7 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <form action="{{route('registrar-catequista')}}" method="POST">
+                <form action="{{route('registrar-catequista')}}" id="storeCatequistaForm" >
                     @csrf
                     <div class="modal-body">
 
@@ -253,7 +252,7 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <form action="{{route('registrar-turma')}}" method="POST">
+                <form action="{{route('registrar-turma')}}" id="storeTurmaForm">
                     @csrf
                     <div class="modal-body">
 
@@ -325,26 +324,16 @@
                 </div>
                 <div class="modal-body">
 
-                    <div class="container" id="turmas-div">
-                        <div id="pesquisa-div">
-                            <form action="">
+                    <div class="container bg-dark pt-3" id="turmas-div">
                                 <div class="row">
-                                    <div class="col-8">
-                                        <input type="text" name="catequizandoTxt" class="form-control" placeholder="Pesquisar">
-                                    </div>
-
-                                    <div class="col-2">
-                                        <button class="btn btn-secondary" id="catequizandoModalBtn" name="pesq-catequisando" >Pesquisar</button>
+                                    <div class="col-12">
+                                        <input type="text" name="catequizandoTxt" id="searchCatequizandoModalTxt" class="form-control" placeholder="Pesquisar">
                                     </div>
                                 </div>
-                            </form>
-                        </div>
-
-
                         <br>
 
                         <div class="row">
-                            <table class="table table-dark table-striped-columns">
+                            <table class="table table-dark table-striped-columns" id="searchCatequizandoModalTable">
                                 <thead class='thead'>
                                     <tr>
                                         <td>ID</td>
@@ -368,10 +357,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-dismiss="modal">Close</button>
-                    <input type="submit" class="btn btn-secondary" value="Cadastrar">
-                </div>
+                
             </div>
         </div>
     </div>

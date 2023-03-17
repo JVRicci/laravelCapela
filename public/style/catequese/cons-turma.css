@@ -10,7 +10,6 @@
 
     color:white;
     background-color: var(--cor-terciaria--);
-    height:20rem;
 
 }
 
@@ -31,7 +30,6 @@
 
 #encontros-table-div{
     overflow-y: scroll;
-    height: 18rem;
 }
 
 tbody{
@@ -43,9 +41,7 @@ tbody{
     color: white;
     background-color: var(--cor-terciaria--);
     border-radius: 10px;
-    box-shadow: 0 0 1px #0000;
-    
-    height:5.5rem;
+    box-shadow: 0 0 1px #000;
 }
 
 #btn-func-div{
@@ -56,8 +52,6 @@ tbody{
     border-radius: 10px;
     box-shadow: 0 0 1px #0000 ;
 
-    height:5.5rem;
-    max-height: 20%;
 }
 
 
@@ -67,19 +61,13 @@ tbody{
 }
 
 #dados-turma-div{
-    padding: 0.50rem;
 
-    font-size: 0.9rem;
-
-    border-radius: 10px;
-    box-shadow: 0 0 1px #0000;
+    font-size: 0.75rem;
 
     color:white;
-    background-color: var(--cor-terciaria--);
 
     overflow-y: scroll;
 
-    height:5.5rem;
 
 }
 

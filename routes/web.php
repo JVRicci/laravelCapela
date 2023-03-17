@@ -12,20 +12,25 @@ Route::get('/cad-dizimista','dizimoController@index');
 Route::get('/doacoes','doacoesController@search');
 Route::get('/doacoesSearch','doacoesController@search_doacao');
 
-Route::get('/cons-catequese','catequeseController@index');
-Route::get('/cons-eventos','eventosController@index');
+Route::prefix('/cons-catequese')->group(function(){
+    route::GET('/','catequeseController@index');
+    Route::GET('/search-salas-catequese','catequeseController@search_catequizandos');
+    Route::GET('/search-catequizandos/','catequeseController@search_cons_catequizando');
+});
+
 
 Route::prefix('/cons-turma')->group(function(){
     Route::GET('/id={id}','catequeseController@cons_turma');
     Route::POST('/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
 });
 
+Route::get('/cons-eventos','eventosController@index');
+
 Route::get('/cons-catequizando/id={id}','catequeseController@cons_catequizando');
 
 Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
 
-//ESSA MERDA DE ROTA AQUI
-Route::GET('/search-salas-catequese','catequeseController@search_catequizandos');
+
 
 
 Route::POST('/removerCateqTurma','catequeseController@removerCateqTurma');

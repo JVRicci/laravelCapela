@@ -51,9 +51,8 @@ class catequeseController extends Controller
         $catequizandos = DB::table('catequizandos')
         ->join('responsavels', 'responsavels.id','=','catequizandos.idResponsavel')
         ->select('catequizandos.id as id','catequizandos.nome as nome', 'responsavels.responsavel as responsavel')
-        ->where('nome','like','%'.$request->catequizandoTxt."%")->get();
-
-        return back()->with('catequizandos',$catequizandos);
+        ->where('nome','like','%'.$request->nome."%")->get();
+        return response()->json($catequizandos); 
     }
     
 
@@ -293,7 +292,7 @@ class catequeseController extends Controller
             'estado'=>'ativo'
         ]);
 
-        return back();
+        return response()->json($catequizando);
     }
 
     public function cad_encontro(request $request){
