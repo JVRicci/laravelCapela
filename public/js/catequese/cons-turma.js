@@ -110,26 +110,37 @@ $(document).ready(($)=>{
        
 
          fetch(faltaFormUrl, {
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json, text-plain, */*",
+                "X-Requested-With": "XMLHttpRequest",
+                "X-CSRF-TOKEN": token
+                },
             method: 'post',
             credentials: "same-origin",
-            body: JSON.stringify({                
-
-                
-            idC : $(' #idC').val(),
-            faltaMTxt: $("#faltaMTxt").val(),
-            faltaCTxt: $("#faltaCTxt").val()
-        
+            body: JSON.stringify({      
+                idC : $(' #idC').val(),
+                faltaMTxt: $("#faltaMTxt").val(),
+                faltaCTxt: $("#faltaCTxt").val()
             }),
-             headers: {
-                  "Content-Type": "application/json",
-                  "Accept": "application/json, text-plain, */*",
-                  "X-Requested-With": "XMLHttpRequest",
-                  "X-CSRF-TOKEN": token
-                  },
             
         }).then((data) =>{
         
-            alert('Faltas atualizadas com sucesso\n'+data.value)
+            alert('Faltas atualizadas com sucesso\n');
+            $("#faltaMTxt").attr('type', 'hidden');
+            $("#faltaCTxt").attr('type', 'hidden');
+
+            var faltaEncontroH = $("#faltaCTxt").closest('td').find('#qtdEncTd')
+            var faltaMissaH = $("#faltaMTxt").closest('td').find('#qtdMisTd')
+
+            $("#faltaCTxt").closest('tr').find('#alter-td').css('display', 'none')
+
+            faltaEncontroH.text($("#faltaCTxt").val()).css('display', 'block');
+
+            faltaMissaH.text($("#faltaMTxt").val()).css('display', 'block');
+
+            
+            
         })
         .catch((error) =>{
             alert(error)
@@ -160,20 +171,14 @@ $(document).ready(($)=>{
                 form.attr('id', 'alterarFaltasForm')
                 form.attr('action', '/alterar-falta/'+idTd.trim())
                 form.attr('method', 'POST')
-                form.on('submit', ()=>alterarFaltas(
-                    
-                ))
+                form.on('submit', ()=>alterarFaltas())
                 
                 $(tr).find('td input[name=idC]').attr('id', 'idC');
                 $(tr).find('td input[name=faltaCTxt]').attr('id','faltaCTxt');
                 $(tr).find('td input[name=faltaMTxt]').attr('id','faltaMTxt');
 
-
-                faltaC = $(tr).find('td:eq(2)').text();
-                faltaM = $(tr).find('td:eq(3)').text();
-
-                faltaC=faltaC.trim()
-                faltaM=faltaM.trim()
+                let faltaC = $(tr).find('td:eq(2)').text().trim();
+                let faltaM = $(tr).find('td:eq(3)').text().trim();
 
                 faltaCL = $(tr).find($('td input[name=faltaCTxt]'));
                 faltaML = $(tr).find($('td input[name=faltaMTxt]'));
@@ -197,12 +202,14 @@ $(document).ready(($)=>{
 
             else if(idTd != id){
 
+                form.attr('id', '')
+                form.attr('action', '')
+                form.attr('method', '')
+                form.on('submit', '')
 
-                faltaC = $(tr).find('td:eq(2)').text();
-                faltaM = $(tr).find('td:eq(3)').text();
 
-                faltaC=faltaC.trim()
-                faltaM=faltaM.trim()
+                let faltaC = $(tr).find('td:eq(2)').text().trim();
+                let faltaM = $(tr).find('td:eq(3)').text().trim();
 
                 faltaCL = $(tr).find($('td input[name=faltaCTxt]'));
                 faltaCL.attr('id', '')
@@ -216,6 +223,7 @@ $(document).ready(($)=>{
                 faltaCL.prop('type','hidden');
                 faltaCL.val(faltaC);
                 faltaCH.css('display','block');
+
 
                 faltaML.prop('type','hidden');
                 faltaML.val(faltaM);
