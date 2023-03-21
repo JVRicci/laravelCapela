@@ -105,17 +105,17 @@
                         @if($catequizandos != null)
                         @foreach($catequizandos as $c)
                             <tr class="border-none">
-                                    <form action="/alterar-falta" class="alterarFaltasForm" method="POST" >
+                                    <form  >
                                     @csrf
                                         <td>
-                                            <input type="hidden" name="idC" value="{{$c->id}}">
+                                            <input type="hidden" name="idC"  value="{{$c->id}}">
                                             {{$c->id}}
                                         </td>
                                         <td>
                                             <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
                                             </a></td>
                                         <td >
-                                            <input type="hidden" name="faltaCTxt" id="faltaCTxt" class="form-control form-control-sm">
+                                            <input type="hidden" name="faltaCTxt" class="form-control form-control-sm">
                                             @if($c->faltaEncontro > 0)
                                             <h6 id="qtdEncTd" onClick="qtdFalta({{$c->id}})">{{$c->faltaEncontro}}</h6>
                                             @else
@@ -124,7 +124,7 @@
 
                                         </td>
                                         <td>
-                                            <input type="hidden" name="faltaMTxt" id="faltaMTxt" class="form-control form-control-sm">
+                                            <input type="hidden" name="faltaMTxt"  class="form-control form-control-sm">
                                             @if($c->faltaMissa>0)
                                             <h6 id="qtdMisTd" onClick="qtdFalta({{$c->id}})">{{$c->faltaMissa}}</h6>
                                             @else

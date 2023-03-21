@@ -159,7 +159,7 @@ class catequeseController extends Controller
         $faltaC = $request->faltaCTxt;
         $faltaM = $request->faltaMTxt;
 
-        faltas::where('idCatequizando', $id)->update([
+        $query = faltas::where('idCatequizando', $id)->update([
             'faltasCatequese'=>$faltaC,
             'faltasMissa'=>$faltaM
         ]);

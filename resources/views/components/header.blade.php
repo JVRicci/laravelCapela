@@ -6,13 +6,13 @@
             <li class="nav-item mr-5">
 
                 <a class="navbar-brand pr-5" href="/">
-                    <img src="/img/login.jpg" class="pr-1" id="logo-header" alt="">
+                    {{-- <img src="/img/login.jpg" class="pr-1" id="logo-header" alt=""> --}}
                     SSAP</a>
             </li>
 
             <li class="nav-item ml-5">
                 <a href="/cons-catequese" class="nav-link " aria-current="page">
-                    <img src="/img/aula.jpg" class="pr-1" alt="">
+                    {{-- <img src="/img/aula.jpg" class="pr-1" alt=""> --}}
                     Catequese
                 </a>
             </li>
@@ -20,7 +20,7 @@
             <li class="nav-item">
 
                 <a href="#" class="nav-link" id="dropdownDizimo2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <img src="/img/dinheiro.jpg" class="pr-1" alt="">Dizimo
+                    {{-- <img src="/img/dinheiro.jpg" class="pr-1" alt="">Dizimo --}}
                 </a>
 
 
@@ -36,26 +36,26 @@
             </li>
             <li>
                 <a href="/doacoes" class="nav-link text-white">
-                    <img src="/img/doacao.jpg" class="pr-1" alt="">
+                    {{-- <img src="/img/doacao.jpg" class="pr-1" alt=""> --}}
                     Doações
                 </a>
             </li>
             <li>
                 <a href="/cons-contas" class="nav-link text-white">
-                    <img src="/img/contas.jpg" class="pr-1" alt="">
+                    {{-- <img src="/img/contas.jpg" class="pr-1" alt=""> --}}
                     Contas
                 </a>
             </li>
             <li>
                 <a href="/cons-eventos" class="nav-link text-white mr-5">
-                    <img src="/img/calendario.jpg" class="pr-1" alt="">
+                    {{-- <img src="/img/calendario.jpg" class="pr-1" alt=""> --}}
                     Eventos
                 </a>
             </li>
             <li class=>
                 <div class="dropdown  ml-5">
                     <a href="#" class="nav-link d-flex flex-reverse align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img src="/img/user.jpg" class="pr-1" alt="">
+                        {{-- <img src="/img/user.jpg" class="pr-1" alt=""> --}}
                         <h6 class="ml-2">Usuário: <strong>{{Auth::user()->name }}</strong></h6>
                     </a>
                     <div class="dropdown-menu text-small" aria-labelledby="dropdownUser2">

@@ -67,23 +67,6 @@ $(document).ready(($)=>{
         })
     }
 
-    function alterarFaltas(){
-        event.preventDefault();
-        const faltaFormUrl= $('.alterarFaltasForm').attr('action');
-        const faltaFormData= $('.alterarFaltasForm').serialize();
-        $.ajax({
-            type: 'POST',
-            url:faltaFormUrl,
-            dataType: 'json',
-            data: faltaFormData,
-            success: (data) => {
-               alert('Faltas alteradas com sucesso');
-            }
-        })
-       
-        
-        
-    }
 
     function registrarEncontro(){
         event.preventDefault();
@@ -107,7 +90,7 @@ $(document).ready(($)=>{
     }
 
     $('#catequizandoTxt').on('input',()=>searchCatequizandoQuery())
-    $('.alterarFaltasForm').submit(()=>alterarFaltas())
+    $('#alter-cateq-btn').click(()=>alterarFaltas())
     $('#registrarEncontroForm').submit(()=>registrarEncontro())
     
 })
@@ -115,7 +98,46 @@ $(document).ready(($)=>{
     var listaCateq = $('#turma-tb tbody')
     var catequizandoTbody = $('#turma-tb tbody').text();
 
+    // Funções assyncronas
 
+     function alterarFaltas(){
+        
+        event.preventDefault();
+        const faltaFormUrl= $('#alterarFaltasForm').attr('action');
+
+        const token= $('input[name=_token]').val();
+
+       
+
+         fetch(faltaFormUrl, {
+            method: 'post',
+            credentials: "same-origin",
+            body: JSON.stringify({                
+
+                
+            idC : $(' #idC').val(),
+            faltaMTxt: $("#faltaMTxt").val(),
+            faltaCTxt: $("#faltaCTxt").val()
+        
+            }),
+             headers: {
+                  "Content-Type": "application/json",
+                  "Accept": "application/json, text-plain, */*",
+                  "X-Requested-With": "XMLHttpRequest",
+                  "X-CSRF-TOKEN": token
+                  },
+            
+        }).then((data) =>{
+        
+            alert('Faltas atualizadas com sucesso\n'+data.value)
+        })
+        .catch((error) =>{
+            alert(error)
+        })
+    }
+
+
+    //outras funções
 
     function removerCatequizando(id){
         $("#idRemover").val(id);
@@ -130,9 +152,22 @@ $(document).ready(($)=>{
     function qtdFalta(id){
 
         $(listaCateq).find('tr').each((index,tr)=>{
-            idTd = $(tr).find('td:eq(0)').text()
+            const idTd = $(tr).find('td:eq(0)').text()
+            const form = $(tr).find('form');
             
             if(idTd == id){
+
+                form.attr('id', 'alterarFaltasForm')
+                form.attr('action', '/alterar-falta/'+idTd.trim())
+                form.attr('method', 'POST')
+                form.on('submit', ()=>alterarFaltas(
+                    
+                ))
+                
+                $(tr).find('td input[name=idC]').attr('id', 'idC');
+                $(tr).find('td input[name=faltaCTxt]').attr('id','faltaCTxt');
+                $(tr).find('td input[name=faltaMTxt]').attr('id','faltaMTxt');
+
 
                 faltaC = $(tr).find('td:eq(2)').text();
                 faltaM = $(tr).find('td:eq(3)').text();
@@ -140,8 +175,8 @@ $(document).ready(($)=>{
                 faltaC=faltaC.trim()
                 faltaM=faltaM.trim()
 
-                faltaCL = $(tr).find($('td #faltaCTxt'));
-                faltaML = $(tr).find($('td #faltaMTxt'));
+                faltaCL = $(tr).find($('td input[name=faltaCTxt]'));
+                faltaML = $(tr).find($('td input[name=faltaMTxt]'));
 
                 faltaCH = $(tr).find($('td #qtdEncTd'));
                 faltaMH = $(tr).find($('td #qtdMisTd'));
@@ -155,6 +190,41 @@ $(document).ready(($)=>{
                 faltaMH.css('display','none');
 
                 $(tr).find('td:eq(5)').css('display','block');
+
+
+            }
+            
+
+            else if(idTd != id){
+
+
+                faltaC = $(tr).find('td:eq(2)').text();
+                faltaM = $(tr).find('td:eq(3)').text();
+
+                faltaC=faltaC.trim()
+                faltaM=faltaM.trim()
+
+                faltaCL = $(tr).find($('td input[name=faltaCTxt]'));
+                faltaCL.attr('id', '')
+
+                faltaML = $(tr).find($('td input[name=faltaMTxt]'));
+                faltaML.attr('id', '')
+
+                faltaCH = $(tr).find($('td #qtdEncTd'));
+                faltaMH = $(tr).find($('td #qtdMisTd'));
+
+                faltaCL.prop('type','hidden');
+                faltaCL.val(faltaC);
+                faltaCH.css('display','block');
+
+                faltaML.prop('type','hidden');
+                faltaML.val(faltaM);
+                faltaMH.css('display','block');
+
+                $(tr).find('td:eq(5)').css('display','none');
+
+                
+
             }
 
         })
@@ -193,4 +263,9 @@ $(document).ready(($)=>{
 
     }
 
-}
+    }
+
+
+    
+
+    
