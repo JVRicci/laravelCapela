@@ -100,16 +100,14 @@ $(document).ready(($)=>{
 
     // Funções assyncronas
 
-     function alterarFaltas(){
+    function alterarFaltas(){
         
         event.preventDefault();
         const faltaFormUrl= $('#alterarFaltasForm').attr('action');
 
         const token= $('input[name=_token]').val();
 
-       
-
-         fetch(faltaFormUrl, {
+        fetch(faltaFormUrl, {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json, text-plain, */*",
@@ -122,11 +120,10 @@ $(document).ready(($)=>{
                 idC : $(' #idC').val(),
                 faltaMTxt: $("#faltaMTxt").val(),
                 faltaCTxt: $("#faltaCTxt").val()
-            }),
-            
-        }).then((data) =>{
+
+        }),}).then((data) =>{
         
-            alert('Faltas atualizadas com sucesso\n');
+            // alert('Faltas atualizadas com sucesso\n');
             $("#faltaMTxt").attr('type', 'hidden');
             $("#faltaCTxt").attr('type', 'hidden');
 
@@ -139,8 +136,6 @@ $(document).ready(($)=>{
 
             faltaMissaH.text($("#faltaMTxt").val()).css('display', 'block');
 
-            
-            
         })
         .catch((error) =>{
             alert(error)

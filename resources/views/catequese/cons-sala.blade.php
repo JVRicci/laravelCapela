@@ -105,8 +105,6 @@
                         @if($catequizandos != null)
                         @foreach($catequizandos as $c)
                             <tr class="border-none">
-                                    <form  >
-                                    @csrf
                                         <td>
                                             <input type="hidden" name="idC"  value="{{$c->id}}">
                                             {{$c->id}}
@@ -115,30 +113,31 @@
                                             <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
                                             </a></td>
                                         <td >
-                                            <input type="hidden" name="faltaCTxt" class="form-control form-control-sm">
-                                            @if($c->faltaEncontro > 0)
-                                            <h6 id="qtdEncTd" onClick="qtdFalta({{$c->id}})">{{$c->faltaEncontro}}</h6>
-                                            @else
-                                            <h6 id="qtdEncTd" onClick="qtdFalta({{$c->id}})">0</h6>
-                                            @endif
-
-                                        </td>
-                                        <td>
-                                            <input type="hidden" name="faltaMTxt"  class="form-control form-control-sm">
-                                            @if($c->faltaMissa>0)
-                                            <h6 id="qtdMisTd" onClick="qtdFalta({{$c->id}})">{{$c->faltaMissa}}</h6>
-                                            @else
-                                            <h6 id="qtdMisTd" onClick="qtdFalta({{$c->id}})">0</h6>
-                                            @endif
-                                        </td>
-                                        <td>{{$c->ativo}}</td>
-                                        <td id="alter-td">
-
-                                            <input type="submit" class="btn btn-warning btn-sm" id="alter-cateq-btn" value="Atualizar">
+                                            <input type="hidden" name="faltaCTxt" class="form-control form-control-sm"  min="1" max="5">
                                             
+                                            <h6 id="qtdEncTd">
+                                            
+                                                @foreach($faltas as $f => $value)
+                                                    
+                                                    @if($f==$c->id)
+                                                        {{$value}}
+                                                    @endif
+
+                                                @endforeach
+                                                
+                                            </h6>
+
+                                        </td>
+                                        {{-- <td>
+                                            <input type="hidden" name="faltaMTxt" class="form-control form-control-sm"  min="1" max="5">
+                                            @if($c->faltaMissa>0)
+                                            <h6 id="qtdMisTd">{{$c->faltaMissa}}</h6>
+                                            @else
+                                            <h6 id="qtdMisTd" >0</h6>
+                                            @endif
+                                        </td> --}}
+                                        <td>{{$c->ativo}}</td>
                                         
-                                    </form>
-                                    </td>
                                
                                 <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando({{$c->id}})"
                                 data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>

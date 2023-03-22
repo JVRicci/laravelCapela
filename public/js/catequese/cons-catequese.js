@@ -29,12 +29,12 @@ $(document).ready(($)=>{
                         newTableSalas.push(
                                 '<tr>'+
                                     '<td>'+i.id+'</td>'+
+                                    '<td>'+i.diaEncontro+'</td>'+
+                                    ' <td>'+i.formacao+'</td>'+
                                     '<td>'+
                                         '<a href="/cons-turma/id='+i.id+'">'+i.nome+''+
                                     ' </a>'+
                                     '</td>'+
-                                    '<td>'+i.diaEncontro+'</td>'+
-                                ' <td>'+i.formacao+'</td>'+
 
                                 '</tr>'
                             );

@@ -118,12 +118,12 @@
             </tr>
             </thead>
             <tbody>
-            @foreach($faltas as $c)
+            {{-- @foreach($faltas as $c)
                 <tr id='faltasRows'>
                     <td>{{$c->nome}}</td>
                     <td>{{$c->faltaEncontro}}</td>
                 </tr>
-            @endforeach
+            @endforeach --}}
             </tbody>
         </table>
 

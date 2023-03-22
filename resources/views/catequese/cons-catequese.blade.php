@@ -66,23 +66,23 @@
                         <thead class='thead'>
                             <tr>
                                 <td>ID</td>
-                                <td>Catequista</td>
-                                <td>Dia do encontro</td>
                                 <td>Formação</td>
+                                <td>Dia do encontro</td>
+                                <td>Catequista</td>
                             </tr>
                         </thead>
                         <tbody class="tbody">
 
                             @foreach($turmas as $t)
-
+                            <a href="/cons-turma/id={{$t->id}}">
                             <tr>
                                 <td>{{$t->id}}</td>
+                                <td>{{$t->formacao}}</td>
+                                <td>{{$t->diaEncontro}}</td>
                                 <td>
                                     <a href="/cons-turma/id={{$t->id}}">{{$t->nome}}
                                     </a>
                                 </td>
-                                <td>{{$t->diaEncontro}}</td>
-                                <td>{{$t->formacao}}</td>
 
                             </tr>
                             @endforeach

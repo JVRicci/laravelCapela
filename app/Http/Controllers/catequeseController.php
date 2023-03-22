@@ -89,6 +89,8 @@ class catequeseController extends Controller
     public function cons_turma(){
         $id = request('id');
 
+        $matriz = array();
+
         $turma = DB::table('turmas')
         ->join('catequistas', 'catequistas.id','=','turmas.idCatequista')
         ->select('turmas.id as id','turmas.diaEncontro as diaEncontro','turmas.formacao as formacao',
@@ -96,31 +98,40 @@ class catequeseController extends Controller
         ->where('turmas.id','=',$id)->first();
 
         $catequizandos = DB::table('catequizandos')
-        ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
-        ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo',
-        'faltas.faltasCatequese as faltaEncontro','faltas.faltasMissa as faltaMissa',)
+        // ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
+        // ->select('catequizandos.id as id','catequizandos.nome as nome')
+        // 'faltas.estado as ativo','faltas.faltasCatequese as faltaEncontro','faltas.faltasMissa as faltaMissa',)
         ->where('idTurma','=',$id)
         ->get();
-        
+
 
         $faltas = DB::table('faltas')
         ->join('catequizandos','catequizandos.id','=','faltas.idcatequizando')
         ->where('idTurma','=',$id)
-        //->where('faltas.created_at','=',)
         ->get();
 
-        $encontros = DB::table('encontros')->
-        join('turmas','turmas.id','=','encontros.idTurma')->
+        $encontros = DB::table('encontros')->join('turmas','turmas.id','=','encontros.idTurma')->
         select('encontros.id as id','encontros.descricao as descricao','encontros.created_at as diaEncontro')->
         where('idTurma','=',$id)->get();
 
+
+        
         
         $catSemSala = DB::table('catequizandos')->
         select('catequizandos.id as id','catequizandos.nome as nome')->where('idTurma','!=',$id)->get();
 
-        return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
-        'encontros'=>$encontros, 'faltas'=>$faltas]);
-        //return ($catequizandos);
+        foreach($catequizandos as $c){
+            $id = $c->id;
+            $faltaCatequese = DB::table('faltas')
+            ->join('catequizandos','catequizandos.id','=','faltas.idcatequizando')
+            ->where('idCatequizando','=',$c->id)
+            ->count('faltas.faltasCatequese'); 
+            $matriz[$id] = $faltaCatequese ;
+        }
+        
+
+         return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
+         'encontros'=>$encontros, 'faltas'=>$matriz]);
     }
 
     public function cons_catequizando(){
@@ -163,6 +174,17 @@ class catequeseController extends Controller
             'faltasCatequese'=>$faltaC,
             'faltasMissa'=>$faltaM
         ]);
+
+        if($faltaC >= 5 || $faltaM >= 5){
+            faltas::where('idCatequizando', $id)->update([
+                'estado'=>'Reprovado',
+            ]);
+        }
+        else{
+            faltas::where('idCatequizando', $id)->update([
+                'estado'=>'Ativo',
+            ]);
+        }
 
         return response()->json($id);
 
@@ -273,7 +295,7 @@ class catequeseController extends Controller
 
     public function cad_encontro(request $request){
         
-        encontros::create([
+        $query = encontros::create([
             'idTurma'=>$request->turmaTxt,
             'descricao'=>$request->descricaoTxt
         ]);
@@ -284,10 +306,18 @@ class catequeseController extends Controller
             
         //$falta = faltas::where('idcatequizando',$p)->get(); //->increment('faltasCatequese');
         
-        faltas::where('idcatequizando',$p)->increment('faltasCatequese');
+        // faltas::where('idcatequizando',$p)->increment('faltasCatequese');
             
-        }
-        return back();
+        // }
+
+        faltas::create([
+            'idCatequizando'=> $p,
+            'faltasCatequese'=> 0,
+            'faltasMissa'=> 0,
+            'estado'=>'ativo'
+        ]);
+         }
+        return response()->json();
     }
 
 
