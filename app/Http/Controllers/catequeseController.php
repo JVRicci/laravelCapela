@@ -61,12 +61,15 @@ class catequeseController extends Controller
     public function search_catequizando_turma(Request $request){
         $id = request('id');
         $nome = request('catequizandoTxt');
+
         $catequizandos = DB::table('catequizandos')
         ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
-        ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo',
-        'faltas.faltasCatequese as faltaEncontro','faltas.faltasMissa as faltaMissa',)
-        ->where('idTurma','=',$id)->where('nome', 'like', '%'.$nome.'%') //adcionar and clause para like
-        ->get();
+        ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo')
+        ->selectRaw('(select count(faltasCatequese) from faltas where faltas.idcatequizando = catequizandos.id) as faltaEncontro')
+        ->selectRaw('(select count(faltasMissa) from faltas where faltas.idcatequizando = catequizandos.id) as faltaMissa')
+        ->where('idTurma','=',$id)
+        ->where('nome', 'like', '%'.$nome.'%') //adcionar and clause para like
+        ->get()->unique('nome');
 
         return response()->json($catequizandos);
         
@@ -98,36 +101,21 @@ class catequeseController extends Controller
         ->where('turmas.id','=',$id)->first();
 
         $catequizandos = DB::table('catequizandos')
-        // ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
-        // ->select('catequizandos.id as id','catequizandos.nome as nome')
-        // 'faltas.estado as ativo','faltas.faltasCatequese as faltaEncontro','faltas.faltasMissa as faltaMissa',)
+        ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
+        ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo')
+        ->selectRaw('(select count(faltasCatequese) from faltas where faltas.idcatequizando = catequizandos.id or faltasCatequese is null) as faltaEncontro')
+        ->selectRaw('(select count(faltasMissa) from faltas where faltas.idcatequizando = catequizandos.id or faltasMissa is null) as faltaMissa')
         ->where('idTurma','=',$id)
-        ->get();
-
-
-        $faltas = DB::table('faltas')
-        ->join('catequizandos','catequizandos.id','=','faltas.idcatequizando')
-        ->where('idTurma','=',$id)
-        ->get();
+        ->get()->unique('nome');
 
         $encontros = DB::table('encontros')->join('turmas','turmas.id','=','encontros.idTurma')->
         select('encontros.id as id','encontros.descricao as descricao','encontros.created_at as diaEncontro')->
         where('idTurma','=',$id)->get();
 
-
-        
         
         $catSemSala = DB::table('catequizandos')->
         select('catequizandos.id as id','catequizandos.nome as nome')->where('idTurma','!=',$id)->get();
 
-        foreach($catequizandos as $c){
-            $id = $c->id;
-            $faltaCatequese = DB::table('faltas')
-            ->join('catequizandos','catequizandos.id','=','faltas.idcatequizando')
-            ->where('idCatequizando','=',$c->id)
-            ->count('faltas.faltasCatequese'); 
-            $matriz[$id] = $faltaCatequese ;
-        }
         
 
          return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,

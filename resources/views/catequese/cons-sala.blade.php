@@ -113,36 +113,18 @@
                                             <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
                                             </a></td>
                                         <td >
-                                            <input type="hidden" name="faltaCTxt" class="form-control form-control-sm"  min="1" max="5">
-                                            
-                                            <h6 id="qtdEncTd">
-                                            
-                                                @foreach($faltas as $f => $value)
-                                                    
-                                                    @if($f==$c->id)
-                                                        {{$value}}
-                                                    @endif
-
-                                                @endforeach
-                                                
+                                            <h6 id="qtdEncTd">                                            
+                                                {{$c->faltaEncontro}}                                                
                                             </h6>
 
                                         </td>
-                                        {{-- <td>
-                                            <input type="hidden" name="faltaMTxt" class="form-control form-control-sm"  min="1" max="5">
-                                            @if($c->faltaMissa>0)
+                                         <td>
                                             <h6 id="qtdMisTd">{{$c->faltaMissa}}</h6>
-                                            @else
-                                            <h6 id="qtdMisTd" >0</h6>
-                                            @endif
-                                        </td> --}}
+                                        </td>
                                         <td>{{$c->ativo}}</td>
                                         
-                               
                                 <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando({{$c->id}})"
                                 data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>
-                                
-                                
                                 
                             </tr>
                         @endforeach

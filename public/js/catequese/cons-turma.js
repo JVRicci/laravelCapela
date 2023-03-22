@@ -18,44 +18,39 @@ $(document).ready(($)=>{
             dataType: 'json',
             success:(data)=>{
 
+                console.log(data)
 
                 data.forEach((data)=>{
                 
                 var faltaMissa = data.faltaMissa ?? 0 
                 var faltaEncontro = data.faltaEncontro ?? 0 
-
                 tableQuery.push(        
-                '<tr class="border-none">'+
-                    '<form action="/alterar-falta" id="alterarFaltasForm" method="POST">'+
-                        '<td>'+
-                            '<input type="hidden" name="idC" value="'+data.id+'" />'+
-                            data.id+
-                        '</td>'+
-                        '<td>'+
-                           ' <a href="/cons-catequizando/id='+data.id+'">'+
-                           data.nome+
-                            '</a>'+
-                        '</td>'+
-                        '<td >'+
-                            '<input type="hidden" name="faltaCTxt" id="faltaCTxt" class="form-control form-control-sm" />'+
-                            
-                            '<h6 id="qtdEncTd" onClick="qtdFalta('+data.id+')">'+faltaEncontro+'</h6>'+
-                        '</td>'+
-                        '<td>'+
-                            '<input type="hidden" name="faltaMTxt" id="faltaMTxt" class="form-control form-control-sm">'+
-                            '<h6 id="qtdMisTd" onClick="qtdFalta('+data.id+')">'+faltaMissa+'</h6>'+
-                        '</td>'+
-                       '<td>'+data.ativo+'</td>'+
-                        '<td id="alter-td">'+
-
-                        '<button class="btn btn-warning btn-sm" id="alter-cateq-btn" >'+
-                        'Atualizar</button>'+
-                         '</form>'+
-                    '</td>'+
-                    
+                    '<tr class="border-none">'+
                     '<td>'+
-                    '<button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando('+data.id+')"'+
-                    'data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>'+
+                        '<input type="hidden" name="idC"  value="'+data.id+'">'+
+                        data.id+
+                   ' </td>'+
+                    '<td>'+
+                        '<a href="/cons-catequizando/id='+data.id+'">'+data.nome+
+                        '</a></td>'+
+                    '<td >'+
+                        '<h6 id="qtdEncTd">'+
+                        
+                        faltaEncontro+
+                            
+                        '</h6>'+
+
+                    '</td>'+
+                    '<td>'+
+                        
+                        '<h6 id="qtdMisTd">'+
+                        faltaMissa+
+                        '</h6>'+
+                    '</td> '+
+                    '<td>'+data.ativo+'</td>'+
+                            
+                    '<td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando('+data.id+')"'+
+                   ' data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>'+
                     
                 '</tr>'
                 )})
