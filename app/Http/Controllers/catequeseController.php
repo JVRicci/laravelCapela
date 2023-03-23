@@ -85,9 +85,7 @@ class catequeseController extends Controller
         $id = request('id');
         
         catequizandos::where('id',$request->catequizandoTxt)->
-        update(['idTurma'=>$request->idTxt,
-        'faltaEncontro'=>0,
-        'faltaMissa'=>0]);
+        update(['idTurma'=>$request->idTxt,]);
         
         return back();
     }
@@ -156,30 +154,6 @@ class catequeseController extends Controller
         return back();
     }
 
-    public function altera_falta(request $request){
-        $id = $request->idC;
-        $faltaC = $request->faltaCTxt;
-        $faltaM = $request->faltaMTxt;
-
-        $query = faltas::where('idCatequizando', $id)->update([
-            'faltasCatequese'=>$faltaC,
-            'faltasMissa'=>$faltaM
-        ]);
-
-        if($faltaC >= 5 || $faltaM >= 5){
-            faltas::where('idCatequizando', $id)->update([
-                'estado'=>'Reprovado',
-            ]);
-        }
-        else{
-            faltas::where('idCatequizando', $id)->update([
-                'estado'=>'Ativo',
-            ]);
-        }
-
-        return response()->json($id);
-
-    }
 
 
     //Exclusões
@@ -312,4 +286,28 @@ class catequeseController extends Controller
     }
 
 
+    public function altera_falta(request $request){
+        $id = $request->idC;
+        $faltaC = $request->faltaCTxt;
+        $faltaM = $request->faltaMTxt;
+
+        $query = faltas::where('idCatequizando', $id)->update([
+            'faltasCatequese'=>$faltaC,
+            'faltasMissa'=>$faltaM
+        ]);
+
+        if($faltaC >= 5 || $faltaM >= 5){
+            faltas::where('idCatequizando', $id)->update([
+                'estado'=>'Reprovado',
+            ]);
+        }
+        else{
+            faltas::where('idCatequizando', $id)->update([
+                'estado'=>'Ativo',
+            ]);
+        }
+
+        return response()->json($id);
+
+    }
 }
