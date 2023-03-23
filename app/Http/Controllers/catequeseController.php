@@ -78,9 +78,7 @@ class catequeseController extends Controller
         
     }
 
-
-
-    //consultas
+    //Altera a sala do catequizando. Quando se coloca o catequizando na turma, é chamado essa função
     public function cad_catequizando_turma(request $request) {
         $id = request('id');
         
