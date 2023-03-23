@@ -79,7 +79,8 @@
                             <tr>
                                 <td>
                                     <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
-                                    </a></td>
+                                    </a>
+                                  </td>
                                 <td><input type="checkbox" class="" name="presencaCheck[{{$c->id}}]" value="{{$c->id}}" id=""></td>
                             </tr>
                             @endforeach

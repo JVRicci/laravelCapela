@@ -44,8 +44,6 @@ class catequeseController extends Controller
 
         return response()->json($turmas);
     
-
-        //return back();
     }
     
     //Consulta de catequizando na barra de pesquisa da view da catequse( tela inicial)
@@ -62,7 +60,7 @@ class catequeseController extends Controller
         $id = request('id');
         $nome = request('catequizandoTxt');
 
-        $catequizandos = DB::table('catequizandos')
+        $query = DB::table('catequizandos')
         ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
         ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo')
         ->selectRaw('(select count(faltasCatequese) from faltas where faltas.idcatequizando = catequizandos.id) as faltaEncontro')
@@ -70,6 +68,11 @@ class catequeseController extends Controller
         ->where('idTurma','=',$id)
         ->where('nome', 'like', '%'.$nome.'%') //adcionar and clause para like
         ->get()->unique('nome');
+
+         $catequizandos = [];
+
+         foreach ($query as $q)
+            array_push($catequizandos,$q);
 
         return response()->json($catequizandos);
         

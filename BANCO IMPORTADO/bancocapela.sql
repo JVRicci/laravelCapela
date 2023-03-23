@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 23-Jan-2023 às 13:56
--- Versão do servidor: 10.4.25-MariaDB
--- versão do PHP: 8.1.10
+-- Tempo de geração: 23-Mar-2023 às 04:02
+-- Versão do servidor: 10.4.27-MariaDB
+-- versão do PHP: 8.2.0
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -32,9 +32,9 @@ CREATE TABLE `catequistas` (
   `idContato` bigint(20) UNSIGNED NOT NULL,
   `idEndereco` bigint(20) UNSIGNED NOT NULL,
   `idTurma` int(11) DEFAULT NULL,
-  `nome` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nome` varchar(255) NOT NULL,
   `nascimento` date NOT NULL,
-  `ativo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ativo` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -58,13 +58,9 @@ CREATE TABLE `catequizandos` (
   `idEndereco` bigint(20) UNSIGNED NOT NULL,
   `idResponsavel` bigint(20) UNSIGNED NOT NULL,
   `idTurma` int(11) NOT NULL,
-  `nome` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nome` varchar(255) NOT NULL,
   `nascimento` date NOT NULL,
-  `faltas` int(11) DEFAULT NULL,
-  `ativo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `turma` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `faltaEncontro` int(11) DEFAULT NULL,
-  `faltaMissa` int(11) DEFAULT NULL,
+  `ativo` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -73,11 +69,12 @@ CREATE TABLE `catequizandos` (
 -- Extraindo dados da tabela `catequizandos`
 --
 
-INSERT INTO `catequizandos` (`id`, `idContato`, `idEndereco`, `idResponsavel`, `idTurma`, `nome`, `nascimento`, `faltas`, `ativo`, `turma`, `faltaEncontro`, `faltaMissa`, `created_at`, `updated_at`) VALUES
-(1, 2, 2, 2, 1, 'Janaina', '2022-02-02', 0, 'Ativo', '0', 0, 0, '2022-07-21 19:44:59', '2022-10-13 20:38:42'),
-(2, 5, 5, 3, 1, 'Matheus', '1999-07-25', NULL, 'Ativo', '0', 0, 0, '2022-07-25 21:10:51', '2022-10-13 20:38:48'),
-(3, 6, 6, 4, 0, 'Ana Maria de Souza', '2222-02-20', 0, 'Ativo', '0', 2, 0, '2022-07-25 23:08:49', '2022-10-13 22:30:01'),
-(4, 7, 7, 5, 2, 'Larissa Chaves', '2005-01-02', 0, 'Ativo', NULL, 0, 0, '2022-07-26 23:05:57', '2022-12-30 18:35:42');
+INSERT INTO `catequizandos` (`id`, `idContato`, `idEndereco`, `idResponsavel`, `idTurma`, `nome`, `nascimento`, `ativo`, `created_at`, `updated_at`) VALUES
+(1, 2, 2, 2, 1, 'Janaina', '2022-02-03', 'Ativo', '2022-07-21 19:44:59', '2022-10-13 20:38:42'),
+(2, 5, 5, 3, 1, 'Matheus', '1999-07-25', 'Ativo', '2022-07-25 21:10:51', '2022-10-13 20:38:48'),
+(3, 6, 6, 4, 0, 'Ana Maria de Souza', '2222-02-20', 'Ativo', '2022-07-25 23:08:49', '2022-10-13 22:30:01'),
+(4, 7, 7, 5, 1, 'Larissa Chaves', '2005-01-02', 'Ativo', '2022-07-26 23:05:57', '2023-03-23 05:58:04'),
+(5, 10, 10, 6, 1, 'James Aparecido', '2019-03-22', 'Ativo', '2023-03-23 05:48:53', '2023-03-23 05:48:53');
 
 -- --------------------------------------------------------
 
@@ -87,15 +84,15 @@ INSERT INTO `catequizandos` (`id`, `idContato`, `idEndereco`, `idResponsavel`, `
 
 CREATE TABLE `contas` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `descricao` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `valor` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `categoria` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `fornecedor` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `vencimento` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `responsavel` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `descricao` varchar(255) DEFAULT NULL,
+  `valor` varchar(255) DEFAULT NULL,
+  `categoria` varchar(255) DEFAULT NULL,
+  `fornecedor` varchar(255) DEFAULT NULL,
+  `vencimento` varchar(255) DEFAULT NULL,
+  `responsavel` varchar(255) DEFAULT NULL,
   `pagamento` date DEFAULT NULL,
-  `formaPagamento` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `estado` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `formaPagamento` varchar(255) DEFAULT NULL,
+  `estado` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -115,9 +112,9 @@ INSERT INTO `contas` (`id`, `descricao`, `valor`, `categoria`, `fornecedor`, `ve
 
 CREATE TABLE `contatos` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `telefone` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `celular` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telefone` varchar(255) NOT NULL,
+  `celular` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -135,7 +132,8 @@ INSERT INTO `contatos` (`id`, `telefone`, `celular`, `email`, `created_at`, `upd
 (6, '(17)9887-7665', '(17)98877-665', 'anamaria@gmail.com', '2022-07-25 23:08:49', '2022-07-25 23:08:49'),
 (7, '(17)9887-7665', '(17)98877-665', 'anamaria@gmail.com', '2022-07-26 23:05:57', '2022-07-26 23:05:57'),
 (8, '(17)9883-5932', '(22)22222-2222', 'jvricci99@gmail.com', '2022-12-09 22:47:49', '2022-12-09 22:47:49'),
-(9, '(00)0000-0000', '(98)83593-24', 'jvricci99@gmail.com', '2022-12-09 22:48:52', '2022-12-09 22:48:52');
+(9, '(00)0000-0000', '(98)83593-24', 'jvricci99@gmail.com', '2022-12-09 22:48:52', '2022-12-09 22:48:52'),
+(10, '(17)9883-5932', '(22)22222-2222', 'jvricci99@gmail.com', '2023-03-23 05:48:53', '2023-03-23 05:48:53');
 
 -- --------------------------------------------------------
 
@@ -147,14 +145,14 @@ CREATE TABLE `dizimistas` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `idContato` bigint(20) UNSIGNED NOT NULL,
   `idEndereco` bigint(20) UNSIGNED NOT NULL,
-  `nome` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nome` varchar(255) NOT NULL,
   `nascimento` date NOT NULL,
-  `cpf` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `estadoCivil` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tipoCasamento` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `conjuge` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `conjugeNascimento` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `ativo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cpf` varchar(255) NOT NULL,
+  `estadoCivil` varchar(255) NOT NULL,
+  `tipoCasamento` varchar(255) DEFAULT NULL,
+  `conjuge` varchar(255) DEFAULT NULL,
+  `conjugeNascimento` varchar(255) DEFAULT NULL,
+  `ativo` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -177,7 +175,7 @@ INSERT INTO `dizimistas` (`id`, `idContato`, `idEndereco`, `nome`, `nascimento`,
 CREATE TABLE `dizimos` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `idDizimista` bigint(20) UNSIGNED NOT NULL,
-  `qtdRecebida` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `qtdRecebida` varchar(255) NOT NULL,
   `dataRecebimento` date NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
@@ -206,10 +204,10 @@ INSERT INTO `dizimos` (`id`, `idDizimista`, `qtdRecebida`, `dataRecebimento`, `c
 CREATE TABLE `doacoes` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `idDoador` bigint(20) UNSIGNED NOT NULL,
-  `descricao` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `destino` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descricao` varchar(255) NOT NULL,
+  `destino` varchar(255) NOT NULL,
   `dataRecebimento` date NOT NULL,
-  `tipoDoacao` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tipoDoacao` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -234,7 +232,7 @@ INSERT INTO `doacoes` (`id`, `idDoador`, `descricao`, `destino`, `dataRecebiment
 
 CREATE TABLE `doadores` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `nome` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nome` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -259,7 +257,7 @@ INSERT INTO `doadores` (`id`, `nome`, `created_at`, `updated_at`) VALUES
 CREATE TABLE `encontros` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `idTurma` bigint(20) UNSIGNED NOT NULL,
-  `descricao` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descricao` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -275,7 +273,8 @@ INSERT INTO `encontros` (`id`, `idTurma`, `descricao`, `created_at`, `updated_at
 (9, 1, 'Segundo encontro do Ano', '2022-10-18 21:39:27', '2022-10-18 21:39:27'),
 (10, 1, 'Terceiro encontro', '2022-10-18 21:39:42', '2022-10-18 21:39:42'),
 (11, 1, 'Quarto encontro', '2022-10-18 21:39:58', '2022-10-18 21:39:58'),
-(14, 1, '6° encontro', '2022-11-04 22:44:08', '2022-11-04 22:44:08');
+(14, 1, '6° encontro', '2022-11-04 22:44:08', '2022-11-04 22:44:08'),
+(15, 1, 'Primeiro Encontro do Ano', '2023-03-23 05:49:12', '2023-03-23 05:49:12');
 
 -- --------------------------------------------------------
 
@@ -285,12 +284,12 @@ INSERT INTO `encontros` (`id`, `idTurma`, `descricao`, `created_at`, `updated_at
 
 CREATE TABLE `enderecos` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `endereco` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cep` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `numero` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cidade` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bairro` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `uf` varchar(3) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `endereco` varchar(50) NOT NULL,
+  `cep` varchar(10) NOT NULL,
+  `numero` varchar(10) NOT NULL,
+  `cidade` varchar(50) NOT NULL,
+  `bairro` varchar(50) NOT NULL,
+  `uf` varchar(3) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -308,7 +307,8 @@ INSERT INTO `enderecos` (`id`, `endereco`, `cep`, `numero`, `cidade`, `bairro`, 
 (6, 'Rua 25 de Outubru', '14787-255', '35', 'Barretos', 'Derby Club', 'SP', '2022-07-25 23:08:49', '2022-07-25 23:08:49'),
 (7, 'Alameda Indonésia', '14787-255', '20', 'Barretos', 'Derby Club', 'SP', '2022-07-26 23:05:57', '2022-07-26 23:05:57'),
 (8, 'Rua 25 de Dezembro', '14787-244', '5', 'Barretos', 'Derby', 'SP', '2022-12-09 22:47:49', '2022-12-09 22:47:49'),
-(9, 'Rua 25 de Dezembro', '14787-244', '25', 'Barretos', 'Derby', 'SP', '2022-12-09 22:48:52', '2022-12-09 22:48:52');
+(9, 'Rua 25 de Dezembro', '14787-244', '25', 'Barretos', 'Derby', 'SP', '2022-12-09 22:48:52', '2022-12-09 22:48:52'),
+(10, 'Rua 25 de Dezembro', '14787-244', '129', 'Barretos', 'Los Angeles', 'SP', '2023-03-23 05:48:53', '2023-03-23 05:48:53');
 
 -- --------------------------------------------------------
 
@@ -319,9 +319,9 @@ INSERT INTO `enderecos` (`id`, `endereco`, `cep`, `numero`, `cidade`, `bairro`, 
 CREATE TABLE `eventos` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `idResponsavel` bigint(20) UNSIGNED NOT NULL,
-  `nome` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nome` varchar(255) NOT NULL,
   `data` date NOT NULL,
-  `descricao` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descricao` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -343,11 +343,11 @@ INSERT INTO `eventos` (`id`, `idResponsavel`, `nome`, `data`, `descricao`, `crea
 
 CREATE TABLE `failed_jobs` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `uuid` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `connection` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `queue` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `exception` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uuid` varchar(255) NOT NULL,
+  `connection` text NOT NULL,
+  `queue` text NOT NULL,
+  `payload` longtext NOT NULL,
+  `exception` longtext NOT NULL,
   `failed_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -361,7 +361,7 @@ CREATE TABLE `faltas` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `faltasCatequese` int(11) DEFAULT NULL,
   `faltasMissa` int(11) DEFAULT NULL,
-  `estado` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `estado` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `idCatequizando` bigint(20) UNSIGNED NOT NULL,
@@ -376,7 +376,9 @@ INSERT INTO `faltas` (`id`, `faltasCatequese`, `faltasMissa`, `estado`, `created
 (1, 3, 0, 'Ativo', NULL, '2022-11-04 22:44:08', 1, 1),
 (2, 2, 3, 'Ativo', NULL, '2022-11-02 05:13:37', 2, 2),
 (3, 0, 0, 'Ativo', NULL, NULL, 3, 3),
-(4, 1, 0, 'Ativo', NULL, '2022-12-30 21:17:12', 4, NULL);
+(4, 1, 0, 'Ativo', NULL, '2022-12-30 21:17:12', 4, NULL),
+(5, 0, NULL, 'ativo', '2023-03-23 05:48:53', '2023-03-23 05:48:53', 5, NULL),
+(6, 0, NULL, 'ativo', '2023-03-23 05:49:12', '2023-03-23 05:49:12', 1, NULL);
 
 -- --------------------------------------------------------
 
@@ -386,7 +388,7 @@ INSERT INTO `faltas` (`id`, `faltasCatequese`, `faltasMissa`, `estado`, `created
 
 CREATE TABLE `migrations` (
   `id` int(10) UNSIGNED NOT NULL,
-  `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -428,8 +430,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 --
 
 CREATE TABLE `password_resets` (
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `token` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -441,11 +443,11 @@ CREATE TABLE `password_resets` (
 
 CREATE TABLE `personal_access_tokens` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `tokenable_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tokenable_type` varchar(255) NOT NULL,
   `tokenable_id` bigint(20) UNSIGNED NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `abilities` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(255) NOT NULL,
+  `token` varchar(64) NOT NULL,
+  `abilities` text DEFAULT NULL,
   `last_used_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
@@ -459,12 +461,12 @@ CREATE TABLE `personal_access_tokens` (
 
 CREATE TABLE `responsavels` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `responsavel` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `responsavel` varchar(255) NOT NULL,
   `nascResponsavel` date NOT NULL,
-  `estadoCivil` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tipoCasamento` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `padrinho` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `madrinha` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `estadoCivil` varchar(255) NOT NULL,
+  `tipoCasamento` varchar(255) NOT NULL,
+  `padrinho` varchar(255) NOT NULL,
+  `madrinha` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -478,7 +480,8 @@ INSERT INTO `responsavels` (`id`, `responsavel`, `nascResponsavel`, `estadoCivil
 (2, 'Eliseu', '2010-01-01', 'igreja', 'igreja', 'Teste', 'Testa', '2022-07-21 19:44:59', '2022-07-21 19:44:59'),
 (3, 'James', '1989-07-25', 'igreja', 'igreja', 'Eliseu', 'Eliane', '2022-07-25 21:10:51', '2022-07-25 21:10:51'),
 (4, 'James', '0222-02-22', 'ambos', 'ambos', 'Jagunço', 'Lampiona', '2022-07-25 23:08:49', '2022-07-25 23:08:49'),
-(5, 'Manoel Chaves', '1968-06-05', 'igreja', 'igreja', 'Eliseu', 'Lampiona', '2022-07-26 23:05:57', '2022-07-26 23:05:57');
+(5, 'Manoel Chaves', '1968-06-05', 'igreja', 'igreja', 'Eliseu', 'Lampiona', '2022-07-26 23:05:57', '2022-07-26 23:05:57'),
+(6, 'João', '2009-03-22', 'igreja', 'igreja', 'Diego', 'Maria', '2023-03-23 05:48:53', '2023-03-23 05:48:53');
 
 -- --------------------------------------------------------
 
@@ -487,11 +490,11 @@ INSERT INTO `responsavels` (`id`, `responsavel`, `nascResponsavel`, `estadoCivil
 --
 
 CREATE TABLE `sessions` (
-  `id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `id` varchar(255) NOT NULL,
   `user_id` bigint(20) UNSIGNED DEFAULT NULL,
-  `ip_address` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_agent` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` text DEFAULT NULL,
+  `payload` longtext NOT NULL,
   `last_activity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -500,8 +503,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('iPcsmoGvMAALsm6Ns2XvMUOzid1QQkwFySibUwhs', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiTzdjUXNaM0xTQVIxcW42cXJJbkt5UUdYeVVDbVZxYkdYeGhZMlRXYSI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjk6Il9wcmV2aW91cyI7YToxOntzOjM6InVybCI7czo4ODoiaHR0cDovLzEyNy4wLjAuMTo4MDAwL2RvYWNvZXM/X3Rva2VuPU83Y1FzWjNMU0FSMXFuNnFySW5LeVFHWHlVQ21WcWJHWHhoWTJUV2EmaWREb2FjYW89NCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1674269450),
-('rfvPENyiYawUvkKvkNrTxwqPuHX7WuHJr5WeilFh', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoia3ZabzZiRVRkTWdSOVlyZkpqa3lCRU5lMEFkREZMYTFHbVhDU2VYRyI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjk6Il9wcmV2aW91cyI7YToxOntzOjM6InVybCI7czo4ODoiaHR0cDovLzEyNy4wLjAuMTo4MDAwL2RvYWNvZXM/X3Rva2VuPWt2Wm82YkVUZE1nUjlZcmZKamt5QkVOZTBBZERGTGExR21YQ1NlWEcmaWREb2FjYW89NCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1674253519);
+('cKUtQhDqlLmaTupM0yM4vklu78z4faINEKkDBNcZ', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiVUszdW1LUXhzbml6ZjlnYWNabkpldE5OcDliWE1sZzY3bTNOdzFXYSI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjE6e3M6MzoidXJsIjtzOjM3OiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvY29ucy10dXJtYS9pZD0xIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjIxOiJwYXNzd29yZF9oYXNoX3NhbmN0dW0iO3M6NjA6IiQyeSQxMCRoRUVRdlgvNnRmbURMT0VucG83djBleS5vWEFpLjFjV0x5WnY4NFVScHkuTjkxNnFhM1RXLiI7fQ==', 1679540453);
 
 -- --------------------------------------------------------
 
@@ -512,8 +514,8 @@ INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, 
 CREATE TABLE `turmas` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `idCatequista` int(11) NOT NULL,
-  `diaEncontro` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `formacao` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `diaEncontro` varchar(255) NOT NULL,
+  `formacao` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -534,16 +536,16 @@ INSERT INTO `turmas` (`id`, `idCatequista`, `diaEncontro`, `formacao`, `created_
 
 CREATE TABLE `users` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
-  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `two_factor_secret` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `two_factor_recovery_codes` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `two_factor_secret` text DEFAULT NULL,
+  `two_factor_recovery_codes` text DEFAULT NULL,
   `two_factor_confirmed_at` timestamp NULL DEFAULT NULL,
-  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
   `current_team_id` bigint(20) UNSIGNED DEFAULT NULL,
-  `profile_photo_path` varchar(2048) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `profile_photo_path` varchar(2048) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -713,7 +715,7 @@ ALTER TABLE `catequistas`
 -- AUTO_INCREMENT de tabela `catequizandos`
 --
 ALTER TABLE `catequizandos`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de tabela `contas`
@@ -725,7 +727,7 @@ ALTER TABLE `contas`
 -- AUTO_INCREMENT de tabela `contatos`
 --
 ALTER TABLE `contatos`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de tabela `dizimistas`
@@ -755,13 +757,13 @@ ALTER TABLE `doadores`
 -- AUTO_INCREMENT de tabela `encontros`
 --
 ALTER TABLE `encontros`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de tabela `enderecos`
 --
 ALTER TABLE `enderecos`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de tabela `eventos`
@@ -779,7 +781,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT de tabela `faltas`
 --
 ALTER TABLE `faltas`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `migrations`
@@ -797,7 +799,7 @@ ALTER TABLE `personal_access_tokens`
 -- AUTO_INCREMENT de tabela `responsavels`
 --
 ALTER TABLE `responsavels`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `turmas`

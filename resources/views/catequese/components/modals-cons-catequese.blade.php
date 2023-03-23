@@ -10,9 +10,9 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <form action="{{route('registrar-catequizando')}}" id="storeCatequizandoForm">
-                    <div class="modal-body ">
+                <form action="{{route('registrar-catequizando')}}" id="storeCatequizandoForm" >
                         @csrf
+                    <div class="modal-body ">
                         <div id="dados-catequizando-div">
                             <h6 class="mb-3">Dados Pessoais</h6>
 

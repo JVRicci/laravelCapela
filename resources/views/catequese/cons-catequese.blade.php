@@ -80,11 +80,13 @@
                                 <td>{{$t->formacao}}</td>
                                 <td>{{$t->diaEncontro}}</td>
                                 <td>
-                                    <a href="/cons-turma/id={{$t->id}}">{{$t->nome}}
+                                    <a href="/cons-turma/id={{$t->id}}">
+                                        {{$t->nome}}
                                     </a>
                                 </td>
 
                             </tr>
+                            </a>
                             @endforeach
                         </tbody>
                     </table>

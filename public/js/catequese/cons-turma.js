@@ -18,13 +18,14 @@ $(document).ready(($)=>{
             dataType: 'json',
             success:(data)=>{
 
-                console.log(data)
+
 
                 data.forEach((data)=>{
                 
                 var faltaMissa = data.faltaMissa ?? 0 
                 var faltaEncontro = data.faltaEncontro ?? 0 
-                tableQuery.push(        
+                tableQuery.push(    
+                        
                     '<tr class="border-none">'+
                     '<td>'+
                         '<input type="hidden" name="idC"  value="'+data.id+'">'+
@@ -53,8 +54,9 @@ $(document).ready(($)=>{
                    ' data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>'+
                     
                 '</tr>'
+                
                 )})
-
+                
                 $('#turma-tb tbody').html(tableQuery);
                 
             }
