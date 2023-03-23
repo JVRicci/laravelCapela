@@ -10,7 +10,7 @@
     <div class="row pl-2 pt-4  justify-content-center" >
         
         <!-- Inicio da tabela de infos da sala-->
-        <fieldset class="col-md mr-4 bg-dark rounded-lg border border-secondary " id="dados-turma-div">
+        <fieldset class="col-md mr-4 bg-dark rounded-lg  " id="dados-turma-div">
             <legend class="w-auto text-sm text-white" style="font-size:16px">Informações</legend>
             
             <table class="bg-dark">
@@ -41,7 +41,7 @@
         <!--Inicio da div de pesquisa do catequizando-->
         <div class="col-4 mr-4">
 
-            <fieldset class="row bg-dark rounded-lg border border-secondary  p-3 " >
+            <fieldset class="row bg-dark rounded-lg  p-3 " >
                 <legend class="w-auto text-sm text-white" style="font-size:16px">Pesquisar Catequizando</legend>
                 <div class="col-12" >
                     
@@ -59,7 +59,7 @@
 
 
         <!--Inicio da div de botões-->
-        <fieldset class="col-4 bg-dark rounded-lg border border-secondary justify-content-around" >
+        <fieldset class="col-4 bg-dark rounded-lg justify-content-around" >
             <legend class="w-auto text-sm text-white" style="font-size:16px">Registrar</legend>
 
             <div class="row p-3">
@@ -86,7 +86,7 @@
     <div class="row pt-3 " style="min-height: 28rem; max-height: 28rem">
         <!--Inicio da tabela de catequizandos-->
         
-        <fieldset class="col-lg ml-2 mr-3 bg-dark rounded-lg border border-secondary" >
+        <fieldset class="col-lg ml-2 mr-3 bg-dark rounded-lg " >
             <legend class="w-auto text-sm text-white" style="font-size:16px">Catequizandos da Sala</legend>
             <div id="turma-table-div">
                 <table id="turma-tb" class="table table-dark table-striped-columns table-sm">
@@ -139,7 +139,7 @@
         <!--Fim da tabela de catequizandos-->
 
         <!--Tabela de encontros-->
-        <fieldset class="col-4 bg-dark rounded-lg border border-secondary">
+        <fieldset class="col-4 bg-dark rounded-lg ">
             <legend class="w-auto text-sm text-white" style="font-size:16px">Encontros</legend>
             <div id="encontros-table-div">
                 <table class="table table-dark table-sm ">

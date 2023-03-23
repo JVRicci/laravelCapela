@@ -27,8 +27,11 @@ Table{
 #turmas-div #pesquisa-div{
     background-color: var(--cor-terciaria--);
     
-    width: 100%;
 }
+#turmas-div{
+    min-height: 70vh !important;
+}
+
 
 #registros-div{
     display: none ;
@@ -55,3 +58,4 @@ Table{
 .modal-content {
     color: white !important;
 }
+

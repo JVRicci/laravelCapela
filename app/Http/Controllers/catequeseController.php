@@ -33,6 +33,7 @@ class catequeseController extends Controller
 
     //searchs
 
+    //Serve para consultar as turmas de catequze
     public function search_catequizandos(Request $request){
         
         $turmas = DB::table('turmas')
@@ -63,8 +64,8 @@ class catequeseController extends Controller
         $query = DB::table('catequizandos')
         ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
         ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo')
-        ->selectRaw('(select count(faltasCatequese) from faltas where faltas.idcatequizando = catequizandos.id) as faltaEncontro')
-        ->selectRaw('(select count(faltasMissa) from faltas where faltas.idcatequizando = catequizandos.id) as faltaMissa')
+        ->selectRaw('(select SUM(faltasCatequese) from faltas where faltas.idcatequizando = catequizandos.id) as faltaEncontro')
+        ->selectRaw('(select SUM(faltasMissa) from faltas where faltas.idcatequizando = catequizandos.id) as faltaMissa')
         ->where('idTurma','=',$id)
         ->where('nome', 'like', '%'.$nome.'%') //adcionar and clause para like
         ->get()->unique('nome');
@@ -88,10 +89,10 @@ class catequeseController extends Controller
         return back();
     }
 
+    //Ao acessar a turma pela view de pesquisa, é chamada essa função pela rota
     public function cons_turma(){
         $id = request('id');
 
-        $matriz = array();
 
         $turma = DB::table('turmas')
         ->join('catequistas', 'catequistas.id','=','turmas.idCatequista')
@@ -102,10 +103,11 @@ class catequeseController extends Controller
         $catequizandos = DB::table('catequizandos')
         ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
         ->select('catequizandos.id as id','catequizandos.nome as nome','catequizandos.ativo as ativo')
-        ->selectRaw('(select count(faltasCatequese) from faltas where faltas.idcatequizando = catequizandos.id or faltasCatequese is null) as faltaEncontro')
-        ->selectRaw('(select count(faltasMissa) from faltas where faltas.idcatequizando = catequizandos.id or faltasMissa is null) as faltaMissa')
+        ->selectRaw('(select SUM(faltasCatequese) from faltas where faltas.idcatequizando = catequizandos.id or faltasCatequese is null) as faltaEncontro')
+        ->selectRaw('(select SUM(faltasMissa) from faltas where faltas.idcatequizando = catequizandos.id or faltasMissa is null) as faltaMissa')
         ->where('idTurma','=',$id)
         ->get()->unique('nome');
+
 
         $encontros = DB::table('encontros')->join('turmas','turmas.id','=','encontros.idTurma')->
         select('encontros.id as id','encontros.descricao as descricao','encontros.created_at as diaEncontro')->
@@ -118,7 +120,7 @@ class catequeseController extends Controller
         
 
          return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
-         'encontros'=>$encontros, 'faltas'=>$matriz]);
+         'encontros'=>$encontros, ]);
     }
 
     public function cons_catequizando(){
@@ -154,10 +156,12 @@ class catequeseController extends Controller
 
 
 
-    //Exclusões
+    //Exclui encontro e faltas relacionadas
     public function delete_encontro(request $request){
-        faltas::where('idEncontro',$request->idRemoverEncontro)->update(['idEncontro'=>null]);
+        // faltas::where('idEncontro',$request->idRemoverEncontro)->update(['idEncontro'=>null]);
+        $query = faltas::where('idEncontro',$request->idRemoverEncontro)->delete();
         encontros::where('id',$request->idRemoverEncontro)->delete();
+
         return back();
     }
     
@@ -256,31 +260,29 @@ class catequeseController extends Controller
         return response()->json($catequizando);
     }
 
+    //Registra encontro
     public function cad_encontro(request $request){
+        
+        $presencas = $request->presencaCheck;
         
         $query = encontros::create([
             'idTurma'=>$request->turmaTxt,
             'descricao'=>$request->descricaoTxt
-        ]);
-        
-        
-        $presencas = $request->presencaCheck;
+        ]);  
+
         foreach ($presencas as $p){
             
-        //$falta = faltas::where('idcatequizando',$p)->get(); //->increment('faltasCatequese');
+            faltas::create([
+                'idCatequizando'=> $p,
+                'faltasCatequese'=> 1,
+                'faltasMissa'=> 0,
+                'estado'=>'ativo',
+                'idEncontro' => $query->id
+            ]);
         
-        // faltas::where('idcatequizando',$p)->increment('faltasCatequese');
-            
-        // }
+        }
 
-        faltas::create([
-            'idCatequizando'=> $p,
-            'faltasCatequese'=> 0,
-            'faltasMissa'=> 0,
-            'estado'=>'ativo'
-        ]);
-         }
-        return response()->json();
+        return response()->json($query->id);
     }
 
 

@@ -18,8 +18,6 @@ $(document).ready(($)=>{
             dataType: 'json',
             success:(data)=>{
 
-
-
                 data.forEach((data)=>{
                 
                 var faltaMissa = data.faltaMissa ?? 0 
@@ -77,7 +75,8 @@ $(document).ready(($)=>{
             dataType: 'json',
             data: encontroFormData,
             success: (data) => {
-                
+                searchCatequizandoQuery();
+                $('.close').click()
             }
 
         })

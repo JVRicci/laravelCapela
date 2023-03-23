@@ -7,15 +7,15 @@
 <script src="/js/catequese/cons-catequese.js"></script>
 <script src="/js/cadastro-masks.js"></script>
 
-        <div class="row mt-5 justify-content-center">
+        <div class="row mt-5 justify-content-center" >
             <div class="col-10">
                 <div class="form-group bg-dark rounded-lg py-2" id="turmas-div">
                     <div class="form-group" >
 
                         <div class="row justify-content-between mx-3">
             
-                            <fieldset id="pesquisa-opt-div" class="col-4 p-2 border border-secondary rounded-lg">
-                                <legend class="w-auto text-sm text-white" style="font-size:16px">Ano da Catequese</legend>
+                            <fieldset id="pesquisa-opt-div" class="col-4 p-2 border border-secondary rounded">
+                                <legend class="w-auto text-sm text-light" style="font-size:16px">Ano da Catequese</legend>
             
                                     <select id="anoCatequeseCombo"  class="form-control input-sm">
                                         <option value="">Todos os anos</option>

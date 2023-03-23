@@ -44,7 +44,7 @@
 
 <!-- Modal de cad-encontro-->
 <div class="modal fade" id="cad-encontro-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cad-encontro" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
       <div class="modal-content bg-dark" >
         <div class="modal-header">
           <h5 class="modal-title" id="encontro-title-modal">Registrar encontro</h5>
@@ -58,14 +58,14 @@
                 <div id="dados-catequizando-div">
                     <input type="hidden" name="turmaTxt" value="{{request('id')}}">
                     <div class="row">
-                        <div class="col-10">
+                        <div class="col-12">
                             <label for="nomeTxt">Descrição</label>
                             <input type="text" class="form-control" name="descricaoTxt" placeholder="Nome" required>
                         </div>
                     </div>
                     <br>
                     <div class="row ">
-                        <div class="col-10">
+                        <div class="col-12">
                         <!--Tabela para registro de faltas -->
                         
                     <table class="table table-dark">
@@ -80,8 +80,11 @@
                                 <td>
                                     <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
                                     </a>
-                                  </td>
-                                <td><input type="checkbox" class="" name="presencaCheck[{{$c->id}}]" value="{{$c->id}}" id=""></td>
+                                </td>
+                                <td class='ml-5'>
+                                  <input type="checkbox" class="form-check-input form-lg ml-3" 
+                                  name="presencaCheck[{{$c->id}}]" value="{{$c->id}}" id="">
+                                </td>
                             </tr>
                             @endforeach
                         </table>
