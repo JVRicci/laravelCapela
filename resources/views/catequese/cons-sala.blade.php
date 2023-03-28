@@ -7,7 +7,7 @@
 <div  >
 <!-- Inicio do layout-->
 
-    <div class="row pl-2 pt-4  justify-content-center" >
+    <div class="row pl-2 pt-4 justify-content-center" >
         
         <!-- Inicio da tabela de infos da sala-->
         <fieldset class="col-md mr-4 bg-dark rounded-lg  " id="dados-turma-div">
@@ -59,23 +59,19 @@
 
 
         <!--Inicio da div de botões-->
-        <fieldset class="col-4 bg-dark rounded-lg justify-content-around" >
+        <fieldset class="col-4 bg-dark rounded-lg " >
             <legend class="w-auto text-sm text-white" style="font-size:16px">Registrar</legend>
 
-            <div class="row p-3">
-                <div class="col-sm">
-                    <button class="btn btn-primary " data-toggle="modal" data-target="#cad-encontro-modal">
-                    Encontro
-                    </button>
-                        
-                </div>
-
-                <div class="col-sm">
-                    <button class="btn btn-warning " data-toggle="modal" data-target="#cad-catequizando-modal">
-                       Catequizando
-                    </button>
-                        
-                </div>
+            <div class="row p-3 justify-content-md-around ">
+                <button class="btn btn-primary " data-toggle="modal" data-target="#cad-encontro-modal">
+                Encontro
+                </button>
+                <button class="btn btn-warning " data-toggle="modal" data-target="#cad-catequizando-modal">
+                    Catequizando
+                </button>
+                <button class="btn btn-warning " data-toggle="modal" data-target="#cad-missa-modal">
+                    Missa
+                </button>
             </div>
         </fieldset>
         <!--Fim da div de botões-->
