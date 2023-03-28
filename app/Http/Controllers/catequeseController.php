@@ -11,6 +11,7 @@ use App\Models\contato;
 use App\Models\responsavel;
 use App\Models\encontros;
 use App\Models\faltas;
+use App\Models\anoscatequese;
 use PhpParser\Node\Stmt\ElseIf_;
 
 class catequeseController extends Controller
@@ -26,9 +27,12 @@ class catequeseController extends Controller
         ->join('catequistas', 'catequistas.id','=','turmas.idCatequista')
         ->select('turmas.id as id','turmas.diaEncontro as diaEncontro', 'turmas.formacao as formacao',
         'catequistas.nome as nome')->get();
+        
         $catequistas = DB::table('catequistas')->get();
 
-        return view('catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas],);
+        $anos = anoscatequese::get();
+
+        return view('catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas, 'anos' =>$anos],);
     }
 
     //searchs
@@ -131,13 +135,16 @@ class catequeseController extends Controller
         join('responsavels','responsavels.id','=','catequizandos.idResponsavel')->
         join('enderecos','enderecos.id', '=','catequizandos.idEndereco')->
         join('contatos','contatos.id','=','catequizandos.idContato')->
-        select('catequizandos.nome as nomec', 'catequizandos.nascimento as nascimentoc',
+        join('turmas','turmas.id','=','catequizandos.idTurma')->
+        select('catequizandos.id as idC', 'catequizandos.nome as nomec', 'catequizandos.nascimento as nascimentoc',
         'responsavels.responsavel as nomer', 'responsavels.nascResponsavel as nascimentor', 'responsavels.tipoCasamento as casamento',
         'responsavels.padrinho as padrinho', 'responsavels.madrinha as madrinha',
         'contatos.telefone as telefone', 'contatos.celular as celular', 'contatos.email as email',
         'enderecos.endereco as endereco', 'enderecos.cep as cep', 'enderecos.numero as numero', 'enderecos.cidade as cidade',
-        'enderecos.bairro as bairro', 'enderecos.uf as uf')->
+        'enderecos.bairro as bairro', 'enderecos.uf as uf',
+        'turmas.formacao as turma')->
         where('catequizandos.id',$id)->first();
+
 
         $faltas = faltas::
         join('encontros','encontros.id','=','faltas.idEncontro')->
@@ -149,8 +156,10 @@ class catequeseController extends Controller
         ->where('idCatequizando',$id)
         ->first();
 
+        $turmas = anoscatequese::get();
 
-        return view('catequese/cons-catequizando',['catequizando'=>$catequizando, 'faltas'=>$faltas, 'soma' => $faltasSoma]);
+
+        return view('catequese/cons-catequizando',['catequizando'=>$catequizando, 'faltas'=>$faltas, 'soma' => $faltasSoma, "turmas" => $turmas]);
         //return ($catequizando);
     }
 

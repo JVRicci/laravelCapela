@@ -35,10 +35,10 @@
                                 <div class="col-4">
                                     <label for="tipoCasamento" class="form-label">Tipo de casamento</label>
                                     <select name="tipoCasamentoCombo" class="form-control">
-                                        <option value="nenhum">Nenhum</option>
-                                        <option value="igreja">Igreja</option>
-                                        <option value="civil">Civil</option>
-                                        <option value="ambos">Ambos</option>
+                                        <option value="Nenhum">Nenhum</option>
+                                        <option value="Igreja">Igreja</option>
+                                        <option value="Civil">Civil</option>
+                                        <option value="Ambos">Ambos</option>
                                     </select>
                                 </div>
                                 <div class="col-4">
@@ -290,11 +290,9 @@
                                     <label for="formacaoCombo">Formação</label>
                                     <select class="form-control" name="formacaoCombo" required>
                                         <option value="">Selecione</option>
-                                        <option value="Ano 1">Ano 1</option>
-                                        <option value="Ano 2">Ano 2</option>
-                                        <option value="Ano 3">Ano 3</option>
-                                        <option value="Ano 4">Ano 4</option>
-                                        <option value="Ano 5">Ano 5</option>
+                                        @foreach($anos as $a)
+                                        <option value="{{$a->id}}">{{$a->ano}}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>

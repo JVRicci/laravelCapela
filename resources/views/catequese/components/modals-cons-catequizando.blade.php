@@ -25,7 +25,7 @@
 
 <div class="modal fade" id="consulta-faltas-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-md" role="document">
-      <div class="modal-content bg-dark text-light ">
+      <div class="modal-content bg-dark text-light w-70">
         <div class="modal-header">
           <h5 class="modal-title" id="exampleModalLabel">Faltas de {{$catequizando->nomec}}</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">

@@ -19,11 +19,9 @@
             
                                     <select id="anoCatequeseCombo"  class="form-control input-sm">
                                         <option value="">Todos os anos</option>
-                                        <option value="Ano 1">Ano 1</option>
-                                        <option value="Ano 2">Ano 2</option>
-                                        <option value="Ano 3">Ano 3</option>
-                                        <option value="Ano 4">Ano 4</option>
-                                        <option value="Ano 5">Ano 5</option>
+                                        @foreach($anos as $a)
+                                        <option value="{{$a->id}}">{{$a->ano}}</option>
+                                        @endforeach
                                     </select>
             
                             </fieldset>
