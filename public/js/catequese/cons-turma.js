@@ -62,12 +62,39 @@ $(document).ready(($)=>{
         })
     }
 
+    function searchEncontros(id){
+        var tabela = $('#encontros-table-div table tbody')
+        var matriz = []
+        $.ajax({
+            method:'GET',
+            url:'/cons-turma/listaEncontros/'+id,
+            dataType: 'json',
+            success: (data)=>{
+                data.forEach(data=>{
+                matriz.push(
+                    "<tr id='encontroRow'>"+
+                        '<td data-toggle="modal" data-target="#cons-encontro-modal"'+
+                        'id="nomeDoEncontroTd" onclick="carregaFaltasEncontro('+data.id+')"'+
+                        'class="d-inline-block text-truncate" style="max-width: 150px;">'+data.descricao+'</td>'+
+                        '<td>'+data.diaEncontro+
+                        '</td>'+
+                        '<td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerEncontro('+data.id+')"'+
+                        'data-toggle="modal" data-target="#remove-encontro-modal" >Excluir</button></td>'+
+                    '</tr>'
+            )})
+                tabela.html(matriz)
+            }
+
+        })
+
+    }
 
     function registrarEncontro(){
         event.preventDefault();
         
         const encontroFormUrl= $('#registrarEncontroForm').attr('action');
         const encontroFormData= $('#registrarEncontroForm').serialize();
+        const idTurma = $('#registrarEncontroForm input[name=turmaTxt]').val()
 
         $.ajax({
             type: 'POST',
@@ -75,15 +102,15 @@ $(document).ready(($)=>{
             dataType: 'json',
             data: encontroFormData,
             success: (data) => {
+                searchEncontros(idTurma);
                 searchCatequizandoQuery();
                 $('.close').click()
             }
 
         })
-
-
-       
     }
+
+    
 
     $('#catequizandoTxt').on('input',()=>searchCatequizandoQuery())
     $('#alter-cateq-btn').click(()=>alterarFaltas())
@@ -147,7 +174,6 @@ $(document).ready(($)=>{
 
 
     function removerEncontro(id){
-
         $("#idRemoverEncontro").val(id);
     }
 
@@ -264,7 +290,30 @@ $(document).ready(($)=>{
 
     }
 
+    //carrega faltas ao acessar encontro da turma
+    function carregaFaltasEncontro(id){
+        event.preventDefault();
+        url = "/cons-turma/faltasDoEncontro/"+id
 
+        fetch(url).
+        then(response=>{
+            return response.json();
+        })
+        .then(data=>{
+            matriz = []
+            data.forEach((info)=>{
+                matriz.push(
+                    '<tr>'+
+                        '<td>'+info.nome+'</td>'+
+                    '</tr>'
+                    )
+
+            })
+            $('#faltasEncontroTable tbody').html(matriz)
+        })
+        .catch(alert('Erro ao carregar informações'))
+        
+    }
     
 
     

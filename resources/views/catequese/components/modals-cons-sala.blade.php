@@ -52,11 +52,11 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="{{route('registrar-encontro')}}" id="registrarEncontroForm" >
+        <form action="{{route('registrar-encontro')}}" id="registrarEncontroForm" method="POST">
         @csrf
         <div class="modal-body">
                 <div id="dados-catequizando-div">
-                    <input type="hidden" name="turmaTxt" value="{{request('id')}}">
+                    <input type="hidden" name="turmaTxt" value="{{$turma->id}}">
                     <div class="row">
                         <div class="col-12">
                             <label for="nomeTxt">Descrição</label>
@@ -114,20 +114,13 @@
         </div>
         <div class="modal-body">
             
-        <table class="table table-dark">
+        <table class="table table-dark" id="faltasEncontroTable">
             <thead>
             <tr>
                 <td>Catequizando</td>
-                <td>Presença</td>
             </tr>
             </thead>
             <tbody>
-            {{-- @foreach($faltas as $c)
-                <tr id='faltasRows'>
-                    <td>{{$c->nome}}</td>
-                    <td>{{$c->faltaEncontro}}</td>
-                </tr>
-            @endforeach --}}
             </tbody>
         </table>
 

@@ -121,10 +121,9 @@ class catequeseController extends Controller
         $catSemSala = DB::table('catequizandos')->
         select('catequizandos.id as id','catequizandos.nome as nome')->where('idTurma','!=',$id)->get();
 
-        
 
-         return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
-         'encontros'=>$encontros, ]);
+        return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
+        'encontros'=>$encontros, ]);
     }
 
     //função responsavel pela tela de visuaçlizalção do catequizando
@@ -163,6 +162,31 @@ class catequeseController extends Controller
         //return ($catequizando);
     }
 
+    //listar encontros da turma
+    public function searchEncontros(Request $request){
+        $id = $request->id;
+
+        $encontros = DB::table('encontros')->join('turmas','turmas.id','=','encontros.idTurma')->
+        select('encontros.id as id','encontros.descricao as descricao','encontros.created_at as diaEncontro')->
+        where('idTurma','=',$id)->get();
+
+        forEach($encontros as $e)
+        $e->diaEncontro = \Carbon\Carbon::parse($e->diaEncontro)->format('d/m/Y');
+
+        return response()->json($encontros);
+    }
+
+    //Função responsavel por listar as faltas no modal de encontros na view turma
+    public function listaFaltasNoEncontro(Request $request){
+        $idEncontro = $request->id;
+
+        $faltas = faltas::join('catequizandos', 'catequizandos.id', '=', 'faltas.idCatequizando')->
+        select('catequizandos.nome as nome')->
+        where('idEncontro','=',$idEncontro)->get();
+        
+        return response()->json($faltas);
+    }
+
     //alterações
     public function removerCateqTurma(request $request){
         catequizandos::where("id",'=',$request->idRemover)->update([
@@ -178,7 +202,7 @@ class catequeseController extends Controller
     //Exclui encontro e faltas relacionadas
     public function delete_encontro(request $request){
         // faltas::where('idEncontro',$request->idRemoverEncontro)->update(['idEncontro'=>null]);
-        $query = faltas::where('idEncontro',$request->idRemoverEncontro)->delete();
+        faltas::where('idEncontro',$request->idRemoverEncontro)->delete();
         encontros::where('id',$request->idRemoverEncontro)->delete();
 
         return back();

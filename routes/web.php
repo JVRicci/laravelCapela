@@ -22,6 +22,8 @@ Route::prefix('/cons-catequese')->group(function(){
 Route::prefix('/cons-turma')->group(function(){
     Route::GET('/id={id}','catequeseController@cons_turma');
     Route::get('/searchCatequizandoDaTurma/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
+    Route::GET('/faltasDoEncontro/{id}', "catequeseController@listaFaltasNoEncontro");
+    Route::GET('/listaEncontros/{id}', "catequeseController@searchEncontros");
 });
 
 Route::prefix('/catequizando')->group(function(){

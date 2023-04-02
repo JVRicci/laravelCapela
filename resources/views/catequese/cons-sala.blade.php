@@ -149,7 +149,9 @@
                         @if($encontros)
                         @foreach($encontros as $e)
                             <tr id='encontroRow' >
+                                <input type="hidden" name="" value="{{$e->id}}">
                                 <td data-toggle="modal" data-target="#cons-encontro-modal"
+                                id="nomeDoEncontroTd" onclick="carregaFaltasEncontro({{$e->id}})"
                                 class="d-inline-block text-truncate" style="max-width: 150px;">{{$e->descricao}}</td>
                                 <td>{{\Carbon\Carbon::parse($e->diaEncontro)->format('d/m/Y')}}
                                 </td>
