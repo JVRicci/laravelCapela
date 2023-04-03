@@ -28,6 +28,7 @@ Route::prefix('/cons-turma')->group(function(){
 
 Route::prefix('/catequizando')->group(function(){
     Route::POST('/update/{id}','catequizandoController@updateDados')->name('updateDados');
+    Route::POST('/atualizaEndereco/{id}', 'utilsController@atualizaEndereco');
 });
 
 Route::get('/cons-eventos','eventosController@index');
