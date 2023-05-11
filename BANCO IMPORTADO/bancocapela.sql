@@ -7,6 +7,10 @@
 -- Versão do servidor: 10.4.27-MariaDB
 -- versão do PHP: 8.2.0
 
+create database bancocapela;
+
+use bancocapela;
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";

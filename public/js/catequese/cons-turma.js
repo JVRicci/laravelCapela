@@ -115,6 +115,7 @@ $(document).ready(($)=>{
     $('#catequizandoTxt').on('input',()=>searchCatequizandoQuery())
     $('#alter-cateq-btn').click(()=>alterarFaltas())
     $('#registrarEncontroForm').submit(()=>registrarEncontro())
+    $('#searchCatequizandoForm').submit(()=>{event.preventDefault();})
     
 })
 
