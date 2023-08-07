@@ -7,8 +7,6 @@
 body{
 
   background:  #171a1d;
-  padding-bottom: 50%;
-  overflow: hidden;
 }
 
 img{
@@ -27,7 +25,9 @@ input[type=number] {
 }
 
 
-
+header a:hover{
+  animation: mouseLinkHover .5s forwards;
+}
 
 
 #logo-header{
@@ -44,11 +44,6 @@ input[type=number] {
 #sidebar-options img{
   width:40px;
   height:40px;
-
-}
-
-header, .navbar, .dropdown-menu{
-    background-color: var(--cor-primaria--);
 
 }
 
@@ -166,9 +161,15 @@ tbody tr:hover{
   }
 }
 
-@media only screen and (max-width: 600px) {
-  #user-opt{
-    display: inline;
-    margin-left:0rem !important;
+
+@keyframes mouseLinkHover{
+  from {
+    
+    transform: scale(1, 1);
+  }
+  to{
+    
+    transform: scale(1.05, 1.05);
   }
 }
+

@@ -7,9 +7,9 @@
 <script src="/js/catequese/cons-catequese.js"></script>
 <script src="/js/cadastro-masks.js"></script>
 
-        <div class="row mt-5 justify-content-center" >
+        <div class="row justify-content-center" >
             <div class="col-10">
-                <div class="form-group bg-dark rounded-lg py-2" id="turmas-div">
+                <div class="form-group bg-dark rounded-lg py-2 mt-5" id="turmas-div">
                     <div class="form-group" >
 
                         <div class="row justify-content-between mx-3">
@@ -67,23 +67,26 @@
                                 <td>Formação</td>
                                 <td>Dia do encontro</td>
                                 <td>Catequista</td>
+                                <td>Excluir</td>
                             </tr>
                         </thead>
                         <tbody class="tbody">
 
                             @foreach($turmas as $t)
                             <a href="/cons-turma/id={{$t->id}}">
-                            <tr>
-                                <td>{{$t->id}}</td>
-                                <td>{{$t->formacao}}</td>
-                                <td>{{$t->diaEncontro}}</td>
-                                <td>
-                                    <a href="/cons-turma/id={{$t->id}}">
-                                        {{$t->nome}}
-                                    </a>
-                                </td>
+                                <tr>
+                                    <td>{{$t->id}}</td>
+                                    <td>{{$t->formacao}}</td>
+                                    <td>{{$t->diaEncontro}}</td>
+                                    <td>
+                                        <a href="/cons-turma/id={{$t->id}}">
+                                            {{$t->nome}}
+                                        </a>
+                                    </td>
+                                    
+                                    <td><img src="../img/lixeira.png" alt="Excluir" width="35"></td>
 
-                            </tr>
+                                </tr>
                             </a>
                             @endforeach
                         </tbody>

@@ -2,10 +2,6 @@
 
 $(document).ready(($)=>{
 
-    var registroDiv = document.getElementById("registros-div")
-    var pesquisaDiv = document.getElementById("pesquisa-opt-div")
-    var catequizDiv = document.getElementById("catequizandos-div")
-    var btnPesquisa = document.getElementById("btn-pesquisa-div")
 
     var salasTable = $('#salasTable tbody')
     var catequizandoModalTable = $('#searchCatequizandoModalTable tbody')

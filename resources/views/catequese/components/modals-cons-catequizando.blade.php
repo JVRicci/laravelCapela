@@ -70,14 +70,9 @@
 {{-- Fim do Modal de consulta --}}
 
 
-
-
-
-
-
 {{-- Modal de Altera endereço --}}
 
-<div class="modal fade" id="altera-endereco" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade"  id="altera-endereco" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-md" role="document">
       <div class="modal-content bg-dark text-light w-70">
         <div class="modal-header">
@@ -86,60 +81,66 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
+        <form action="{{ route('updateEnderecoCatequizando' , ['id' => $catequizando->idEnd]) }}" method='POST' id="alterEnderecoForm">
+          @csrf
+              
           <div class="modal-body">
 
-          <div class="row  my-2">
+          <div class="row my-2">
 
-              <div class="col-6">
-                  <label for="enderecoTxt" class="form-label">Logradouro</label>
-                  <input type="text" name="enderecoTxt" class="form-control" placeholder="Endereço"
-                  value="{{$catequizando->endereco}}"
-                  required>
-              </div>
+            <div class="col-6">
+                <label for="enderecoTxt" class="form-label">Logradouro</label>
+                <input type="text" name="enderecoTxt" class="form-control" placeholder="Endereço"
+                value="{{$catequizando->endereco}}"
+                required>
+            </div>
 
-              <div class="col-4">
-                  <label for="cepTxt" class="form-label">CEP</label>
-                  <input type="text" name="cepTxt" id="cepTxt" class="form-control" placeholder="CEP" 
-                  value="{{$catequizando->cep}}" required>
-              </div>
+            <div class="col-4">
+                <label for="cepTxt" class="form-label">CEP</label>
+                <input type="text" name="cepTxt" id="cepTxt" class="form-control" placeholder="CEP" 
+                value="{{$catequizando->cep}}" required>
+            </div>
 
-              <div class="col-2">
-                  <label for="numeroTxt" class="form-label">Número</label>
-                  <input type="txt" name="numeroTxt" class="form-control"
-                  value="{{$catequizando->numero}}" required>
-              </div>
+            <div class="col-2">
+                <label for="numeroTxt" class="form-label">Número</label>
+                <input type="txt" name="numeroTxt" class="form-control"
+                value="{{$catequizando->numero}}" required>
+            </div>
 
+        </div>
+
+        <div class="row  my-2">
+
+          <div class="col-6">
+              <label for="cidadeTxt" class="form-label">Cidade</label>
+              <input type="text" name="cidadeTxt" class="form-control" placeholder="Cidade"
+              value="{{$catequizando->cidade}}" required>
           </div>
 
-          <div class="row  my-2">
+          <div class="col-4">
+              <label for="bairroTxt" class="form-label">Bairro</label>
+              <input type="text" name="bairroTxt" class="form-control" placeholder="Bairro"
+              value="{{$catequizando->bairro}}" required>
+          </div>
 
-              <div class="col-6">
-                  <label for="cidadeTxt" class="form-label">Cidade</label>
-                  <input type="text" name="cidadeTxt" class="form-control" placeholder="Cidade"
-                  value="{{$catequizando->cidade}}" required>
-              </div>
+          <div class="col-2">
+              <label for="ufTxt" class="form-label">UF</label>
+              <input type="text" name="ufTxt" class="form-control" placeholder="UF"
+              value="{{$catequizando->uf}}" required>
+          </div>
+          <br>
 
-              <div class="col-4">
-                  <label for="bairroTxt" class="form-label">Bairro</label>
-                  <input type="text" name="bairroTxt" class="form-control" placeholder="Bairro"
-                  value="{{$catequizando->bairro}}" required>
-              </div>
-
-              <div class="col-2">
-                  <label for="ufTxt" class="form-label">UF</label>
-                  <input type="text" name="ufTxt" class="form-control" placeholder="UF"
-                  value="{{$catequizando->uf}}" required>
-              </div>
-              <br>
-
+    
         </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-warning">Alterar</button>
       </div>
+      
+    </form>
     </div>
   </div>
-</div>
+  </div>
 {{-- Fim do Modal de de alterar endereço --}}
 
 
@@ -154,6 +155,9 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
+
+      <form action="{{route ("updateResponsavelCatequizando", ["id"=>$catequizando->idResp])}}" method="post" id="alterResposavelForm">
+        @csrf
         <div class="modal-body">
 
           <div class="row  my-2">
@@ -171,32 +175,44 @@
                     <option value="Ambos">Ambos</option>
                 </select>
             </div>
+            
             <div class="col-4">
                 <label for="nascimentoResponTxt">Nascimento</label>
                 <input type="date" class="form-control" name="nascimentoResponTxt"
                 value="{{$catequizando->nascimentor}}" required>
             </div>
-        </div>
-        <div class="row  my-2 ">
-            <div class="col-6">
-                <label for="padrinhoTxt">Padrinho</label>
-                <input type="text" class="form-control" name="padrinhoTxt" placeholder="Padrinho"
-                value="{{$catequizando->padrinho}}" required>
-            </div>
-            <div class="col-6">
-                <label for="madrinhaTxt">Madrinha</label>
-                <input type="text" class="form-control" name="madrinhaTxt" placeholder="Madrinha"
-                value="{{$catequizando->madrinha}}" required>
-            </div>
-        </div>
+          </div>
+          <div class="row  my-2 ">
+              <div class="col-4">
+                <label for="estadoCivilCombo" class="form-label">Estado Civil</label>
+                <select name="estadoCivilCombo" class="form-control">
+                    <option value="Solteiro">Solteiro</option>
+                    <option value="Viúvo(a)">Viúvo(a)</option>
+                    <option value="Casado">Casado</option>
+                    <option value="Divorciado">Divorciado</option>
+                    <option value="Amasiado">Amasiado</option>
+                </select>
+              </div>
+              <div class="col-4">
+                  <label for="padrinhoTxt">Padrinho</label>
+                  <input type="text" class="form-control" name="padrinhoTxt" placeholder="Padrinho"
+                  value="{{$catequizando->padrinho}}" required>
+              </div>
+              <div class="col-4">
+                  <label for="madrinhaTxt">Madrinha</label>
+                  <input type="text" class="form-control" name="madrinhaTxt" placeholder="Madrinha"
+                  value="{{$catequizando->madrinha}}" required>
+              </div>
+          </div>
           
       </div>
       <div class="modal-footer">
         <button class="btn btn-warning">Alterar</button>
       </div>
+    </form>
     </div>
   </div>
-</div>
+ </div>
 {{-- Fim do Modal de de alterar responsavel --}}
 
 {{-- Alterar contato --}}
@@ -211,25 +227,28 @@
         </button>
       </div>
 
-      <div class="modal-body">
+      <form action="{{route('updateContatoCatequizando', ['id'=>$catequizando->idContato])}}" method="post" id="alteraContatoForm">
+        @csrf
+        <div class="modal-body">
           <div class="col-12">
             <label for="telefoneTxt" class="form-label">Telefone</label>
-            <input type="text" name="telefoneTxt" id="telefoneTxt" class="form-control" placeholder="Número" required>
+            <input type="text" name="telefone" id="telefoneTxt" class="form-control" placeholder="Número" value="{{$catequizando->telefone}}" required>
+          </div>
+          <div class="col-12" >
+            <label for="celularTxt" class="form-label">Celular</label>
+            <input type="text" name="celular" id="celularTxt" class="form-control" placeholder="Número" value="{{$catequizando->celular}}" required>
           </div>
           <div class="col-12">
-              <label for="celularTxt" class="form-label">Celular</label>
-              <input type="text" name="celularTxt" id="celularTxt" class="form-control" placeholder="Número" required>
+            <label for="emailTxt" class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="Email" value='{{$catequizando->email}}' required>
           </div>
-              <div class="col-12">
-                  <label for="emailTxt" class="form-label">Email</label>
-                  <input type="email" name="emailTxt" class="form-control" placeholder="Email" required>
-              </div>
-          </div>
-
-      <div class="modal-footer">
-        <button class="btn btn-warning">Alterar</button>
-      </div>
-
+        </div>
+        
+        <div class="modal-footer">
+          <button class="btn btn-warning">Alterar</button>
+        </div>
+        
+      </form>
       </div>
     </div>
   </div>

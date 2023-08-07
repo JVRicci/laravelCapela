@@ -30,9 +30,8 @@ class catequeseController extends Controller
         
         $catequistas = DB::table('catequistas')->get();
 
-        $anos = anoscatequese::get();
-
-        return view('catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas, 'anos' =>$anos],);
+        $anos = anoscatequese::orderBy('id','asc')-> get();
+        return view('catequese/cons-catequese', ['catequizandos'=>$catequizandos, 'catequistas'=>$catequistas, 'turmas'=>$turmas, 'anos' =>$anos]);
     }
 
     //searchs
@@ -126,7 +125,7 @@ class catequeseController extends Controller
         'encontros'=>$encontros, ]);
     }
 
-    //função responsavel pela tela de visuaçlizalção do catequizando
+    //função responsavel pela tela de visualização do catequizando
     public function cons_catequizando(){
         $id = request('id');
 
@@ -136,10 +135,10 @@ class catequeseController extends Controller
         join('contatos','contatos.id','=','catequizandos.idContato')->
         join('turmas','turmas.id','=','catequizandos.idTurma')->
         select('catequizandos.id as idC', 'catequizandos.nome as nomec', 'catequizandos.nascimento as nascimentoc',
-        'responsavels.responsavel as nomer', 'responsavels.nascResponsavel as nascimentor', 'responsavels.tipoCasamento as casamento',
-        'responsavels.padrinho as padrinho', 'responsavels.madrinha as madrinha',
-        'contatos.telefone as telefone', 'contatos.celular as celular', 'contatos.email as email',
-        'enderecos.endereco as endereco', 'enderecos.cep as cep', 'enderecos.numero as numero', 'enderecos.cidade as cidade',
+        'responsavels.id as idResp', 'responsavels.responsavel as nomer', 'responsavels.nascResponsavel as nascimentor', 'responsavels.tipoCasamento as casamento',
+        'responsavels.padrinho as padrinho', 'responsavels.madrinha as madrinha','responsavels.estadoCivil as estadoCivilResponsavel',
+        'contatos.id as idContato','contatos.telefone as telefone', 'contatos.celular as celular', 'contatos.email as email',
+        'enderecos.id as idEnd', 'enderecos.endereco as endereco', 'enderecos.cep as cep', 'enderecos.numero as numero', 'enderecos.cidade as cidade',
         'enderecos.bairro as bairro', 'enderecos.uf as uf',
         'turmas.formacao as turma')->
         where('catequizandos.id',$id)->first();

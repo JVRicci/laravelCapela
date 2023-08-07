@@ -27,18 +27,21 @@
 
     @endguest
 
-
     @auth
 
-    @include('components.header')
-
-    <div class="container justify-content-center pb-lg-5">
-
+    <div class="row" style="height:100vh">
         
-
-                @yield('content')
-                
-                {{-- @vite('resources/js/app.js') --}}
+        <div class="col-2 ">    
+            @include('components.header')
+        </div>
+        
+        <div class="col-9 mx-5 ml-5 mt-5 container justify-content-center pb-lg-5">
+            
+            @yield('content')
+            
+            {{-- @vite('resources/js/app.js') --}}
+            
+        </div>
 
     </div>
 

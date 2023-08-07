@@ -81,6 +81,9 @@
                             <td>Casamento </td>
                             <td><b>{{$catequizando->casamento}}</b></td>
                         </tr>
+                        <tr>
+                            <td>Estado Civil </td>
+                            <td><b>{{$catequizando->estadoCivilResponsavel}}</b></td>
                         </tr>
                         <tr>
                             <td>Padrinho </td>
@@ -169,7 +172,7 @@
         
     </div>
 
-@include('catequese.components.modals-cons-catequizando')
-<script src='/js/catequese/cons-catequizando.js'></script>
+    @include('catequese.components.modals-cons-catequizando')
+    <script src='/js/catequese/cons-catequizando.js'></script>
     
 @endsection

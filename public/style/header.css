@@ -5,10 +5,11 @@
 header{
   animation: abrir .3s;
   box-shadow: 10px white inset;
+  width: 100%;
 }
 
-a {
-    color: #ffff;
+  a {
+    /* color: #ffff; */
     text-decoration: none;
     transition: 0.3s;
     
@@ -16,6 +17,7 @@ a {
   
   a:hover {
     opacity: 0.7;
+    
   }
   
   .logo {
@@ -58,12 +60,12 @@ a {
   .mobile-menu div {
     width: 32px;
     height: 2px;
-    background: #fff;
+    /* background: #fff; */
     margin: 8px;
     transition: 0.3s;
   }
   
-
+/* 
   @media (max-width: 999px) {
     body {
       overflow-x: hidden;
@@ -88,24 +90,11 @@ a {
     .mobile-menu {
       display: block;
     }
-  }
+  } */
   
   .nav-list.active {
     transform: translateX(0);
   }
-
-  
-@keyframes navLinkFade {
-    from {
-      opacity: 0;
-      transform: translateX(50px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  
   .mobile-menu.active .line1 {
     transform: rotate(-45deg) translate(-8px, 8px);
   }
@@ -118,4 +107,15 @@ a {
     transform: rotate(45deg) translate(-5px, -7px);
   }
 
+
   
+@keyframes navLinkFade {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }

@@ -85,7 +85,8 @@
         <fieldset class="col-lg ml-2 mr-3 bg-dark rounded-lg " >
             <legend class="w-auto text-sm text-white" style="font-size:16px">Catequizandos da Sala</legend>
             <div id="turma-table-div">
-                <table id="turma-tb" class="table table-dark table-striped-columns table-sm">
+                @if(count($catequizandos) != 0)
+                <table id="turma-tb" class="table table-dark table-striped-columns table-sm rounded">
                     <thead class='thead'>
                         <tr>
                             <td>ID</td>
@@ -98,7 +99,6 @@
                         </tr>
                     </thead>
                     <tbody class="tbody ">
-                        @if($catequizandos != null)
                         @foreach($catequizandos as $c)
                             <tr class="border-none">
                                         <td>
@@ -107,29 +107,46 @@
                                         </td>
                                         <td>
                                             <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
-                                            </a></td>
+                                            </a>
+                                        </td>
+
+                                        @if($c->faltaEncontro)
                                         <td >
                                             <h6 id="qtdEncTd">                                            
                                                 {{$c->faltaEncontro}}                                                
                                             </h6>
 
                                         </td>
-                                         <td>
+                                        @else
+                                        <td>
+                                            0
+                                        </td>
+                                        @endif
+
+                                        @if($c->faltaMissa)
+                                        <td>
                                             <h6 id="qtdMisTd">{{$c->faltaMissa}}</h6>
                                         </td>
+                                        @else
+                                        <td>
+                                            0
+                                        </td>
+                                        @endif
+
                                         <td>{{$c->ativo}}</td>
                                         
                                 <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando({{$c->id}})"
-                                data-toggle="modal" data-target="#remove-catequizando-modal" >Remover</button></td>
+                                data-toggle="modal" data-target="#remove-catequizando-modal" > Remover</button></td>
                                 
                             </tr>
                         @endforeach
-                        @else
-                            <td><h6>Nenhum catequizando registrado nessa turma</h6></td>
                         
-                        @endif
                     </tbody>
+                    
                 </table>
+                @else
+                    <p class="text-light mt-2 mx-2">Nenhum catequizando registrado nessa turma</p>
+                @endif
             </div>
         </fieldset>
         <!--Fim da tabela de catequizandos-->
@@ -138,6 +155,8 @@
         <fieldset class="col-4 bg-dark rounded-lg ">
             <legend class="w-auto text-sm text-white" style="font-size:16px">Encontros</legend>
             <div id="encontros-table-div">
+                
+                @if(count($encontros) != 0)
                 <table class="table table-dark table-sm ">
                     <thead>
                         <tr>
@@ -146,7 +165,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if($encontros)
                         @foreach($encontros as $e)
                             <tr id='encontroRow' >
                                 <input type="hidden" name="" value="{{$e->id}}">
@@ -159,12 +177,13 @@
                                 data-toggle="modal" data-target="#remove-encontro-modal" >Excluir</button></td>
                             </tr>
                         @endforeach
-                        @else
-                        <td><h6>Nenhum registro encontrado</h6></td>
-                        @endif
                     </tbody>
                 </table>
+                @else
+                    <p class="text-light mt-2 ">Nenhum encontro registrado</p>
+                @endif
             </div>
+            
         </fieldset>
         <!--Fim da tabela de encontros-->
     </div>

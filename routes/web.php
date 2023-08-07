@@ -21,19 +21,22 @@ Route::prefix('/cons-catequese')->group(function(){
 
 Route::prefix('/cons-turma')->group(function(){
     Route::GET('/id={id}','catequeseController@cons_turma');
-    Route::get('/searchCatequizandoDaTurma/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
+    Route::GET('/searchCatequizandoDaTurma/id={id}','catequeseController@search_catequizando_turma')->name('cons-catequizando-reg');
     Route::GET('/faltasDoEncontro/{id}', "catequeseController@listaFaltasNoEncontro");
     Route::GET('/listaEncontros/{id}', "catequeseController@searchEncontros");
 });
 
 Route::prefix('/catequizando')->group(function(){
-    Route::POST('/update/{id}','catequizandoController@updateDados')->name('updateDados');
-    Route::POST('/atualizaEndereco/{id}', 'utilsController@atualizaEndereco');
+    Route::POST('/atualizaDados/{id}','catequizandoController@updateDados')->name('updateDados');
+    Route::POST('/atualizaEndereco/{id}', 'catequizandoController@updateEndereco')->name('updateEnderecoCatequizando');
+    Route::POST('/atualizaResponsavel/{id}', 'catequizandoController@updateResposavel')->name('updateResponsavelCatequizando');
+    Route::POST('/atualizaContato', 'catequizandoController@updateContato')->name('updateContatoCatequizando');
 });
 
 Route::get('/cons-eventos','eventosController@index');
 
-Route::get('/cons-catequizando/id={id}','catequeseController@cons_catequizando');
+Route::GET('/cons-catequizando/id={id}','catequeseController@cons_catequizando');
+
 
 Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
 
@@ -46,24 +49,24 @@ Route::POST('/removerCateqTurma','catequeseController@removerCateqTurma');
 Route::POST('/cons-dizimista', 'dizimoController@store')->name('registrar-dizimista');
 
 Route::POST('/cons-dizimos','dizimoController@store_dizimos')->name('registrar-dizimos');
-Route::get('/cons-dizimos/id={id}','dizimoController@search_dizimista');
+Route::GET('/cons-dizimos/id={id}','dizimoController@search_dizimista');
 Route::POST('/cons-dizimos/id={id}','dizimoController@search_data_dizimo')->name('cons-data-dizimo');
 
 Route::POST('/cad-doador', 'doacoesController@store_doador')->name('registrar-doador');
 Route::POST('/cad-doacao','doacoesController@store_doacao')->name('registrar-doacao');
 Route::POST('/cad-conta', 'contasController@store_conta')->name('registrar-conta');
-Route::post('/cad-catequisando','catequeseController@cad_catequizando')->name('registrar-catequizando');
-Route::post('/cad-catequista','catequeseController@cad_catequista')->name('registrar-catequista');
-Route::post('/cad-turmas','catequeseController@cad_turma')->name('registrar-turma');
+Route::POST('/cad-catequisando','catequeseController@cad_catequizando')->name('registrar-catequizando');
+Route::POST('/cad-catequista','catequeseController@cad_catequista')->name('registrar-catequista');
+Route::POST('/cad-turmas','catequeseController@cad_turma')->name('registrar-turma');
 Route::POST('/cad-eventos', 'eventosController@cad_eventos')->name('registrar-eventos');
 Route::POST('/cad-cat-turma','catequeseController@cad_catequizando_turma')->name('registrar-cat-turma');
 Route::POST('/cad-encontro','catequeseController@cad_encontro')->name('registrar-encontro');
 
-Route::get('/cons-dizimista','dizimoController@search');
+Route::GET('/cons-dizimista','dizimoController@search');
 Route::POST('/update-dizimo','dizimoController@update_dizimo');
 
 
-Route::get('/cons-contas', 'contasController@search');
+Route::GET('/cons-contas', 'contasController@search');
 Route::POST('/atualizarConta','contasController@update_conta')->name('atualizarContas');
 
 Route::POST('/delete-dizimo','dizimoController@delete_dizimo');

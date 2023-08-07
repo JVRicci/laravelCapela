@@ -3,12 +3,11 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 23-Mar-2023 às 04:02
+-- Tempo de geração: 16-Maio-2023 às 21:31
 -- Versão do servidor: 10.4.27-MariaDB
 -- versão do PHP: 8.2.0
 
 create database bancocapela;
-
 use bancocapela;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
@@ -24,6 +23,30 @@ SET time_zone = "+00:00";
 --
 -- Banco de dados: `bancocapela`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `anoscatequeses`
+--
+
+CREATE TABLE `anoscatequeses` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `ano` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Extraindo dados da tabela `anoscatequeses`
+--
+
+INSERT INTO `anoscatequeses` (`id`, `ano`) VALUES
+(1, '1° Ano'),
+(5, '1° Ano de Crisma'),
+(2, '2° Ano'),
+(6, '2° Ano de Crisma'),
+(3, '3° Ano'),
+(7, '3° Ano de Crisma'),
+(4, '4° Ano');
 
 -- --------------------------------------------------------
 
@@ -425,7 +448,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (22, '2022_08_16_182259_add_idencontrros_to_faltas', 4),
 (23, '2022_09_06_192834_add_null_contas', 4),
 (24, '2022_10_18_175005_alter_encontros', 5),
-(25, '2022_10_18_175456_alter_encontros', 6);
+(25, '2022_10_18_175456_alter_encontros', 6),
+(26, '2023_03_28_110112_anos_catequese', 7);
 
 -- --------------------------------------------------------
 
@@ -507,7 +531,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('cKUtQhDqlLmaTupM0yM4vklu78z4faINEKkDBNcZ', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiVUszdW1LUXhzbml6ZjlnYWNabkpldE5OcDliWE1sZzY3bTNOdzFXYSI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjE6e3M6MzoidXJsIjtzOjM3OiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvY29ucy10dXJtYS9pZD0xIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjIxOiJwYXNzd29yZF9oYXNoX3NhbmN0dW0iO3M6NjA6IiQyeSQxMCRoRUVRdlgvNnRmbURMT0VucG83djBleS5vWEFpLjFjV0x5WnY4NFVScHkuTjkxNnFhM1RXLiI7fQ==', 1679540453);
+('IPPHiy7DCC0H1nhgAHO3xLIBiD3bFbRBgSxcMvk4', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoic1F6QTVBVWVwdnpnYlVxWE40blpHMWNWMTZpb25rc1lvWVVobERIaiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9jb25zLWNhdGVxdWVzZSI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7czoyMToicGFzc3dvcmRfaGFzaF9zYW5jdHVtIjtzOjYwOiIkMnkkMTAkaEVFUXZYLzZ0Zm1ETE9FbnBvN3YwZXkub1hBaS4xY1dMeVp2ODRVUnB5Lk45MTZxYTNUVy4iO30=', 1684264524);
 
 -- --------------------------------------------------------
 
@@ -565,6 +589,13 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `tw
 --
 -- Índices para tabelas despejadas
 --
+
+--
+-- Índices para tabela `anoscatequeses`
+--
+ALTER TABLE `anoscatequeses`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `anoscatequeses_ano_unique` (`ano`);
 
 --
 -- Índices para tabela `catequistas`
@@ -710,6 +741,12 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT de tabela `anoscatequeses`
+--
+ALTER TABLE `anoscatequeses`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
 -- AUTO_INCREMENT de tabela `catequistas`
 --
 ALTER TABLE `catequistas`
@@ -791,7 +828,7 @@ ALTER TABLE `faltas`
 -- AUTO_INCREMENT de tabela `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT de tabela `personal_access_tokens`

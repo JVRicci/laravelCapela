@@ -47,7 +47,7 @@
     <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
       <div class="modal-content bg-dark" >
         <div class="modal-header">
-          <h5 class="modal-title" id="encontro-title-modal">Registrar encontro</h5>
+          <h5 class="modal-title" id="encontro-title-modal">Registrar Encontro</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -81,8 +81,8 @@
                                     <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
                                     </a>
                                 </td>
-                                <td class='ml-5'>
-                                  <input type="checkbox" class="form-check-input form-lg ml-3" 
+                                <td class='ml-5 '>
+                                  <input type="checkbox" class="form-check checkbox-xl ml-3 " 
                                   name="presencaCheck[{{$c->id}}]" value="{{$c->id}}" id="">
                                 </td>
                             </tr>
@@ -225,7 +225,7 @@
                                   </a>
                               </td>
                               <td class='ml-5'>
-                                <input type="checkbox" class="form-check-input form-lg ml-3" 
+                                <input type="checkbox" class="form-lg ml-3 mt-5" 
                                 name="presencaCheck[{{$c->id}}]" value="{{$c->id}}" id="">
                               </td>
                           </tr>

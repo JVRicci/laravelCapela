@@ -265,7 +265,7 @@
                                     <select name="catequistaCombo" class="form-control" required>
                                         <option value="">Selecione</option>
                                         @foreach ($catequistas as $c)
-                                        <option value="{{$c->id}}">{{$c->nome}}</option>
+                                        <option value="{{$c->nome}}">{{$c->nome}}</option>
                                         @endforeach
                                     </select>
                                 </div>
