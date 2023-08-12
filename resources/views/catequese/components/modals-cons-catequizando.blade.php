@@ -26,44 +26,82 @@
 <div class="modal fade" id="consulta-faltas-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-md" role="document">
       <div class="modal-content bg-dark text-light w-70">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Faltas de {{$catequizando->nomec}}</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <form action="">
-            <table class="table table-dark">
-              <thead>
-                <tr>
-                  <td>
-                    Descrição
-                  </td>
-                  <td>
-                    Data do encontro
-                  </td>
-                </tr>
-              </thead>
-              <tbody>
-                @if($faltas)
-                  @foreach ($faltas as $f)
-                      <tr>
-                          <td class="d-inline-block text-truncate">
-                            {{$f->descricao}}
-                          </td>
-                          <td>
-                            {{\Carbon\Carbon::parse($f->created_at)->format('d/m/Y')}}
-                          </td>
-                          
-                      </tr>
-                  @endforeach
+      <div class="accordion " id="accordionExample">
+          <div class="card bg-dark">
+            <div class="card-header" id="headingOne">
+              <h2 class="mb-0">
+                <button class="btn btn-link  w-100 btn-lg text-light" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Faltas totais
+                </button>
+              </h2>
+            </div>
+        
+            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
+              <div class="card-body">
+        
+                <table class="table table-dark">
+                  <tbody>
+                    <tr >
+                      <td>Catequese </td>
+                      <td >{{$soma->faltaEncontro}}</td>
+                    </tr>
+                    <tr >
+                        <td>Missa  </td>
+                        <td >{{$soma->faltaMissa}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="card bg-dark">
+            <div class="card-header" id="headingTwo">
+              <h2 class="mb-0">
+                <button class="btn btn-link btn-lg w-100 collapsed text-light " type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  Descrição das Faltas
+                </button>
+              </h2>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+              <div class="card-body">
+                <table class="table table-dark">
+                  <thead>
+                    <tr>
+                      <td>
+                        Descrição
+                      </td>
+                      <td>
+                        Data do encontro
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+        
                     
-                @else
-                    Nenhuma falta encontrada
-                @endif
-              </tbody>
-            </table>
-        </form>
+        
+                    @if($faltas)
+                      @foreach ($faltas as $f)
+                          <tr>
+                              <td class="d-inline-block text-truncate">
+                                {{$f->descricao}}
+                              </td>
+                              <td>
+                                {{\Carbon\Carbon::parse($f->created_at)->format('d/m/Y')}}
+                              </td>
+                              
+                          </tr>
+                      @endforeach
+                        
+                    @else
+                        Nenhuma falta encontrada
+                    @endif
+                  </tbody>
+                </table>  
+              </div>
+            </div>
+          </div>
+          
+        </div>
       </div>
     </div>
 </div>

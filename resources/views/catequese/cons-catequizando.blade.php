@@ -5,100 +5,76 @@
 <link rel='stylesheet' href='../style/main.css'>
 <link rel='stylesheet' href='../style/catequese/cons-catequizando.css'>
 
+    <div class="mt-3 mx-5 justify-content-center">
 
-    <div class="row mt-3 pt-4 justify-content-around">
-        <fieldset class='bg-dark text-light mx-3 w-25 p-2 rounded-lg '>
+        <div class="row">
             
-            <legend>{{$catequizando->nomec}} <img src="/img/alterar.png" alt="" width="25px" height="25px" id="alterarDadosImg"
-                data-toggle="modal" data-target="#altera-dados" 
-                style="cursor:pointer"></legend>
-            <table class='table table-dark table-borderless table-sm' id="dadosTable">
-                    <tr >
-                        <td>Data de Nascimento </td>
-                        <td >
-                            <b>{{\Carbon\Carbon::parse($catequizando->nascimentoc)->format('d/m/Y')}}</b>
-                        </td>
-                    </tr>
-                    <tr >
-                        
-                        <td>Turma atual</td>
-                        <td>
-                            
-                            <b>{{$catequizando->turma}}</b>
-                        </td>
-                    </tr>
-            </table>
-        </fieldset>
-
-        <fieldset class='bg-dark text-light mx-3 w-25 p-2 rounded '>
-            
-            <legend>Faltas <img src="/img/pesquisar.jpg" alt="" width="25px" height="25px" style="cursor:pointer" 
-                data-toggle="modal" data-target="#consulta-faltas-modal" > </legend>
-            <table class='table table-dark table-borderless table-sm'>
-                <tr >
-                    <td>Catequese </td>
-                    <td >{{$soma->faltaEncontro}}</td>
-                </tr>
-                <tr >
-                    <td>Missa  </td>
-                    <td >{{$soma->faltaMissa}}</td>
-                </tr>
-            </table>
-        </fieldset>
-
-        <fieldset class='bg-dark text-light mx-3 w-25 p-2 rounded justify-content-around'>
-            
-            <legend>Controles </legend>
-            <div class="row p-3 justify-content-md-around ">
-                <button class="btn btn-warning " data-toggle="modal" data-target="#consulta-faltas-modal">
-                    Consultar Faltas
-                </button>
-                <button class="btn btn-danger " data-toggle="modal" data-target="#deletar-modal">
-                    Deletar
-                </button>
-            </div>
-        </fieldset>
-    </div>
-    
-    <div class="row mt-3 justify-content-around">
-            
-            <fieldset class="bg-dark text-light mx-3 w-25 p-2 rounded " >
-                <legend>Responsável 
-                    <img src="/img/alterar.png" alt="" width="25px" height="25px" id="alterarResponsavelImg"
-                    data-toggle="modal"  data-target="#altera-responsavel">
-                </legend>
-                <table class="table table-dark table-borderless table-sm justify-content-between">
-                    <form action="" id='responsavelForm' method="POST">
+            <fieldset class='col-5 bg-dark text-light mx-3  p-2 rounded-lg '>
+                
+                <legend>Catequizando<img src="/img/alterar.png" alt="" width="25px" height="25px" id="alterarDadosImg"
+                    data-toggle="modal" data-target="#altera-dados" 
+                    style="cursor:pointer"></legend>
+                <table class='table table-dark table-borderless table-sm' id="dadosTable">
                         <tr>
-                            <td>Nome </td>
-                            <td><b>{{$catequizando->nomer}}</b></td>
+                            <td>Nome:</td>
+                            <td><strong>{{$catequizando->nomec}} </strong></td>
                         </tr>
-                        <tr>
+
+                        <tr >
                             <td>Nascimento </td>
-                            <td ><b>{{\Carbon\Carbon::parse($catequizando->nascimentor)->format('d/m/Y')}}</b></td>
+                            <td >
+                                <b>{{\Carbon\Carbon::parse($catequizando->nascimentoc)->format('d/m/Y')}}</b>
+                            </td>
                         </tr>
-                        <tr>
-                            <td>Casamento </td>
-                            <td><b>{{$catequizando->casamento}}</b></td>
-                        </tr>
-                        <tr>
-                            <td>Estado Civil </td>
-                            <td><b>{{$catequizando->estadoCivilResponsavel}}</b></td>
-                        </tr>
-                        <tr>
-                            <td>Padrinho </td>
+                        <tr >
                             
-                            <td><b>{{$catequizando->padrinho}}</b></td>
+                            <td>Turma atual</td>
+                            <td>
+                                
+                                <b>{{$catequizando->turma}}</b>
+                            </td>
                         </tr>
+
                         <tr>
-                            <td>Madrinha </td>
-                            <td><b>{{$catequizando->madrinha}}</b></td>
+                            <td>
+                                <button class="btn btn-warning " data-toggle="modal" data-target="#consulta-faltas-modal">
+                                    Faltas
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-danger" data-toggle="modal" data-target="#deletar-modal">
+                                    Deletar
+                                </button>
+                            </td>
                         </tr>
-                    </form>
                 </table>
             </fieldset>
+
+            <fieldset class="col-5 bg-dark text-light mx-3  p-2 rounded" style="overflow-x: scroll;">
+                <legend>Contato 
+                    <img src="/img/alterar.png" alt="" width="25px" height="25px"
+                    data-toggle="modal" data-target="#altera-contato"></legend>
+                    <table class="table table-dark table-borderless table-sm justify-content-between">
+                            <tr>
+                                <td>Telefone </td>
+                                <td><b>{{$catequizando->telefone}}</b></td>
+                            </tr>
+                            <tr>
+                                <td>Celular </td>
+                                <td><b>{{$catequizando->celular}}</b></td>
+                            </tr>
+                            <tr>
+                                <td>Email </td>
+                                <td><b>{{$catequizando->email}}</b></td>
+                            </tr>
+                    </table>
+            </fieldset>
             
-            <fieldset class="bg-dark text-light mx-3 w-25 p-2 rounded ">
+        </div>
+        
+        <div class="row">
+            
+            <fieldset class="col-5 bg-dark text-light mx-3  p-2 rounded ">
                 <legend>Logradouro
                     <img src="/img/alterar.png" alt="" width="25px" height="25px"
                     id="alterarEnderecoImg" data-toggle="modal" data-target="#altera-endereco" >
@@ -147,28 +123,44 @@
                     </form>
                 </table>
             </fieldset>
-            <fieldset class="bg-dark text-light mx-3 w-25 p-2 rounded ">
-                <legend>Contato 
-                    <img src="/img/alterar.png" alt="" width="25px" height="25px"
-                    data-toggle="modal" data-target="#altera-contato"></legend>
+
+            <fieldset class="col-5 bg-dark text-light mx-3 p-2 rounded " >
+                <legend>Responsável 
+                    <img src="/img/alterar.png" alt="" width="25px" height="25px" id="alterarResponsavelImg"
+                    data-toggle="modal"  data-target="#altera-responsavel">
+                </legend>
                 <table class="table table-dark table-borderless table-sm justify-content-between">
-                    <form action="" id="contatoForm" method="post">
+                    <form action="" id='responsavelForm' method="POST">
                         <tr>
-                            <td>Telefone </td>
-                            <td><b>{{$catequizando->telefone}}</b></td>
+                            <td>Nome </td>
+                            <td><b>{{$catequizando->nomer}}</b></td>
                         </tr>
                         <tr>
-                            <td>Celular </td>
-                            <td><b>{{$catequizando->celular}}</b></td>
+                            <td>Nascimento </td>
+                            <td ><b>{{\Carbon\Carbon::parse($catequizando->nascimentor)->format('d/m/Y')}}</b></td>
                         </tr>
                         <tr>
-                            <td>Email </td>
-                            <td><b>{{$catequizando->email}}</b></td>
+                            <td>Casamento </td>
+                            <td><b>{{$catequizando->casamento}}</b></td>
+                        </tr>
+                        <tr>
+                            <td>Estado Civil </td>
+                            <td><b>{{$catequizando->estadoCivilResponsavel}}</b></td>
+                        </tr>
+                        <tr>
+                            <td>Padrinho </td>
+                            
+                            <td><b>{{$catequizando->padrinho}}</b></td>
+                        </tr>
+                        <tr>
+                            <td>Madrinha </td>
+                            <td><b>{{$catequizando->madrinha}}</b></td>
                         </tr>
                     </form>
                 </table>
             </fieldset>
 
+        </div>
         
     </div>
 
