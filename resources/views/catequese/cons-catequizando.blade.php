@@ -5,16 +5,16 @@
 <link rel='stylesheet' href='../style/main.css'>
 <link rel='stylesheet' href='../style/catequese/cons-catequizando.css'>
 
-    <div class="mt-3 mx-5 justify-content-center">
+    <div class="mx-5">
 
-        <div class="row">
+        <div class="row justify-content-center align-center">
             
-            <fieldset class='col-5 bg-dark text-light mx-3  p-2 rounded-lg '>
+            <fieldset class='col-4 bg-dark text-light mx-3 p-2 rounded  '>
                 
                 <legend>Catequizando<img src="/img/alterar.png" alt="" width="25px" height="25px" id="alterarDadosImg"
                     data-toggle="modal" data-target="#altera-dados" 
                     style="cursor:pointer"></legend>
-                <table class='table table-dark table-borderless table-sm' id="dadosTable">
+                <table class='table table-dark table-borderless table-sm justify-content-between' id="dadosTable">
                         <tr>
                             <td>Nome:</td>
                             <td><strong>{{$catequizando->nomec}} </strong></td>
@@ -50,7 +50,7 @@
                 </table>
             </fieldset>
 
-            <fieldset class="col-5 bg-dark text-light mx-3  p-2 rounded" style="overflow-x: scroll;">
+            <fieldset class="col-4 bg-dark text-light mx-3  p-2 rounded" style="overflow-x: scroll;">
                 <legend>Contato 
                     <img src="/img/alterar.png" alt="" width="25px" height="25px"
                     data-toggle="modal" data-target="#altera-contato"></legend>
@@ -72,9 +72,9 @@
             
         </div>
         
-        <div class="row">
+        <div class="row justify-content-center">
             
-            <fieldset class="col-5 bg-dark text-light mx-3  p-2 rounded ">
+            <fieldset class="col-4 bg-dark text-light mx-3 p-2 rounded ">
                 <legend>Logradouro
                     <img src="/img/alterar.png" alt="" width="25px" height="25px"
                     id="alterarEnderecoImg" data-toggle="modal" data-target="#altera-endereco" >
@@ -124,7 +124,7 @@
                 </table>
             </fieldset>
 
-            <fieldset class="col-5 bg-dark text-light mx-3 p-2 rounded " >
+            <fieldset class="col-4 bg-dark text-light mx-3 p-2 rounded " >
                 <legend>Responsável 
                     <img src="/img/alterar.png" alt="" width="25px" height="25px" id="alterarResponsavelImg"
                     data-toggle="modal"  data-target="#altera-responsavel">

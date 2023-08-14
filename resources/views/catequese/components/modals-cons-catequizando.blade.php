@@ -29,12 +29,15 @@
       <div class="accordion " id="accordionExample">
           <div class="card bg-dark">
             <div class="card-header" id="headingOne">
-              <h2 class="mb-0">
-                <button class="btn btn-link  w-100 btn-lg text-light" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                  Faltas totais
-                </button>
+              <h2 class="text-light text-lg">
+                Faltas
               </h2>
             </div>
+            <h2 class="mb-0">
+              <button class="btn btn-link  w-100 btn-lg text-light" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Faltas totais
+              </button>
+            </h2>
         
             <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
               <div class="card-body">

@@ -1,14 +1,15 @@
 <aside class="d-block pr-1 position-fixed p-3 text-white bg-dark" style="width: 250px; height:100%">
     {{-- class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark  " --}}
 
-    <ul class=" nav nav-pills " id="sidebar-options">
+    <ul class=" nav nav-pills" id="sidebar-options">
 
         <li class="nav-item mt-2 mb-5 ">
 
             <a class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none
             navbar-brand pr-5" href="/">
                 <img src="/img/login.jpg" class="pr-1" id="logo-header" alt="">
-                SSAP</a>
+                SSAP
+            </a>
         </li>
 
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">

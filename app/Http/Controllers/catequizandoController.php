@@ -2,15 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Contracts\EnderecoInterface;
 use App\Http\Controllers\Controller;
-use App\Models\catequistas;
 use Illuminate\Http\Request;
 use App\Models\catequizandos;
 use App\Models\contato;
 use App\Models\responsavel;
 use App\Models\endereco;
-use App\Repositories\Catequizando;
 
 class catequizandoController extends Controller
 {

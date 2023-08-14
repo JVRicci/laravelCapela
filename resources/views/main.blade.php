@@ -22,7 +22,7 @@
     @guest
 
     <div class="bg-dark">
-        <strong>Você não está autenticado</strong>
+        <strong class="text-light">Você não está autenticado</strong>
         <a href="{{ route('login') }}" id='link_login'>Logar</a>
     </div>
 
@@ -30,7 +30,7 @@
 
     @auth
 
-    <div class="row" style="height:100vh">
+    <div class="row">
         
         <div class="col-2 ">    
             @include('components.header')
