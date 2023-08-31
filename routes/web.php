@@ -16,6 +16,7 @@ Route::prefix('/cons-catequese')->group(function(){
     route::GET('/','catequeseController@index');
     Route::GET('/search-salas-catequese','catequeseController@search_catequizandos');
     Route::GET('/search-catequizandos/','catequeseController@search_cons_catequizando');
+    Route::DELETE('/deleteTurma','catequeseController@excludeTurma')->name('deleteTurma');
 });
 
 

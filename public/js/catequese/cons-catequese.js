@@ -6,9 +6,10 @@ $(document).ready(($)=>{
     var salasTable = $('#salasTable tbody')
     var catequizandoModalTable = $('#searchCatequizandoModalTable tbody')
 
-
     function pesquisaSala(){
-        event.preventDefault()
+        
+        var loading = $('.loading');
+
         $.ajax({
             url:'cons-catequese/search-salas-catequese',
             type: 'GET',
@@ -31,15 +32,21 @@ $(document).ready(($)=>{
                                         '<a href="/cons-turma/id='+i.id+'">'+i.nome+''+
                                     ' </a>'+
                                     '</td>'+
+                                    ' <td>'+
+                                    '<button class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" onClick="loadModalDelete('+i.id+') ">Excluir</button>'+
+                                    '</td>'+
 
                                 '</tr>'
                             );
                     })
+                    loading.fadeOut('200')
                     salasTable.html(newTableSalas);
+
                 }
-            }
+            },
         })
     }
+
 
     function pesquisaCatequisandos (){
         event.preventDefault();
@@ -114,16 +121,45 @@ $(document).ready(($)=>{
             data: formResponse,
             dataType: 'JSON',
             success: (data) => {
-                alert('Catequista cadastrado com sucesso'+data);
+                alert('Catequista cadastrado com sucesso');
+                console.log(data)
             }
-          });
+        });
 
+        // $('#modal-cad-turmas').removeClass('show')
+        pesquisaSala()
     });
 
+    $('#deleteTurmaForm').submit(()=>{
+        event.preventDefault()
+        const formResponse = $('#deleteTurmaForm').serialize()
 
+        $.ajax({
+            type:"DELETE",
+            url: $('#deleteTurmaForm').attr('action'),
+            dataType: 'JSON',
+            data: formResponse,
+            success:()=>{
+                alert('Turma deletada com sucesso')
+            }
+        })
 
+        pesquisaSala()
 
+    })
+
+    pesquisaSala()
+    
     $("#anoCatequeseCombo").on('input',()=>pesquisaSala())
     $('#searchCatequizandoModalTxt').on('input',()=>pesquisaCatequisandos())
 
 })
+
+
+function loadModalDelete(id){
+    $('#deleteModalTitle').html(`Excluir turma ${id}`)
+    $('#deleteTurmaText').val(id)
+    
+    $('#deleteTurmaForm').attr('action').replace('/0', `/${id}` )
+
+}

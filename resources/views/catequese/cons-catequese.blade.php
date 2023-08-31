@@ -2,11 +2,6 @@
 @section('title','Consultar Catequese')
 @section('content')
 
-<link rel="stylesheet" href="style/catequese/cons-catequese.css">
-
-<script src="/js/catequese/cons-catequese.js"></script>
-<script src="/js/cadastro-masks.js"></script>
-
         <div class="row justify-content-center" >
             <div class="col-10">
                 <div class="form-group bg-dark rounded-lg py-2 mt-5" id="turmas-div">
@@ -20,12 +15,11 @@
                                     <select id="anoCatequeseCombo"  class="form-control input-sm">
                                         <option value="">Todos os anos</option>
                                         @foreach($anos as $a)
-                                        <option value="{{$a->id}}">{{$a->ano}}</option>
+                                            <option value="{{$a->id}}">{{$a->ano}}</option>
                                         @endforeach
                                     </select>
             
                             </fieldset>
-            
             
                                 <fieldset class="d-flex flex-row p-2 border border-secondary rounded-lg" alt="Pesquisar">
                                     
@@ -67,30 +61,15 @@
                                 <td>Formação</td>
                                 <td>Dia do encontro</td>
                                 <td>Catequista</td>
-                                <td>Excluir</td>
                             </tr>
                         </thead>
                         <tbody class="tbody">
-
-                            @foreach($turmas as $t)
-                            <a href="/cons-turma/id={{$t->id}}">
-                                <tr>
-                                    <td>{{$t->id}}</td>
-                                    <td>{{$t->formacao}}</td>
-                                    <td>{{$t->diaEncontro}}</td>
-                                    <td>
-                                        <a href="/cons-turma/id={{$t->id}}">
-                                            {{$t->nome}}
-                                        </a>
-                                    </td>
-                                    
-                                    <td><img src="../img/lixeira.png" alt="Excluir" width="35"></td>
-
-                                </tr>
-                            </a>
-                            @endforeach
                         </tbody>
                     </table>
+                    <div class='loading'>
+                        <p>Carregando...</p>
+                    </div>
+                    {{-- Div responsável pelo efeito de loading antes de carregar a query --}}
                 </div>
 
             </div>
@@ -99,6 +78,12 @@
     <!-- Fim das Tabelas de turmas e catequisandos -->
 
 
-        @include('catequese.components.modals-cons-catequese')
+    @include('catequese.components.modals-cons-catequese')
 
 @endsection
+
+@push('head')
+    <link rel="stylesheet" href="style/catequese/cons-catequese.css">
+    <script src="./js/catequese/cons-catequese.js"></script>
+    <script src="./js/cadastro-masks.js"></script>
+@endpush

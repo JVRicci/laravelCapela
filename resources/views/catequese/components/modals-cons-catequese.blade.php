@@ -47,8 +47,6 @@
                                 </div>
                             </div>
 
-
-
                             <div class="row  my-2 ">
                                 <div class="col-6">
                                     <label for="padrinhoTxt">Padrinho</label>
@@ -265,7 +263,7 @@
                                     <select name="catequistaCombo" class="form-control" required>
                                         <option value="">Selecione</option>
                                         @foreach ($catequistas as $c)
-                                        <option value="{{$c->nome}}">{{$c->nome}}</option>
+                                        <option value="{{$c->id}}">{{$c->nome}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -291,7 +289,7 @@
                                     <select class="form-control" name="formacaoCombo" required>
                                         <option value="">Selecione</option>
                                         @foreach($anos as $a)
-                                        <option value="{{$a->id}}">{{$a->ano}}</option>
+                                            <option value="{{$a->ano}}">{{$a->ano}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -362,5 +360,34 @@
     <!-- Fim do modal de Catequizandos-->
 
     <!-- Modal Excluir -->
+
+   
+    
+    <!-- Modal -->
+    <div class="modal fade " id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+        <div class="modal-content bg-dark ">
+            <div class="modal-header">
+            <h5 class="modal-title" id="deleteModalTitle">Deletar Turma</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            </div>
+            <div class="modal-body">
+                <p>
+                    <b>Deseja mesmo excluir</b> 
+                </p>
+            </div>
+            <div class="modal-footer">
+                <form action="{{Route("deleteTurma")}}" method="POST" id="deleteTurmaForm">
+                    @method('DELETE')
+                    @csrf
+                    <input type="hidden" id="deleteTurmaText" name="id" value="" />
+                    <input type="submit" class="btn btn-danger" value="Excluir" />
+                </form>
+            </div>
+        </div>
+        </div>
+    </div>
 
     <!-- Fim Modal Excluir -->

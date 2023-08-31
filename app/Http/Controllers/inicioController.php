@@ -16,8 +16,6 @@ use App\Models\faltas;
 use App\Models\responsavel;
 use App\Models\turmas;
 
-
-
 use Illuminate\Http\Request;
 
 class inicioController extends Controller

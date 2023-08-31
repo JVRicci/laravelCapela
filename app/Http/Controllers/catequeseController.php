@@ -44,7 +44,9 @@ class catequeseController extends Controller
         ->select('turmas.id as id','turmas.diaEncontro as diaEncontro','turmas.formacao as formacao',
         'catequistas.nome as nome', 'catequistas.ativo as ativo')
         ->where('formacao','like','%'.$request->anoCatequeseCombo.'%')->get();
-
+        
+        
+        // dd($request->anoCatequeseCombo);
 
         return response()->json($turmas);
     
@@ -89,13 +91,18 @@ class catequeseController extends Controller
         catequizandos::where('id',$request->catequizandoTxt)->
         update(['idTurma'=>$request->idTxt,]);
         
+        faltas::create([
+            'idCatequizando'=>$request->catequizandoTxt,
+            'faltasCatequese'=>0,
+            'faltasMissa'=> 0,
+            'estado' =>'Ativo'
+        ]);
         return back();
     }
 
     //Ao acessar a turma pela view de pesquisa, é chamada essa função pela rota
     public function cons_turma(){
         $id = request('id');
-
 
         $turma = DB::table('turmas')
         ->join('catequistas', 'catequistas.id','=','turmas.idCatequista')
@@ -188,9 +195,13 @@ class catequeseController extends Controller
 
     //alterações
     public function removerCateqTurma(request $request){
+
+        $excluirFaltasCatequizando = faltas::where('idCatequizando', $request->idRemover)
+            ->where('faltasCatequese', '!=' , 0)
+            ->delete();
+
         catequizandos::where("id",'=',$request->idRemover)->update([
             'idTurma'=>0,
-
         ]);
 
         return back();
@@ -204,16 +215,37 @@ class catequeseController extends Controller
 
         return back();
     }
+
+    //Excluir Turmas
+    public function excludeTurma(Request $req){
+
+        $id = $req->id;
+
+        $catequizandosDessaSala = catequizandos::select('id')->where('idTurma', $id)->get();
+        
+        foreach ($catequizandosDessaSala as  $catequizando) {
+
+            $excluirFaltasCatequizando = faltas::where('idCatequizando', $catequizando->id )
+            ->where('faltasCatequese', '!=' , 0)
+            ->delete();
+            $atualizaSalaCatequizando = catequizandos::where("id", $catequizando->id)->update(['idTurma'=>0]);
+
+        }
+
+        $deleteTurma = turmas::where('id', $id)->delete();
+        return $deleteTurma;
+
+    }
     
     //Cadastros
     public function cad_turma(request $request){
 
-        turmas::create([
+        $query = turmas::create([
             'idCatequista'=>$request->catequistaCombo,
             'diaEncontro'=>$request->diaEncontroCombo,
             'formacao'=>$request->formacaoCombo,
         ]);
-        return back();
+        return response()->json($query);
     }
 
     public function cad_catequista(request $request){

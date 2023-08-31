@@ -2,8 +2,6 @@
 @section('title','Catequizando')
 @section('content')
 
-<link rel='stylesheet' href='../style/main.css'>
-<link rel='stylesheet' href='../style/catequese/cons-catequizando.css'>
 
     <div class="mx-5">
 
@@ -165,6 +163,13 @@
     </div>
 
     @include('catequese.components.modals-cons-catequizando')
-    <script src='/js/catequese/cons-catequizando.js'></script>
     
 @endsection
+
+@push('head')
+
+<link rel='stylesheet' href='../style/main.css'>
+<link rel='stylesheet' href='../style/catequese/cons-catequizando.css'>
+<script src='/js/catequese/cons-catequizando.js'></script>
+
+@endpush

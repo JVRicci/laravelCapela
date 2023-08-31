@@ -33,7 +33,7 @@
                     
                 </div>
                 <div class="modal-footer">
-                <input type="submit" class="btn btn-secondary" value="Cadastrar" >
+                <input type="submit" class="btn btn-secondary"  value="Cadastrar" >
                 </div>
             </form>
       </div>

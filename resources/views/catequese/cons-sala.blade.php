@@ -195,7 +195,7 @@
 @include('catequese.components.modals-cons-sala')
 
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src='/js/catequese/cons-turma.js'></script>
 
 @endsection
