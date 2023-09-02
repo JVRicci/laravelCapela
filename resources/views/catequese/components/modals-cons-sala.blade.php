@@ -10,22 +10,33 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-            <form action="{{route('registrar-cat-turma')}}" method="POST">
+            <form action="{{route('registrar-cat-turma')}}" id="registraCatequizandoTurmaForm" method="POST">
                 @csrf
                 <div class="modal-body">
                         <div id="dados-catequizando-div">
                                 
                             <div class="row">
-                                <div class="col-8">
+                                <div class="col-12">
                                     <input type="hidden" name="idTxt" value="{{request('id')}}">
-                                    <label for="nomeTxt">Nome</label>
-                                    <select class="form-control" name="catequizandoTxt" required>
 
-                                    @foreach ($catSemSala as $cs)
-                                        <option value="{{$cs->id}}"> {{$cs->nome}}</option>
-                                    @endforeach
-
-                                    </select>
+                                    <table class="table table-dark">
+                                      @foreach ($catSemSala as $cs)
+                                        <tr>
+                                          <td>
+                                            <input type="checkbox" class="form-control" value="{{$cs->id}}" name="semSalaCombo[{{$cs->id}}]">
+                                          </td>
+                                          <td>
+                                            <label for="{{$cs->id}}"> {{$cs->nome}}</label>
+                                          </td>
+                                          <td>
+                                            @if($cs->idTurma != 0)
+                                              <b>Possui sala</b>
+                                            @endif
+                                          </td>
+                                        </tr>
+                                      @endforeach
+                                        
+                                    </table>
                                 </div>
                                 
                             </div>
@@ -168,7 +179,8 @@
           </button>
         </div>
         <div class="modal-body" >
-        <form method="post" action="/excluirEncontro">
+        <form method="post" action="/excluirEncontro" id="excluirEncontroForm">
+            @method('delete')
             @csrf
                 <input type="hidden" id="idRemoverEncontro" name="idRemoverEncontro">
                 <h6>Deseja mesmo remover esse encontro?</h6>

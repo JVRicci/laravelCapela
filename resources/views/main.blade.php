@@ -20,17 +20,6 @@
 
 <body >
 
-
-    @guest
-
-    <div class="bg-dark">
-        <strong class="text-light">Você não está autenticado</strong>
-        <a href="{{ route('login') }}" id='link_login'>Logar</a>
-    </div>
-
-    @endguest
-
-
     @auth
 
     <div class="row">

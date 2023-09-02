@@ -62,9 +62,9 @@ class catequeseController extends Controller
     }
     
     //Consulta de catequizando na barra de pesquisa da view da sala
-    public function search_catequizando_turma(Request $request){
-        $id = request('id');
-        $nome = request('catequizandoTxt');
+    public function search_catequizando_turma(Request $req){
+        (int)$id = $req->id;
+        (string)$nome = $req->catequizandoTxt;
 
         $query = DB::table('catequizandos')
         ->join('faltas', 'faltas.idcatequizando','=','catequizandos.id')
@@ -74,10 +74,10 @@ class catequeseController extends Controller
         ->where('idTurma','=',$id)
         ->where('nome', 'like', '%'.$nome.'%') //adcionar and clause para like
         ->get()->unique('nome');
+        
+        $catequizandos = [];
 
-         $catequizandos = [];
-
-         foreach ($query as $q)
+        foreach ($query as $q)
             array_push($catequizandos,$q);
 
         return response()->json($catequizandos);
@@ -85,19 +85,26 @@ class catequeseController extends Controller
     }
 
     //Altera a sala do catequizando. Quando se coloca o catequizando na turma, é chamado essa função
-    public function cad_catequizando_turma(request $request) {
-        $id = request('id');
+    public function cad_catequizando_turma(Request $req) {
+        $semSalaCombo = $req->semSalaCombo;
         
-        catequizandos::where('id',$request->catequizandoTxt)->
-        update(['idTurma'=>$request->idTxt,]);
-        
-        faltas::create([
-            'idCatequizando'=>$request->catequizandoTxt,
-            'faltasCatequese'=>0,
-            'faltasMissa'=> 0,
-            'estado' =>'Ativo'
-        ]);
-        return back();
+        forEach($semSalaCombo as $id){
+            
+            catequizandos::where('id',$id)->
+            update(['idTurma'=>$req->idTxt,]);
+
+            faltas::where('idCatequizando',$id)->delete();
+            
+            faltas::create([
+                'idCatequizando'=>$id,
+                'faltasCatequese'=>0,
+                'faltasMissa'=> 0,
+                'estado' =>'Ativo'
+            ]);
+        }
+
+
+        return 1;
     }
 
     //Ao acessar a turma pela view de pesquisa, é chamada essa função pela rota
@@ -125,7 +132,7 @@ class catequeseController extends Controller
 
         
         $catSemSala = DB::table('catequizandos')->
-        select('catequizandos.id as id','catequizandos.nome as nome')->where('idTurma','!=',$id)->get();
+        select('catequizandos.id as id','catequizandos.nome as nome', 'catequizandos.idTurma as idTurma')->where('idTurma','!=',$id)->get();
 
 
         return view('catequese/cons-sala', ['turma'=>$turma, 'catequizandos'=>$catequizandos, 'catSemSala'=>$catSemSala,
@@ -133,8 +140,8 @@ class catequeseController extends Controller
     }
 
     //função responsavel pela tela de visualização do catequizando
-    public function cons_catequizando(){
-        $id = request('id');
+    public function cons_catequizando(Request $req){
+        $id = (int)$req->id;
 
         $catequizando = DB::table('catequizandos')->
         join('responsavels','responsavels.id','=','catequizandos.idResponsavel')->
@@ -150,7 +157,8 @@ class catequeseController extends Controller
         'turmas.formacao as turma')->
         where('catequizandos.id',$id)->first();
 
-
+        // dd(catequizandos::where("id", $id)->first());
+        
         $faltas = faltas::
         join('encontros','encontros.id','=','faltas.idEncontro')->
         where('idCatequizando',$id)->get();
@@ -213,7 +221,7 @@ class catequeseController extends Controller
         faltas::where('idEncontro',$request->idRemoverEncontro)->delete();
         encontros::where('id',$request->idRemoverEncontro)->delete();
 
-        return back();
+        return 1;
     }
 
     //Excluir Turmas

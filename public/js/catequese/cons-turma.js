@@ -56,6 +56,7 @@ $(document).ready(($)=>{
                 )})
                 
                 $('#turma-tb tbody').html(tableQuery);
+                $('.close').click()
                 
             }
 
@@ -83,6 +84,7 @@ $(document).ready(($)=>{
                     '</tr>'
             )})
                 tabela.html(matriz)
+                $('.close').click()
             }
 
         })
@@ -110,13 +112,63 @@ $(document).ready(($)=>{
         })
     }
 
+    function registraCatequizandoTurma(){
+
+        if(!confirm('Essa seleção possui catequizandos que já pertencem a salas.\n Tem certeza que quer continuar?')){
+            event.preventDefault()
+
+        }
+        else{
+
+            const regisForm = $('#registraCatequizandoTurmaForm')
+
+            event.preventDefault();
+
+            $.ajax({
+                type:'POST',
+                url:regisForm.attr('action'),
+                data:regisForm.serialize(),
+                dataType: 'JSON',
+                success: (data) => {
+                    searchCatequizandoQuery();
+                    $('.close').click()
+                }
+            })
+            alert('Catequizandos registrados com sucesso')
+
+        }
+    }
+
+    function excluirEncontro(){
+        if(!confirm('Deseja mesmo excluir esse encontro?')){
+            event.preventDefault()
+        }
+        else{
+            event.preventDefault()
+            
+            const form = $('#excluirEncontroForm')
+
+            $.ajax({
+                type: 'POST',
+                url:form.attr('action'),
+                data: form.serialize(),
+                dataType : 'JSON',
+                success:(data)=>{
+                    alert('Encontro excluido com sucesso')
+                    $('.close').click()
+                }
+
+            })
+        }
+    }
     
 
     $('#catequizandoTxt').on('input',()=>searchCatequizandoQuery())
     $('#alter-cateq-btn').click(()=>alterarFaltas())
     $('#registrarEncontroForm').submit(()=>registrarEncontro())
     $('#searchCatequizandoForm').submit(()=>{event.preventDefault();})
-    
+    $('#registraCatequizandoTurmaForm').submit(()=>{registraCatequizandoTurma()})
+    $('#excluirEncontroForm').submit(()=>{excluirEncontro()})
 })
 
     var listaCateq = $('#turma-tb tbody')
@@ -268,13 +320,13 @@ $(document).ready(($)=>{
         if(nomeAtual.indexOf(elemento) != -1){
             result.push('<form action="/alterar-falta" method="post">'+
             '@crsf'+
-            "<td>"+[$(tr).find('td:eq(0)').html()]+"</td>"+
-            "<td>"+[$(tr).find('td:eq(1)').html()]+"</td>"+
-            "<td>"+[$(tr).find('td:eq(2)').html()]+"</td>"+
-            "<td>"+[$(tr).find('td:eq(3)').html()]+"</td>"+
-            "<td>"+[$(tr).find('td:eq(4)').html()]+"</td>"+
-            "<td>"+[$(tr).find('td:eq(5)').html()]+"</td>"+
-            "<td>"+[$(tr).find('td:eq(6)').html()]+"</td></tr>"+
+                "<td>"+[$(tr).find('td:eq(0)').html()]+"</td>"+
+                "<td>"+[$(tr).find('td:eq(1)').html()]+"</td>"+
+                "<td>"+[$(tr).find('td:eq(2)').html()]+"</td>"+
+                "<td>"+[$(tr).find('td:eq(3)').html()]+"</td>"+
+                "<td>"+[$(tr).find('td:eq(4)').html()]+"</td>"+
+                "<td>"+[$(tr).find('td:eq(5)').html()]+"</td>"+
+                "<td>"+[$(tr).find('td:eq(6)').html()]+"</td></tr>"+
             '</form>')
         }
     })

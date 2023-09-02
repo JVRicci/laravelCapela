@@ -332,6 +332,7 @@
                             <table class="table table-dark table-striped-columns" id="searchCatequizandoModalTable">
                                 <thead class='thead'>
                                     <tr>
+                                        <td></td>
                                         <td>ID</td>
                                         <td>Nome</td>
                                         <td>Responsavel</td>
@@ -340,9 +341,11 @@
                                 <tbody class="tbody">
                                     @foreach($catequizandos as $c)
                                     <tr>
+                                        <td><input type="checkbox" name="{{$c->id}}" id="" class="form-control"></td>
                                         <td>{{$c->id}}</td>
                                         <td>
-                                            <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
+                                            <a href="/cons-catequizando/id={{$c->id}}">
+                                                {{$c->nome}}
                                             </a>
                                         </td>
                                         <td>{{$c->responsavel}}</td>
@@ -363,7 +366,7 @@
 
    
     
-    <!-- Modal -->
+    <!-- Modal deletar sala de Catequese -->
     <div class="modal fade " id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
         <div class="modal-content bg-dark ">
