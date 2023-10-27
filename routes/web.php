@@ -42,6 +42,13 @@ Route::middleware([
             Route::POST('/atualizaContato', 'catequizandoController@updateContato')->name('updateContatoCatequizando');
         });
 
+        Route::prefix('/cons-dizimista')->group(function(){
+
+            Route::GET('/','dizimoController@search');    
+            Route::GET('/{search}','dizimoController@get_dizimistas');
+
+        });
+
         Route::get('/cons-eventos','eventosController@index');
 
         Route::GET('/cons-catequizando/id={id}','catequeseController@cons_catequizando');
@@ -71,7 +78,6 @@ Route::middleware([
         Route::POST('/cad-cat-turma','catequeseController@cad_catequizando_turma')->name('registrar-cat-turma');
         Route::POST('/cad-encontro','catequeseController@cad_encontro')->name('registrar-encontro');
 
-        Route::GET('/cons-dizimista','dizimoController@search');
         Route::POST('/update-dizimo','dizimoController@update_dizimo');
 
 

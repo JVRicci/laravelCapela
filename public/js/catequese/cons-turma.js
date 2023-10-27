@@ -1,3 +1,5 @@
+import '../libs/pagination'
+
 $(document).ready(($)=>{
 
     $('#encontroRow').click(()=>{

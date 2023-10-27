@@ -70,11 +70,12 @@ input [type="text"]{
     border-radius: 10px;
     box-shadow: 0 0px 3px;
     color:white;
-    position:relative;
-    align-items: center;
+    /* position:relative; */
+    /* align-items: center; */
+    /* max-height: vh; */
 }
 #dados-pessoais{
-    height:80%;
+    /* height:80%; */
     overflow-y: scroll;
 }
 #dados-contato, #dados-endereco{

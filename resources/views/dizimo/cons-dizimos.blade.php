@@ -15,10 +15,10 @@
 <div id="principal" class="container-fluid mt-3 pt-3 pb-3 ">
 
 
-    <div class="row justify-content-center ">
+    <div class="row justify-content-center  ">
 
         @foreach ($dizimista as $dizimista)
-        <div class="col-5 mr-3 pt-3" id="dados-dizimista">
+        <div class="col-5 mr-3 pt-3 " id="dados-dizimista">
             <div class="row" id="dados-btns">
                 <div class="col-4">
                     <button class="btn btn-primary" id="dados-btn">Dados</button>
@@ -33,7 +33,7 @@
             <hr>
             <div id="dados-pessoais">
                 <h6> {{$dizimista->nomed}} </h6>
-                <table id="tabela-dados" class="table table-dark table-lg">
+                <table id="tabela-dados" class="table table-dark table-sm">
 
                     <tr>
                         <td> CPF: </td>

@@ -15,6 +15,9 @@ class dizimoController extends Controller
         return view("\dizimo\cad-dizimista");
     
     }
+    public function search(){
+        return view ("dizimo.cons-dizimista");
+    }
 
     public function update_dizimista(request $request){
         //$id= (int) request('id');
@@ -159,11 +162,10 @@ class dizimoController extends Controller
         
     }
 
-    public function search(){
+    public function get_dizimistas(request $req){
 
-        $search = request('pesquisaTxt');
+        $search = $req->search;
 
-        if($search){
             $dizimista = DB::table('dizimistas')
             ->join('enderecos','enderecos.id','=','dizimistas.idEndereco')
             ->join('contatos', 'contatos.id','=','dizimistas.idContato')
@@ -171,20 +173,9 @@ class dizimoController extends Controller
             'enderecos.endereco as endereco',
             'contatos.telefone as telefone',
             'contatos.celular as celular')->where('nome','like','%'.$search.'%')->get();
-            
-        }
-        else{
-            $dizimista = DB::table('dizimistas')
-            ->join('enderecos','enderecos.id','=','dizimistas.idEndereco')
-            ->join('contatos', 'contatos.id','=','dizimistas.idContato')
-            ->select('dizimistas.id as id', 'dizimistas.nome as nome',
-            'enderecos.endereco as endereco',
-            'contatos.telefone as telefone',
-            'contatos.celular as celular')->get();
-            
-        }
         
-        return view('dizimo\cons-dizimista', ['dizimista'=>$dizimista] );
+        // return response()->json($dizimista);
+        return response()->json($dizimista);
     }
 
     public function store(request $request){
