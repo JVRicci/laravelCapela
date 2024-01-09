@@ -237,7 +237,7 @@
                                   </a>
                               </td>
                               <td class='ml-5'>
-                                <input type="checkbox" class="form-lg ml-3 mt-5" 
+                                <input type="checkbox" class="form-lg " 
                                 name="presencaCheck[{{$c->id}}]" value="{{$c->id}}" id="">
                               </td>
                           </tr>

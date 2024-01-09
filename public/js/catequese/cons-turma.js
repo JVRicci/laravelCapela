@@ -1,8 +1,4 @@
 $(document).ready(($) => {
-    $("#encontroRow").click(() => {
-        $("faltasRows").css("display", "block");
-    });
-
     function searchCatequizandoQuery() {
         event.preventDefault();
         const route = $("#searchCatequizandoForm").attr("action");
@@ -60,7 +56,7 @@ $(document).ready(($) => {
         });
     }
 
-    function searchEncontros(id) {
+    function searchEncontros(id = 0) {
         var tabela = $("#encontros-table-div table tbody");
         var matriz = [];
         $.ajax({
@@ -141,6 +137,8 @@ $(document).ready(($) => {
     }
 
     function excluirEncontro() {
+        const idTurma = $("#registrarEncontroForm input[name=turmaTxt]").val();
+
         if (!confirm("Deseja mesmo excluir esse encontro?")) {
             event.preventDefault();
         } else {
@@ -155,6 +153,7 @@ $(document).ready(($) => {
                 dataType: "JSON",
                 success: (data) => {
                     alert("Encontro excluido com sucesso");
+                    searchEncontros(idTurma);
                     $(".close").click();
                 },
             });
@@ -164,15 +163,12 @@ $(document).ready(($) => {
     $("#catequizandoTxt").on("input", () => searchCatequizandoQuery());
     $("#alter-cateq-btn").click(() => alterarFaltas());
     $("#registrarEncontroForm").submit(() => registrarEncontro());
-    $("#searchCatequizandoForm").submit(() => {
-        event.preventDefault();
-    });
-    $("#registraCatequizandoTurmaForm").submit(() => {
-        registraCatequizandoTurma();
-    });
-    $("#excluirEncontroForm").submit(() => {
-        excluirEncontro();
-    });
+    $("#searchCatequizandoForm").submit(() => event.preventDefault());
+    $("#excluirEncontroForm").submit(() => excluirEncontro());
+    $("#encontroRow").click(() => $("faltasRows").css("display", "block"));
+    $("#registraCatequizandoTurmaForm").submit(() =>
+        registraCatequizandoTurma()
+    );
 });
 
 var listaCateq = $("#turma-tb tbody");

@@ -218,9 +218,10 @@ class catequeseController extends Controller
     //Exclui encontro e faltas relacionadas
     public function delete_encontro(request $request){
         // faltas::where('idEncontro',$request->idRemoverEncontro)->update(['idEncontro'=>null]);
-        $faltas = faltas::where('idEncontro',$request->idRemoverEncontro)->delete();
-        encontros::where('id',$request->idRemoverEncontro)->delete();
-        // return;
+        faltas::where('idEncontro',$request->idRemoverEncontro)->delete();
+        $encontros = encontros::where('id',$request->idRemoverEncontro)->delete();
+
+        return $encontros;
     }
 
     //Excluir Turmas
