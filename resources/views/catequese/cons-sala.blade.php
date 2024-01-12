@@ -30,8 +30,6 @@
                     <td class="px-2">{{$turma->formacao}} - ({{$turma->ativo}})</td>
                 </tr>
             
-
-           
             </table>
             
         </fieldset>
@@ -64,7 +62,7 @@
 
             <div class="row p-3 justify-content-md-around ">
                 <button class="btn btn-primary " data-toggle="modal" data-target="#cad-encontro-modal">
-                Encontro
+                    Encontro
                 </button>
                 <button class="btn btn-warning " data-toggle="modal" data-target="#cad-catequizando-modal">
                     Catequizando
@@ -101,43 +99,43 @@
                     <tbody class="tbody ">
                         @foreach($catequizandos as $c)
                             <tr class="border-none">
-                                        <td>
-                                            <input type="hidden" name="idC"  value="{{$c->id}}">
-                                            {{$c->id}}
-                                        </td>
-                                        <td>
-                                            <a href="/cons-catequizando/id={{$c->id}}">{{$c->nome}}
-                                            </a>
-                                        </td>
+                                <td>
+                                    <input type="hidden" name="idC"  value="{{$c->id}}">
+                                    {{$c->id}}
+                                </td>
+                                <td>
+                                    <a href="/cons-catequizando/id={{$c->id}}" title="{{$c->nome}}">
+                                        {{$c->nome}}
+                                    </a>
+                                </td>
 
-                                        @if($c->faltaEncontro)
-                                        <td >
-                                            <h6 id="qtdEncTd">                                            
-                                                {{$c->faltaEncontro}}                                                
-                                            </h6>
+                                @if($c->faltaEncontro)
+                                    <td >
+                                        <h6 id="qtdEncTd">                                            
+                                            {{$c->faltaEncontro}}                                                
+                                        </h6>
+                                    </td>
+                                @else
+                                <td>
+                                    0
+                                </td>
+                                @endif
 
-                                        </td>
-                                        @else
-                                        <td>
-                                            0
-                                        </td>
-                                        @endif
+                                @if($c->faltaMissa)
+                                    <td>
+                                        <h6 id="qtdMisTd">{{$c->faltaMissa}}</h6>
+                                    </td>
+                                @else
+                                    <td>
+                                        0
+                                    </td>
+                                @endif
 
-                                        @if($c->faltaMissa)
-                                        <td>
-                                            <h6 id="qtdMisTd">{{$c->faltaMissa}}</h6>
-                                        </td>
-                                        @else
-                                        <td>
-                                            0
-                                        </td>
-                                        @endif
-
-                                        <td>{{$c->ativo}}</td>
-                                        
-                                <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando({{$c->id}})"
-                                data-toggle="modal" data-target="#remove-catequizando-modal" > Remover</button></td>
-                                
+                                <td>{{$c->ativo}}</td>
+                                    
+                            <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerCatequizando({{$c->id}})"
+                            data-toggle="modal" data-target="#remove-catequizando-modal" > Remover</button></td>
+                            
                             </tr>
                         @endforeach
                         
@@ -167,12 +165,15 @@
                     <tbody>
                         @foreach($encontros as $e)
                             <tr id='encontroRow' >
-                                <input type="hidden" name="" value="{{$e->id}}">
+                                <input type="hidden" value="{{$e->id}}">
+                                
                                 <td data-toggle="modal" data-target="#cons-encontro-modal"
-                                id="nomeDoEncontroTd" onclick="carregaFaltasEncontro({{$e->id}})"
+                                id="nomeDoEncontroTd" onclick="carregaFaltasEncontro({{$e->id}})" title="{{$e->descricao}}" 
                                 class="d-inline-block text-truncate" style="max-width: 150px;">{{$e->descricao}}</td>
+
                                 <td>{{\Carbon\Carbon::parse($e->diaEncontro)->format('d/m/Y')}}
                                 </td>
+
                                 <td><button class="btn btn-danger btn-sm" id="remov-cateq-btn" onclick="removerEncontro({{$e->id}})"
                                 data-toggle="modal" data-target="#remove-encontro-modal" >Excluir</button></td>
                             </tr>

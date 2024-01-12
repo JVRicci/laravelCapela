@@ -1,165 +1,177 @@
-'use strict'
+"use strict";
 
-$(document).ready(($)=>{
+$(document).ready(($) => {
+    var salasTable = $("#salasTable tbody");
+    var catequizandoModalTable = $("#searchCatequizandoModalTable tbody");
 
-
-    var salasTable = $('#salasTable tbody')
-    var catequizandoModalTable = $('#searchCatequizandoModalTable tbody')
-
-    function pesquisaSala(){
-        
-        var loading = $('.loading');
+    function pesquisaSala() {
+        var loading = $(".loading");
 
         $.ajax({
-            url:'cons-catequese/search-salas-catequese',
-            type: 'GET',
-            data:{
-                anoCatequeseCombo : $('#anoCatequeseCombo').val()
+            url: "cons-catequese/search-salas-catequese",
+            type: "GET",
+            data: {
+                anoCatequeseCombo: $("#anoCatequeseCombo").val(),
             },
-            success:(data)=>{
-                const newTableSalas = []
+            success: (data) => {
+                const newTableSalas = [];
 
-                if(data==null || data.length==0){
-                    alert('Nenhum registro encontrado');
-                }else{
-                    data.forEach((i)=>{
+                if (data == null || data.length == 0) {
+                    alert("Nenhum registro encontrado");
+                } else {
+                    data.forEach((i) => {
                         newTableSalas.push(
-                                '<tr>'+
-                                    '<td>'+i.id+'</td>'+
-                                    '<td>'+i.diaEncontro+'</td>'+
-                                    ' <td>'+i.formacao+'</td>'+
-                                    '<td>'+
-                                        '<a href="/cons-turma/id='+i.id+'">'+i.nome+''+
-                                    ' </a>'+
-                                    '</td>'+
-                                    ' <td>'+
-                                    '<button class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" onClick="loadModalDelete('+i.id+') ">Excluir</button>'+
-                                    '</td>'+
-
-                                '</tr>'
-                            );
-                    })
-                    loading.fadeOut('200')
+                            "<tr>" +
+                                "<td>" +
+                                i.id +
+                                "</td>" +
+                                "<td>" +
+                                i.diaEncontro +
+                                "</td>" +
+                                " <td>" +
+                                i.formacao +
+                                "</td>" +
+                                "<td>" +
+                                '<a href="/cons-turma/id=' +
+                                i.id +
+                                '">' +
+                                i.nome +
+                                "" +
+                                " </a>" +
+                                "</td>" +
+                                " <td>" +
+                                '<button class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" onClick="loadModalDelete(' +
+                                i.id +
+                                ') ">Excluir</button>' +
+                                "</td>" +
+                                "</tr>"
+                        );
+                    });
+                    loading.fadeOut("200");
                     salasTable.html(newTableSalas);
-
                 }
             },
-        })
+        });
     }
 
-
-    function pesquisaCatequisandos (){
+    function pesquisaCatequisandos() {
         event.preventDefault();
         $.ajax({
-            url:'cons-catequese/search-catequizandos',
-            type: 'GET',
-            data:{
-                nome : $('#searchCatequizandoModalTxt').val()
+            url: "cons-catequese/search-catequizandos",
+            type: "GET",
+            data: {
+                nome: $("#searchCatequizandoModalTxt").val(),
             },
-            dataType: 'json',
-            success: (data)=>{
-                const catequizandoTable = []
-                console.log($('#searchCatequizandoModalTxt').val(),data)
+            dataType: "json",
+            success: (data) => {
+                const catequizandoTable = [];
+                console.log($("#searchCatequizandoModalTxt").val(), data);
 
-                data.forEach((i)=>{
+                data.forEach((i) => {
                     catequizandoTable.push(
-                        '<tr>'+
-                            '<td>'+i.id+'</td>'+
-                            '<td>'+
-                                '<a href="/cons-turma/id='+i.id+'">'+i.nome+''+
-                            ' </a>'+
-                            '</td>'+
-                        ' <td>'+i.responsavel+'</td>'+
+                        "<tr>" +
+                            "<td>" +
+                            i.id +
+                            "</td>" +
+                            "<td>" +
+                            '<a href="/cons-turma/id=' +
+                            i.id +
+                            '">' +
+                            i.nome +
+                            "" +
+                            " </a>" +
+                            "</td>" +
+                            " <td>" +
+                            i.responsavel +
+                            "</td>" +
+                            "</tr>"
+                    );
+                });
 
-                        '</tr>'
-                    )
-                })
-
-                catequizandoModalTable.html(catequizandoTable)
-            }
-
-        })
-
+                catequizandoModalTable.html(catequizandoTable);
+            },
+        });
     }
 
-    $('#storeCatequizandoForm').submit(()=>{
+    function storeCatequizando() {
         event.preventDefault();
-        const formResponse = $('#storeCatequizandoForm').serialize()
+        const formResponse = $("#storeCatequizandoForm").serialize();
         $.ajax({
             type: "POST",
-            url: $('#storeCatequizandoForm').attr('action'),
+            url: $("#storeCatequizandoForm").attr("action"),
             data: formResponse,
-            dataType: 'JSON',
+            dataType: "JSON",
             success: (data) => {
-                alert('Catequizando cadastrado com sucesso');
-            }
-          });
-        
-    });
+                alert("Catequizando cadastrado com sucesso");
+                $(".close").click();
+            },
+        });
+    }
 
-    $('#storeCatequistaForm').submit(()=>{
+    function storeCatequista() {
         event.preventDefault();
-        const formResponse = $('#storeCatequistaForm').serialize()
+        const formResponse = $("#storeCatequistaForm").serialize();
         $.ajax({
             type: "POST",
-            url: $('#storeCatequistaForm').attr('action'),
+            url: $("#storeCatequistaForm").attr("action"),
             data: formResponse,
-            dataType: 'JSON',
+            dataType: "JSON",
             success: (data) => {
-                alert('Catequista cadastrado com sucesso');
-            }
-          });
+                alert("Catequista cadastrado com sucesso");
+                $(".close").click();
+            },
+        });
+    }
 
-    });
-
-    $('#storeTurmaForm').submit(()=>{
+    function storeTurma() {
         event.preventDefault();
-        const formResponse = $('#storeTurmaForm').serialize()
+        const formResponse = $("#storeTurmaForm").serialize();
         $.ajax({
             type: "POST",
-            url: $('#storeTurmaForm').attr('action'),
+            url: $("#storeTurmaForm").attr("action"),
             data: formResponse,
-            dataType: 'JSON',
+            dataType: "JSON",
             success: (data) => {
-                alert('Catequista cadastrado com sucesso');
-                console.log(data)
-            }
+                alert("Catequista cadastrado com sucesso");
+                $(".close").click();
+            },
         });
 
         // $('#modal-cad-turmas').removeClass('show')
-        pesquisaSala()
-    });
+        pesquisaSala();
+    }
 
-    $('#deleteTurmaForm').submit(()=>{
-        event.preventDefault()
-        const formResponse = $('#deleteTurmaForm').serialize()
+    function deleteTurma() {
+        event.preventDefault();
+        const formResponse = $("#deleteTurmaForm").serialize();
 
         $.ajax({
-            type:"DELETE",
-            url: $('#deleteTurmaForm').attr('action'),
-            dataType: 'JSON',
+            type: "DELETE",
+            url: $("#deleteTurmaForm").attr("action"),
+            dataType: "JSON",
             data: formResponse,
-            success:()=>{
-                alert('Turma deletada com sucesso')
-            }
-        })
+            success: () => {
+                alert("Turma deletada com sucesso");
+                $(".close").click();
+            },
+        });
 
-        pesquisaSala()
+        pesquisaSala();
+    }
 
-    })
+    $("#storeCatequizandoForm").submit(() => storeCatequizando());
+    $("#storeCatequistaForm").submit(() => storeCatequista());
+    $("#storeTurmaForm").submit(() => storeTurma());
+    $("#deleteTurmaForm").submit(() => deleteTurma());
+    $("#anoCatequeseCombo").on("input", () => pesquisaSala());
+    $("#searchCatequizandoModalTxt").on("input", () => pesquisaCatequisandos());
 
-    pesquisaSala()
-    
-    $("#anoCatequeseCombo").on('input',()=>pesquisaSala())
-    $('#searchCatequizandoModalTxt').on('input',()=>pesquisaCatequisandos())
+    pesquisaSala();
+});
 
-})
+function loadModalDelete(id) {
+    $("#deleteModalTitle").html(`Excluir turma ${id}`);
+    $("#deleteTurmaText").val(id);
 
-
-function loadModalDelete(id){
-    $('#deleteModalTitle').html(`Excluir turma ${id}`)
-    $('#deleteTurmaText').val(id)
-    
-    $('#deleteTurmaForm').attr('action').replace('/0', `/${id}` )
-
+    $("#deleteTurmaForm").attr("action").replace("/0", `/${id}`);
 }

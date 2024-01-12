@@ -153,6 +153,7 @@ $(document).ready(($) => {
                 success: (data) => {
                     alert("Encontro excluido com sucesso");
                     searchEncontros(idTurma);
+                    searchCatequizandoQuery();
                     $(".close").click();
                 },
             });

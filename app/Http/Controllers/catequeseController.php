@@ -16,6 +16,7 @@ use PhpParser\Node\Stmt\ElseIf_;
 
 class catequeseController extends Controller
 {
+    
     public function index(){
 
         $catequizandos = DB::table('catequizandos')
@@ -281,7 +282,7 @@ class catequeseController extends Controller
             
         ]);
 
-        return back();
+        return 200;
 
     }
 

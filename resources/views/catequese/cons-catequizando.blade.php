@@ -15,7 +15,7 @@
                 <table class='table table-dark table-borderless table-sm justify-content-between' id="dadosTable">
                         <tr>
                             <td>Nome:</td>
-                            <td><strong>{{$catequizando->nomec}} </strong></td>
+                            <td><strong title="{{$catequizando->nomec}}">{{$catequizando->nomec}} </strong></td>
                         </tr>
 
                         <tr >

@@ -1,4 +1,6 @@
-<aside class="d-block pr-1 position-fixed p-3 text-white bg-dark" style="width: 250px; height:100%">
+
+<aside class="d-flex pr-1 position-fixed p-3 text-white bg-dark justify-content-around"
+style="width: 250px; height:100%; z-index: 100;" id="conteudoNavbarSuportado">
     {{-- class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark  " --}}
 
     <ul class=" nav nav-pills" id="sidebar-options">
@@ -11,11 +13,6 @@
                 SSAP
             </a>
         </li>
-
-        
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
 
         <div class="mb-5">
 
@@ -62,9 +59,9 @@
                 </a>
             </li>
         </div>
-        <li class=>
-            <div class="dropdown mt-5 ">
-                <a href="#" class="nav-link d-flex flex-reverse align-items-center text-white text-decoration-none dropdown-toggle bg-dark" id="dropdownUser2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <li >
+            <div class="dropdown ">
+                <a href="#" class="nav-link d-flex flex-reverse align-items-center text-white text-decoration-none dropdown-toggle bg-dark " id="dropdownUser2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <img src="/img/user.jpg" class="pr-1" alt="" width="15px" height="15px">
                     <h6 class="ml-2">Usuário: <strong>{{Auth::user()->name }}</strong></h6>
                 </a>

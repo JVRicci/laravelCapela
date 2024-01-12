@@ -22,20 +22,23 @@
 
     @auth
 
-    <div class="row">
+    <div class="container-fluid">
         
-        <div class="col-2 ">    
-            @include('components.header')
-        </div>
-        
-        <div class="col-9 mx-5 ml-5 mt-5 container justify-content-center pb-lg-5">
+        <div class="row">
             
-            @yield('content')
+            <div class="col-2 ">    
+                @include('components.header')
+            </div>
             
-            {{-- @vite('resources/js/app.js') --}}
-            
-        </div>
+            <div class="col-9 mx-5 ml-5 mt-5 container ml-lg-5 justify-content-center ">
+                
+                @yield('content')
+                
+                {{-- @vite('resources/js/app.js') --}}
+                
+            </div>
 
+        </div>
     </div>
 
     
