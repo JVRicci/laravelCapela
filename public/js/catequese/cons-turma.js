@@ -102,22 +102,22 @@ $(document).ready(($) => {
             url: encontroFormUrl,
             dataType: "json",
             data: encontroFormData,
-            success: (data) => {
-                searchEncontros(idTurma);
+            success: () => {
+                alert("Encontro registrado com sucesso");
                 searchCatequizandoQuery();
+                searchEncontros(idTurma);
                 $(".close").click();
             },
         });
     }
 
     function registraCatequizandoTurma() {
+        event.preventDefault();
         if (
-            !confirm(
+            confirm(
                 "Essa seleção possui catequizandos que já pertencem a salas.\n Tem certeza que quer continuar?"
             )
         ) {
-            event.preventDefault();
-        } else {
             const regisForm = $("#registraCatequizandoTurmaForm");
 
             event.preventDefault();
@@ -137,13 +137,12 @@ $(document).ready(($) => {
     }
 
     function excluirEncontro() {
+        // Testar depois
+
         const idTurma = $("#registrarEncontroForm input[name=turmaTxt]").val();
+        event.preventDefault();
 
-        if (!confirm("Deseja mesmo excluir esse encontro?")) {
-            event.preventDefault();
-        } else {
-            event.preventDefault();
-
+        if (confirm("Deseja mesmo excluir esse encontro?")) {
             const form = $("#excluirEncontroForm");
 
             $.ajax({
@@ -160,12 +159,31 @@ $(document).ready(($) => {
         }
     }
 
+    function excluirCatequizando() {
+        event.preventDefault();
+
+        const form = $("#removeCatequizandoForm");
+
+        if (confirm("Deseja mesmo excluir esse catequizando?"))
+            $.ajax({
+                type: "POST",
+                url: form.attr("action"),
+                data: form.serialize(),
+                dataType: "JSON",
+                success: () => {
+                    alert("Catequizando excluido com sucesso.");
+                    searchCatequizandoQuery();
+                },
+            });
+    }
+
     $("#catequizandoTxt").on("input", () => searchCatequizandoQuery());
     $("#alter-cateq-btn").click(() => alterarFaltas());
     $("#registrarEncontroForm").submit(() => registrarEncontro());
     $("#searchCatequizandoForm").submit(() => event.preventDefault());
     $("#excluirEncontroForm").submit(() => excluirEncontro());
     $("#encontroRow").click(() => $("faltasRows").css("display", "block"));
+    $("#removeCatequizandoForm").submit(() => excluirCatequizando());
     $("#registraCatequizandoTurmaForm").submit(() =>
         registraCatequizandoTurma()
     );
@@ -361,6 +379,6 @@ function carregaFaltasEncontro(id) {
                 matriz.push("<tr>" + "<td>" + info.nome + "</td>" + "</tr>");
             });
             $("#faltasEncontroTable tbody").html(matriz);
-        })
-        .catch(alert("Erro ao carregar informações"));
+        });
+    // .catch(alert("Erro ao carregar informações"));
 }

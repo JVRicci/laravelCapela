@@ -212,7 +212,7 @@ class catequeseController extends Controller
             'idTurma'=>0,
         ]);
 
-        return back();
+        return 200;
     }
 
     //Exclui encontro e faltas relacionadas

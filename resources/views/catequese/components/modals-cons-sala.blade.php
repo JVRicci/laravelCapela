@@ -152,7 +152,8 @@
           </button>
         </div>
         <div class="modal-body" >
-        <form method="post" action="/removerCateqTurma">
+        <form method="post" action="{{route('removeCatequizando')}}" id="removeCatequizandoForm">
+            @method('delete')
             @csrf
                 <input type="hidden" id="idRemover" name="idRemover">
                 <h6>Deseja mesmo remover o catequizando dessa turma?</h6>
@@ -199,7 +200,7 @@
 
 <!-- Modal de cad-missa-->
 <div class="modal fade" id="cad-missa-modal" tabindex="-1" role="dialog" aria-labelledby="modal-cad-missa" aria-hidden="true">
-<div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+  <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
     <div class="modal-content bg-dark" >
       <div class="modal-header">
         <h5 class="modal-title" id="encontro-title-modal">Registrar Missa</h5>

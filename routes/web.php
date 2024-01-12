@@ -14,11 +14,11 @@ Route::middleware([
     ])->group(function () {
 
 
-        Route::get('/dashboard', 'inicioController@index')->name('dashboard');
-        Route::get('/cad-dizimista','dizimoController@index');
+        Route::GET('/dashboard', 'inicioController@index')->name('dashboard');
+        Route::GET('/cad-dizimista','dizimoController@index');
 
-        Route::get('/doacoes','doacoesController@search');
-        Route::get('/doacoesSearch','doacoesController@search_doacao');
+        Route::GET('/doacoes','doacoesController@search');
+        Route::GET('/doacoesSearch','doacoesController@search_doacao');
 
         Route::prefix('/cons-catequese')->group(function(){
             route::GET('/','catequeseController@index');
@@ -45,22 +45,18 @@ Route::middleware([
         Route::prefix('/cons-dizimista')->group(function(){
 
             Route::GET('/','dizimoController@search');    
-            Route::GET('/{search}','dizimoController@get_dizimistas');
+            Route::GET('/{search}','dizimoController@GET_dizimistas');
 
         });
 
-        Route::get('/cons-eventos','eventosController@index');
+        Route::GET('/cons-eventos','eventosController@index');
 
         Route::GET('/cons-catequizando/id={id}','catequeseController@cons_catequizando');
 
 
         Route::GET('/atualiza-dizimista/id={id}','dizimoController@atualiza_dizimista');
 
-
-
-
-        Route::POST('/removerCateqTurma','catequeseController@removerCateqTurma');
-
+        Route::DELETE('/removerCateqTurma','catequeseController@removerCateqTurma')->name('removeCatequizando');
 
         Route::POST('/cons-dizimista', 'dizimoController@store')->name('registrar-dizimista');
 
@@ -101,7 +97,7 @@ Route::middleware([
 
 
 
-        Route::get('/', function () {  return redirect('/login');});
+        Route::GET('/', function () {  return redirect('/login');});
 
         Route::GET('/registrar', function(){
             return view('auth/register');

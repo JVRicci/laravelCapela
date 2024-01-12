@@ -1,16 +1,16 @@
-:root{
+:root {
     /* --cor-secundaria--: rgb(49,49,49);
     --cor-primaria--: rgb(110, 110, 110); */
-    --cor-terciaria--: #343a40;
+    --cor-terciaria--: #343a40 !important;
 }
 
-body{
-
-  background:  #171a1d;
+body {
+    background: #171a1d;
+    /* background: #4b5157; */
 }
 
-img{
-  animation: surgir 1.5s ;
+img {
+    animation: surgir 1.5s;
 }
 
 /* Remove setas do input type number */
@@ -20,156 +20,138 @@ input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
 }
-input[type=number] {
-    -moz-appearance:textfield;
+input[type="number"] {
+    -moz-appearance: textfield;
 }
 
-
-header a:hover{
-  animation: mouseLinkHover .5s forwards;
+header a:hover {
+    animation: mouseLinkHover 0.5s forwards;
 }
 
-
-#logo-header{
-  width: 40px;
-  height: 35px;
+#logo-header {
+    width: 40px;
+    height: 35px;
 }
 
-#sidebar{
-  text-shadow: none;
-  
-  box-shadow: -2px 0 0 0 inset #67727d;
+#sidebar {
+    text-shadow: none;
+
+    box-shadow: -2px 0 0 0 inset #67727d;
 }
 
-#sidebar-options img{
-  width:40px;
-  height:40px;
-
+#sidebar-options img {
+    width: 40px;
+    height: 40px;
 }
 
-.dropdown-menu:hover{
-  background-color: var(--cor-primaria--)
+.dropdown-menu:hover {
+    background-color: var(--cor-primaria--);
 }
 
-
-thead{
-  
-  text-shadow:0 0 7px white;
+thead {
+    text-shadow: 0 0 7px white;
 }
-button{
-  text-shadow:0 0 7px white;
+button {
+    text-shadow: 0 0 7px white;
 }
 
-a, a:link{
+a,
+a:link {
     text-decoration: none;
     color: white;
 }
-a, a:hover{
+a,
+a:hover {
     color: white;
 }
 
-a:hover{
-  text-shadow:0 0 7px white;
+a:hover {
+    text-shadow: 0 0 7px white;
 }
 
-
-div{
-  animation:surgir .2s;
+div {
+    animation: surgir 0.2s;
 }
 .table {
-  border-radius: 5px;
+    border-radius: 5px;
 }
 
-p{
+p {
     color: white;
     margin-left: 10px;
     padding-left: 10px;
-    text-align:center;
-  }
+    text-align: center;
+}
 
-
-.dropdown-content{
-    display:none;
+.dropdown-content {
+    display: none;
     position: absolute;
     background-color: var(--cor-primaria--);
     padding: 12px 16px;
     z-index: 1;
 }
 
-.dropdown:hover .dropdown-content{
-    display:block;
+.dropdown:hover .dropdown-content {
+    display: block;
     animation: surgir 0.1s;
 }
 
-
-
-tbody tr:hover{
-  animation: destaque .3s forwards;
+tbody tr:hover {
+    animation: destaque 0.3s forwards;
 }
-
-
 
 ::-webkit-scrollbar {
     width: 15px;
-    
-  }
-  
-  /* Track */
-  ::-webkit-scrollbar-track {
-    border-radius: 10px;
+}
 
-    
-  }
-  
-  /* Handle */
-  ::-webkit-scrollbar-thumb {
-    background: var(--cor-secundaria--); 
+/* Track */
+::-webkit-scrollbar-track {
     border-radius: 10px;
-  }
-  
-  /* Handle on hover */
-  ::-webkit-scrollbar-thumb:hover {
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
     background: var(--cor-secundaria--);
-  }
+    border-radius: 10px;
+}
 
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cor-secundaria--);
+}
 
-  @keyframes iluminar{
-    from{
-      text-shadow:0 0 0px white;
+@keyframes iluminar {
+    from {
+        text-shadow: 0 0 0px white;
     }
-    to{
-      text-shadow:0 0 7px white;
-      
-      transform: translate();
+    to {
+        text-shadow: 0 0 7px white;
+
+        transform: translate();
     }
-  }
-
-  
-@keyframes destaque{
-  to{
-      color:rgb(255, 255, 255);
-      background-color: rgb(99, 99, 99);
-  }
 }
 
-@keyframes surgir{
-  from{
-    opacity: 0;
-  }
-  to{
-    opacity: 1;
-  }
+@keyframes destaque {
+    to {
+        color: rgb(255, 255, 255);
+        background-color: rgb(99, 99, 99);
+    }
 }
 
-
-@keyframes mouseLinkHover{
-  from {
-    
-    transform: scale(1, 1);
-  }
-  to{
-    
-    transform: scale(1.05, 1.05);
-  }
+@keyframes surgir {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
+@keyframes mouseLinkHover {
+    from {
+        transform: scale(1, 1);
+    }
+    to {
+        transform: scale(1.05, 1.05);
+    }
+}
