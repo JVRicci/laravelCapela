@@ -1,64 +1,201 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Capela — Sistema de Gestão Paroquial
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web para a gestão de uma capela/paróquia, desenvolvido em **Laravel 10**. Reúne em um só lugar o controle de dízimos, doações, contas, eventos e catequese.
 
-## About Laravel
+## Funcionalidades
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Módulo | O que faz |
+|---|---|
+| **Dízimo** | Cadastro e consulta de dizimistas e lançamento, edição e exclusão de dízimos |
+| **Doações** | Cadastro de doadores e registro, edição e exclusão de doações |
+| **Contas** | Cadastro, consulta, atualização e exclusão de contas |
+| **Eventos** | Cadastro e consulta de eventos |
+| **Catequese** | Turmas, catequistas, catequizandos (dados, endereço, responsável e contato), encontros e controle de faltas |
+| **Autenticação** | Login, cadastro, recuperação de senha, perfil e 2FA (via Jetstream/Fortify) |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Todas as telas do sistema exigem login. Depois de autenticar, o usuário vai para `/dashboard`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tecnologias
 
-## Learning Laravel
+- **Backend:** PHP 8.2, Laravel 10, Jetstream, Livewire 2, Sanctum
+- **Frontend:** Vite 2, Vue 3, Tailwind CSS, Bootstrap 5, jQuery, Alpine.js
+- **Banco de dados:** MariaDB 10.11 (compatível com MySQL)
+- **Ambiente:** Docker Compose (PHP + Apache, MariaDB, Node e phpMyAdmin)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Rodando com Docker (recomendado)
 
-## Laravel Sponsors
+### Pré-requisitos
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado **e aberto**. Espere aparecer *Engine running*.
+- Git
 
-### Premium Partners
+Você **não** precisa ter PHP, Composer, Node ou MySQL instalados na máquina: tudo roda dentro dos containers.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Serviços
 
-## Contributing
+| Serviço | Container | Endereço | Descrição |
+|---|---|---|---|
+| `app` | `capela-app` | http://localhost:8000 | Aplicação Laravel (PHP 8.2 + Apache) |
+| `node` | `capela-node` | http://localhost:5173 | Servidor do Vite (assets com hot reload) |
+| `db` | `capela-db` | `localhost:3307` | Banco MariaDB |
+| `phpmyadmin` | `capela-phpmyadmin` | http://localhost:8080 | Interface web para o banco |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Primeira execução
 
-## Code of Conduct
+```bash
+# 1. Crie o arquivo de ambiente
+cp .env.example .env          # no PowerShell: Copy-Item .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 2. Construa e suba os containers
+docker compose up -d --build
 
-## Security Vulnerabilities
+# 3. Instale as dependências PHP
+docker compose exec app composer install
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 4. Gere a chave da aplicação e o link do storage
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan storage:link
 
-## License
+# 5. Aplique as migrations que ainda não estiverem no dump
+docker compose exec app php artisan migrate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Depois disso, acesse **http://localhost:8000**.
+
+> **Sobre o banco de dados:** na **primeira** vez que o container `db` sobe, ele importa automaticamente o dump [`BANCO IMPORTADO/bancocapela.sql`](BANCO%20IMPORTADO/bancocapela.sql), com as tabelas e os dados. Os dados ficam guardados no volume `db-data` e continuam lá quando os containers são parados ou recriados.
+
+> **Sobre o frontend:** o container `node` roda `npm install` e `npm run dev` sozinho ao subir. A primeira vez pode demorar alguns minutos. Acompanhe com `docker compose logs -f node`.
+
+### Dia a dia
+
+```bash
+docker compose up -d        # sobe o ambiente
+docker compose stop         # para os containers (mantém tudo)
+docker compose down         # remove os containers (o banco continua no volume)
+docker compose ps           # status dos containers
+docker compose logs -f app  # logs de um serviço (app, db, node, phpmyadmin)
+```
+
+### Comandos úteis
+
+```bash
+# Artisan
+docker compose exec app php artisan migrate
+docker compose exec app php artisan route:list
+docker compose exec app php artisan tinker
+docker compose exec app php artisan optimize:clear   # limpa caches (config, rotas, views)
+
+# Composer
+docker compose exec app composer require vendor/pacote
+
+# NPM
+docker compose exec node npm install pacote
+docker compose exec node npm run build     # gera os assets de produção em public/build
+
+# Terminal dentro do container
+docker compose exec app bash
+
+# Cliente MySQL dentro do container do banco
+docker compose exec db mariadb -u root -proot bancocapela
+```
+
+### Acesso ao banco
+
+| | De dentro do Docker (Laravel) | Do Windows (DBeaver, HeidiSQL, Workbench...) |
+|---|---|---|
+| Host | `db` | `localhost` |
+| Porta | `3306` | `3307` |
+| Banco | `bancocapela` | `bancocapela` |
+| Usuário / senha | `capela` / `capela` | `capela` / `capela` ou `root` / `root` |
+
+A porta exposta no Windows é **3307** para não conflitar com um MySQL local (por exemplo, o do XAMPP).
+
+### Recriar o banco do zero
+
+Para descartar todos os dados e reimportar o dump original:
+
+```bash
+docker compose down -v      # -v apaga os volumes (banco e node_modules)
+docker compose up -d
+docker compose exec app php artisan migrate
+```
+
+> ⚠️ `down -v` apaga **definitivamente** os dados do banco. Se quiser guardar um backup antes:
+> ```bash
+> docker compose exec db mariadb-dump -u root -proot bancocapela > backup.sql
+> ```
+
+---
+
+## Acesso ao sistema
+
+O dump já traz usuários cadastrados. Se não lembrar a senha, você pode:
+
+- **Criar um novo usuário** em http://localhost:8000/register
+- **Redefinir a senha** de um usuário existente pelo Tinker:
+
+  ```bash
+  docker compose exec app php artisan tinker
+  >>> $u = App\Models\User::where('email', 'seu@email.com')->first();
+  >>> $u->password = Hash::make('nova-senha'); $u->save();
+  ```
+
+Como o `MAIL_MAILER=log`, os e-mails (por exemplo, o de recuperação de senha) não são enviados de verdade: eles ficam registrados em `storage/logs/laravel.log`.
+
+---
+
+## Estrutura do projeto
+
+```
+.
+├── app/
+│   ├── Http/Controllers/     # Controllers de cada módulo (dízimo, doações, catequese...)
+│   ├── Models/               # Models Eloquent
+│   └── Repositories/         # Repositórios
+├── BANCO IMPORTADO/          # Dump do banco importado automaticamente pelo Docker
+├── database/migrations/      # Migrations
+├── docker/
+│   ├── php/Dockerfile        # Imagem PHP 8.2 + Apache + Composer
+│   └── mysql/02-grants.sql   # Permissões do usuário do banco
+├── resources/
+│   ├── views/                # Telas Blade, separadas por módulo
+│   ├── js/ e css/            # Assets compilados pelo Vite
+├── routes/web.php            # Rotas da aplicação
+├── docker-compose.yml        # Definição dos serviços
+└── .env.example              # Modelo de variáveis de ambiente
+```
+
+---
+
+## Solução de problemas
+
+| Problema | Solução |
+|---|---|
+| `error during connect ... dockerDesktopLinuxEngine` | O Docker Desktop não está aberto. Abra-o e espere o *Engine running*. |
+| `Bind for 0.0.0.0:8000 failed: port is already allocated` | Outra aplicação está usando a porta. Pare essa aplicação ou troque a porta da esquerda em `docker-compose.yml` (ex.: `"8001:80"`). |
+| `Vite manifest not found` ou página sem estilo | O container `node` ainda está instalando dependências ou caiu. Veja `docker compose logs -f node`. |
+| `SQLSTATE[HY000] [2002] Connection refused` | O banco ainda está inicializando (importando o dump). Aguarde alguns segundos e confira `docker compose logs db`. |
+| `SQLSTATE[HY000] [1045] Access denied` | O volume do banco foi criado com outra configuração. Recrie com `docker compose down -v` e depois `docker compose up -d`. |
+| `No application encryption key has been specified` | Rode `docker compose exec app php artisan key:generate`. |
+| Alterei o `.env` e nada mudou | Rode `docker compose exec app php artisan optimize:clear`. |
+| Páginas lentas | Projetos dentro do OneDrive ou de pastas sincronizadas ficam lentos com Docker no Windows. Prefira uma pasta local, como `C:\dev\laravelCapela`. |
+
+---
+
+## Rodando sem Docker (XAMPP)
+
+Também é possível rodar com o XAMPP (PHP 8.2 + MySQL/MariaDB) e o Node instalados localmente:
+
+1. Inicie o MySQL pelo painel do XAMPP e importe `BANCO IMPORTADO/bancocapela.sql` pelo phpMyAdmin.
+2. Copie `.env.example` para `.env` e ajuste `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_USERNAME=root` e `DB_PASSWORD=`.
+3. Rode:
+   ```bash
+   composer install
+   npm install
+   php artisan key:generate
+   php artisan storage:link
+   php artisan migrate
+   ```
+4. Em dois terminais: `php artisan serve` e `npm run dev`. Acesse http://localhost:8000.

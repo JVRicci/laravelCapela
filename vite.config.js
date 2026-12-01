@@ -16,6 +16,13 @@ export default defineConfig({
             ],
         }),
     ],
+    // Necessário para o Vite rodar dentro do container Docker
+    server: {
+        host: '0.0.0.0',
+        port: 5173,
+        hmr: { host: 'localhost' },
+        watch: { usePolling: true }, // bind mount do Windows não propaga eventos de arquivo
+    },
     resolve: {
         alias:{
             vue: 'vue/dist/vue.esm-bundler.js'
