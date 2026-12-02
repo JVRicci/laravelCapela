@@ -6,6 +6,12 @@
  * building robust, powerful web applications using Vue and Laravel.
  */
 
+import './bootstrap';
+import Alpine from 'alpinejs';
+
+window.Alpine = Alpine;
+Alpine.start();
+
 require('./bootstrap');
 window.Vue = require('vue').default;
 

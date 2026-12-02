@@ -34,7 +34,7 @@ services:
 
   # Vite (assets com hot reload) -> http://localhost:5173
   node:
-    image: node:20
+    image: node:22
     container_name: capela-node
     working_dir: /var/www/html
     command: sh -c "npm install && npm run dev"
