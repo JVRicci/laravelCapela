@@ -32,18 +32,6 @@ services:
       timeout: 5s
       retries: 20
 
-  # Vite (assets com hot reload) -> http://localhost:5173
-  node:
-    image: node:22
-    container_name: capela-node
-    working_dir: /var/www/html
-    command: sh -c "npm install && npm run dev"
-    ports:
-      - "5173:5173"
-    volumes:
-      - ./:/var/www/html
-      - node-modules:/var/www/html/node_modules # node_modules fica no Linux, não no Windows
-
   # phpMyAdmin -> http://localhost:8080
   phpmyadmin:
     image: phpmyadmin:latest
@@ -59,4 +47,3 @@ services:
 
 volumes:
   db-data:
-  node-modules:

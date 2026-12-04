@@ -4,6 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\dizimosController;
 use App\Http\Controllers\doacoesController;
 use App\Http\Controllers\contasController;
+use Inertia\Inertia;
+
+Route::get("/teste-inertia", fn () => Inertia::render('TesteInertia', [
+    'mensagem' => 'Inertia + React + TypeScript funcionando!',
+]));
 
 
 
