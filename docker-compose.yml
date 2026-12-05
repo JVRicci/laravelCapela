@@ -12,25 +12,36 @@ services:
       db:
         condition: service_healthy
 
-  # Banco MariaDB (mesmo motor do XAMPP). O dump é importado na 1ª subida.
+  # Banco MariaDB (mesmo motor do XAMPP). O schema e os dados iniciais vêm das migrations e seeders.
   db:
     image: mariadb:10.11
     container_name: capela-db
     environment:
       MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: bancocapela
       MARIADB_USER: capela
       MARIADB_PASSWORD: capela
     ports:
       - "3307:3306" # 3307 no host para não conflitar com o MySQL do XAMPP
     volumes:
       - db-data:/var/lib/mysql
-      - "./BANCO IMPORTADO/bancocapela.sql:/docker-entrypoint-initdb.d/01-bancocapela.sql:ro"
-      - ./docker/mysql/02-grants.sql:/docker-entrypoint-initdb.d/02-grants.sql:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
       timeout: 5s
       retries: 20
+
+  # Vite (assets com hot reload) -> http://localhost:5173
+  node:
+    image: node:22
+    container_name: capela-node
+    user: "1000:1000"
+    working_dir: /var/www/html
+    command: sh -c "if [ ! -d node_modules ]; then npm install; fi && npm run dev"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/var/www/html
 
   # phpMyAdmin -> http://localhost:8080
   phpmyadmin:

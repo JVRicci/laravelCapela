@@ -29,8 +29,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('anoscatequese', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('anoscatequeses');
     }
 };

@@ -14,8 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('faltas', function (Blueprint $table) {
-            //
-            $table->foreignId('idEncontro')->references('id')->on('encontros')->default(NULL);
+            $table->foreignId('idEncontro')->nullable()->references('id')->on('encontros');
         });
     }
 
@@ -27,7 +26,8 @@ return new class extends Migration
     public function down()
     {
         Schema::table('faltas', function (Blueprint $table) {
-            //
+            $table->dropForeign(['idEncontro']);
+            $table->dropColumn('idEncontro');
         });
     }
 };

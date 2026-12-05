@@ -13,9 +13,8 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('encontros', function (Blueprint $table) {
-            $table->id()->onDelete('cascade')->change();
-        });
+        // Migration mantida por compatibilidade de histórico; o ON DELETE CASCADE
+        // da FK faltas.idEncontro já é aplicado em 2022_10_18_175005_alter_encontros.
     }
 
     /**
@@ -25,8 +24,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('encontros', function (Blueprint $table) {
-            //
-        });
+        //
     }
 };

@@ -27,7 +27,9 @@ return new class extends Migration
     public function down()
     {
         Schema::table('faltas', function (Blueprint $table) {
-            //
+            $table->dropForeign(['idCatequizando']);
+            $table->dropColumn('idCatequizando');
+            $table->integer('ifFalta')->nullable()->default(NULL);
         });
     }
 };

@@ -23,11 +23,7 @@ return new class extends Migration
             $table->integer('idTurma');
             $table->string('nome');
             $table->date('nascimento');
-            $table->integer('faltas')->nullable()->default(NULL);
             $table->string('ativo')->nullable()->default(NULL);
-            $table->string('turma')->nullable()->default(NULL);
-            $table->integer('faltaEncontro')->nullable()->default(NULL);
-            $table->integer('faltaMissa')->nullable()->default(NULL);
             $table->timestamps();
         });
     }

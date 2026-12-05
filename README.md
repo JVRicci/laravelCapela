@@ -58,13 +58,19 @@ docker compose exec app composer install
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan storage:link
 
-# 5. Aplique as migrations que ainda não estiverem no dump
-docker compose exec app php artisan migrate
+# 5. Crie as tabelas e popule os dados iniciais
+docker compose exec app php artisan migrate --seed
+```
+
+Ou, se preferir rodar tudo em um único comando via `Makefile`:
+
+```bash
+make setup
 ```
 
 Depois disso, acesse **http://localhost:8000**.
 
-> **Sobre o banco de dados:** na **primeira** vez que o container `db` sobe, ele importa automaticamente o dump [`BANCO IMPORTADO/bancocapela.sql`](BANCO%20IMPORTADO/bancocapela.sql), com as tabelas e os dados. Os dados ficam guardados no volume `db-data` e continuam lá quando os containers são parados ou recriados.
+> **Sobre o banco de dados:** na **primeira** vez que o container `db` sobe, o MariaDB cria automaticamente o banco `bancocapela` e o usuário `capela`. As tabelas e os dados iniciais (como os anos de catequese e o usuário padrão de desenvolvimento) são criados via `php artisan migrate --seed`. Os dados ficam guardados no volume `db-data` e continuam lá quando os containers são parados ou recriados.
 
 > **Sobre o frontend:** o container `node` roda `npm install` e `npm run dev` sozinho ao subir. A primeira vez pode demorar alguns minutos. Acompanhe com `docker compose logs -f node`.
 
@@ -114,15 +120,19 @@ A porta exposta no Windows é **3307** para não conflitar com um MySQL local (p
 
 ### Recriar o banco do zero
 
-Para descartar todos os dados e reimportar o dump original:
+Para descartar todos os dados e recriar as tabelas e dados iniciais:
 
 ```bash
-docker compose down -v      # -v apaga os volumes (banco e node_modules)
-docker compose up -d
-docker compose exec app php artisan migrate
+docker compose exec app php artisan migrate:fresh --seed
 ```
 
-> ⚠️ `down -v` apaga **definitivamente** os dados do banco. Se quiser guardar um backup antes:
+Ou via `Makefile`:
+
+```bash
+make fresh
+```
+
+> ⚠️ `migrate:fresh` apaga **definitivamente** todos os dados do banco. Se quiser guardar um backup antes:
 > ```bash
 > docker compose exec db mariadb-dump -u root -proot bancocapela > backup.sql
 > ```
@@ -131,7 +141,12 @@ docker compose exec app php artisan migrate
 
 ## Acesso ao sistema
 
-O dump já traz usuários cadastrados. Se não lembrar a senha, você pode:
+Em ambiente local (`APP_ENV=local`), o comando `php artisan migrate --seed` cria automaticamente um usuário padrão:
+
+- **E-mail:** `admin@capela.local`
+- **Senha:** `password`
+
+Você também pode:
 
 - **Criar um novo usuário** em http://localhost:8000/register
 - **Redefinir a senha** de um usuário existente pelo Tinker:
@@ -154,11 +169,11 @@ Como o `MAIL_MAILER=log`, os e-mails (por exemplo, o de recuperação de senha) 
 │   ├── Http/Controllers/     # Controllers de cada módulo (dízimo, doações, catequese...)
 │   ├── Models/               # Models Eloquent
 │   └── Repositories/         # Repositórios
-├── BANCO IMPORTADO/          # Dump do banco importado automaticamente pelo Docker
-├── database/migrations/      # Migrations
+├── database/
+│   ├── migrations/           # Migrations
+│   └── seeders/              # Seeders (anos de catequese e usuário inicial de dev)
 ├── docker/
-│   ├── php/Dockerfile        # Imagem PHP 8.2 + Apache + Composer
-│   └── mysql/02-grants.sql   # Permissões do usuário do banco
+│   └── php/Dockerfile        # Imagem PHP 8.2 + Apache + Composer
 ├── resources/
 │   ├── views/                # Telas Blade, separadas por módulo
 │   ├── js/ e css/            # Assets compilados pelo Vite
@@ -188,7 +203,7 @@ Como o `MAIL_MAILER=log`, os e-mails (por exemplo, o de recuperação de senha) 
 
 Também é possível rodar com o XAMPP (PHP 8.2 + MySQL/MariaDB) e o Node instalados localmente:
 
-1. Inicie o MySQL pelo painel do XAMPP e importe `BANCO IMPORTADO/bancocapela.sql` pelo phpMyAdmin.
+1. Inicie o MySQL pelo painel do XAMPP e crie um banco vazio chamado `bancocapela` pelo phpMyAdmin.
 2. Copie `.env.example` para `.env` e ajuste `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_USERNAME=root` e `DB_PASSWORD=`.
 3. Rode:
    ```bash
@@ -196,6 +211,6 @@ Também é possível rodar com o XAMPP (PHP 8.2 + MySQL/MariaDB) e o Node instal
    npm install
    php artisan key:generate
    php artisan storage:link
-   php artisan migrate
+   php artisan migrate --seed
    ```
 4. Em dois terminais: `php artisan serve` e `npm run dev`. Acesse http://localhost:8000.
