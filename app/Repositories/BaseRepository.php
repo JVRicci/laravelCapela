@@ -22,10 +22,10 @@ abstract class BaseRepository implements IRepository {
     }
 
     public function update(int $id, array $attributes): bool{
-        return $this->model->where('id', $id)->update($attributes);
+        return $this->model->where('id', $id)->update($attributes) > 0;
     }
 
     public function delete(int $id): bool{
-        return $this->model->where('id', $id)->delete();
+        return $this->model->where('id', $id)->delete() > 0;
     }
 }

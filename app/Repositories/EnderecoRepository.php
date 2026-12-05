@@ -2,12 +2,11 @@
 
 namespace App\Repositories;
 
-use App\Models\dizimista;
+use App\Models\endereco;
 use App\Repositories\Contracts\IEnderecoRepository;
-use Illuminate\Database\Eloquent\Collection;
 
 class EnderecoRepository extends BaseRepository implements IEnderecoRepository{
-    public function __construct(dizimista $model)
+    public function __construct(endereco $model)
     {
         parent::__construct($model);
     }
