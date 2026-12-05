@@ -43,10 +43,6 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
-        $this->renderable(fn (\SSAP\Shared\Domain\Exceptions\DomainException $e, $request) => 
-            $request->expectsJson() 
-            ? response()->json(['message' => $e->getMessage()], 422)
-            : back()->withErrors(['domain' => $e->getMessage()])->withInput()
-        );
+        $this->reportable(function (Throwable $e) {});
     }
 }
